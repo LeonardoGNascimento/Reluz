@@ -5,7 +5,8 @@ import { useMemo, useState } from "react";
 import { defaults, type ComponentMeta, type Values } from "@/lib/meta";
 import { propsFor, registry } from "@/registry";
 import { Controls } from "./controls";
-import { CopyButton } from "./copy-button";
+import { Terminal, InstallLine } from "./terminal";
+import { UsageCode } from "./usage-code";
 
 type Props = {
   meta: ComponentMeta;
@@ -61,14 +62,14 @@ export function Playground({ meta, source, sourceHtml }: Props) {
   const { Component } = registry[meta.slug];
   const [run, setRun] = useState(0);
   const code = usage(meta, values);
-  const install = `npx reluz-ui add ${meta.slug}`;
+  const lines = source.split("\n").length;
 
   return (
     <>
-      <div className="grid gap-4 xl:grid-cols-[minmax(0,1fr)_288px]">
+      <div className="grid gap-x-8 gap-y-6 xl:grid-cols-[minmax(0,1fr)_300px]">
         <div className="min-w-0">
-          <div className="mb-2 flex items-center justify-between">
-            <div role="tablist" className="flex gap-1">
+          <div className="mb-3 flex items-center justify-between">
+            <div role="tablist" className="flex gap-5">
               {TABS.map((t) => (
                 <button
                   key={t.id}
@@ -76,60 +77,73 @@ export function Playground({ meta, source, sourceHtml }: Props) {
                   type="button"
                   aria-selected={tab === t.id}
                   onClick={() => setTab(t.id)}
-                  className="relative px-2.5 py-1.5 text-[13px] text-muted hover:text-fg aria-selected:text-fg"
+                  className="relative py-1.5 text-[14px] text-muted transition-colors hover:text-fg aria-selected:text-fg focus-visible:outline focus-visible:outline-1 focus-visible:outline-accent"
                 >
+                  <span>{t.label}</span>
                   {tab === t.id && (
                     <motion.span
-                      layoutId="tab-pill"
-                      className="absolute inset-0 rounded-md bg-subtle"
-                      transition={{ type: "spring", duration: 0.35, bounce: 0.15 }}
+                      layoutId="tab-line"
+                      className="absolute inset-x-0 -bottom-px h-px bg-accent"
+                      transition={{ type: "spring", duration: 0.35, bounce: 0.1 }}
                     />
                   )}
-                  <span className="relative">{t.label}</span>
                 </button>
               ))}
             </div>
-            {tab === "code" ? (
-              <CopyButton text={source} label="Copiar código" />
-            ) : meta.replay ? (
+            {tab === "preview" && meta.replay ? (
               <button
                 type="button"
                 onClick={() => setRun((n) => n + 1)}
-                className="flex items-center gap-1.5 rounded-md px-2 py-1 text-[12px] text-muted hover:bg-subtle hover:text-fg"
+                className="rounded px-1.5 py-0.5 font-mono text-[12px] text-muted transition-colors hover:text-fg focus-visible:outline focus-visible:outline-1 focus-visible:outline-accent"
               >
-                <svg viewBox="0 0 16 16" className="size-3.5" fill="none" stroke="currentColor" strokeWidth="1.5">
-                  <path d="M2.5 8a5.5 5.5 0 1 0 1.6-3.9M2.5 2.5v2.5H5" strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
-                Repetir
+                repetir
               </button>
             ) : null}
           </div>
 
-          <div
-            className={`relative aspect-[4/3] overflow-hidden rounded-xl border border-border bg-panel sm:aspect-[16/10] ${
-              meta.preview === "center" ? "max-sm:aspect-auto max-sm:h-[460px]" : ""
-            }`}
-          >
-            {tab === "preview" ? (
-              meta.preview === "fill" ? (
+          {tab === "preview" ? (
+            <div
+              className={`relative overflow-hidden rounded-[10px] border border-border bg-stage ${
+                meta.preview === "center" ? "h-[460px] sm:h-[clamp(440px,64svh,860px)]" : "aspect-[4/3] sm:aspect-auto sm:h-[clamp(440px,64svh,860px)]"
+              }`}
+            >
+              {meta.preview === "fill" ? (
                 <div className="absolute inset-0">
                   <Component key={run} {...propsFor(meta.slug, values)} className="h-full w-full" />
                 </div>
               ) : (
-                <div className="absolute inset-0 grid place-items-center overflow-auto bg-subtle p-6">
-                  <Component key={run} {...propsFor(meta.slug, values)} />
-                </div>
-              )
-            ) : (
+                <>
+                  <div
+                    aria-hidden
+                    className="pointer-events-none absolute inset-0"
+                    style={{ background: "radial-gradient(70% 60% at 50% 108%, var(--stage-glow), transparent 70%)" }}
+                  />
+                  <div className="absolute inset-0 grid place-items-center overflow-auto p-6">
+                    <Component key={run} {...propsFor(meta.slug, values)} />
+                  </div>
+                </>
+              )}
+            </div>
+          ) : (
+            <Terminal
+              title={`src/components/reluz/${meta.slug}.tsx`}
+              copy={source}
+              copyLabel="copiar código"
+              className="sm:h-[clamp(440px,64svh,860px)]"
+              bodyClassName="thin-scroll h-[460px] overflow-auto sm:h-[calc(100%-2.25rem)]"
+            >
               <div
-                className="absolute inset-0 overflow-auto p-4 font-mono text-[12.5px] leading-relaxed [&_pre]:!bg-transparent"
+                className="p-4 font-mono text-[12.5px] leading-[1.75] [&_pre]:!bg-transparent"
                 dangerouslySetInnerHTML={{ __html: sourceHtml }}
               />
-            )}
-          </div>
+            </Terminal>
+          )}
+          <p className="mt-2 font-mono text-[12px] text-faint">
+            {tab === "code" ? `${lines} linhas` : meta.preview === "fill" ? "prévia ao vivo · mova o cursor" : "prévia ao vivo · interaja"}
+          </p>
         </div>
 
-        <div className="xl:sticky xl:top-[72px] xl:self-start xl:pt-[42px]">
+        <div className="xl:sticky xl:top-[72px] xl:self-start xl:pt-[40px]">
           <Controls
             meta={meta}
             values={values}
@@ -140,33 +154,25 @@ export function Playground({ meta, source, sourceHtml }: Props) {
         </div>
       </div>
 
-      <section id="instalacao" className="mt-14 scroll-mt-20">
-        <h2 className="text-lg font-semibold tracking-tight">Instalação</h2>
-        <p className="mt-1 text-sm text-muted">
-          A CLI copia o arquivo para <code className="font-mono text-[13px] text-fg">components/reluz/</code>. O código é seu: mude o que quiser.
+      <section id="instalacao" className="mt-24 scroll-mt-20">
+        <h2 className="font-display text-[clamp(28px,3vw,44px)] leading-[1.05] tracking-[-0.015em] text-fg">Instalação</h2>
+        <p className="mt-3 max-w-[52ch] text-[15px] leading-relaxed text-muted">
+          A CLI copia um arquivo para <code className="font-mono text-[13px] text-fg">src/components/reluz/</code>. O código é seu: mude o que quiser.
         </p>
-        <div className="mt-4 flex items-center justify-between rounded-lg border border-border bg-panel py-1.5 pr-1.5 pl-4">
-          <code className="font-mono text-[13px]">
-            <span className="text-faint select-none">$ </span>
-            {install}
-          </code>
-          <CopyButton text={install} />
-        </div>
+        <Terminal title="~/meu-projeto" copy={`npx reluz-ui add ${meta.slug}`} className="mt-6 max-w-[760px]" bodyClassName="px-4 pb-5 pt-4 md:px-5">
+          <InstallLine slug={meta.slug} />
+          <p className="mt-1 truncate font-mono text-[13px] text-muted">+ src/components/reluz/{meta.slug}.tsx</p>
+        </Terminal>
       </section>
 
-      <section className="mt-12">
-        <div className="flex items-baseline justify-between">
-          <h2 className="text-lg font-semibold tracking-tight">Uso</h2>
-          <p className="text-[12px] text-faint">Acompanha os controles</p>
+      <section className="mt-24">
+        <div className="flex max-w-[760px] flex-wrap items-baseline justify-between gap-x-6">
+          <h2 className="font-display text-[clamp(28px,3vw,44px)] leading-[1.05] tracking-[-0.015em] text-fg">Uso</h2>
+          <p className="font-mono text-[12px] text-faint">acompanha os controles</p>
         </div>
-        <div className="relative mt-4 rounded-lg border border-border bg-panel">
-          <div className="absolute top-1.5 right-1.5">
-            <CopyButton text={code} />
-          </div>
-          <pre className="overflow-x-auto p-4 font-mono text-[12.5px] leading-relaxed">
-            <code>{code}</code>
-          </pre>
-        </div>
+        <Terminal title="exemplo.tsx" copy={code} className="mt-6 max-w-[760px]">
+          <UsageCode code={code} />
+        </Terminal>
       </section>
     </>
   );

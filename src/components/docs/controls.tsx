@@ -32,15 +32,15 @@ export function Controls({ meta, values, onChange, onPreset, onReset }: Props) {
   );
 
   return (
-    <div className="rounded-xl border border-border bg-panel">
-      <div className="flex items-center justify-between border-b border-border px-4 py-2.5">
-        <p className="text-[13px] font-medium">Controles</p>
+    <div className="overflow-hidden rounded-[10px] border border-border bg-panel">
+      <div className="flex items-center justify-between border-b border-border px-4 py-2 font-mono text-[12px] text-faint">
+        <p>controles</p>
         <button
           type="button"
           onClick={onReset}
-          className="text-[12px] text-muted hover:text-fg"
+          className="rounded px-1.5 py-0.5 text-muted transition-colors hover:text-fg focus-visible:outline focus-visible:outline-1 focus-visible:outline-accent"
         >
-          Restaurar
+          restaurar
         </button>
       </div>
 
@@ -59,7 +59,7 @@ export function Controls({ meta, values, onChange, onPreset, onReset }: Props) {
                   type="button"
                   onClick={() => onPreset(p.values)}
                   aria-pressed={on}
-                  className={`flex items-center gap-1.5 rounded-md border border-border py-1 pr-2 text-[12px] text-muted hover:text-fg aria-pressed:border-fg aria-pressed:text-fg ${bg ? "pl-1" : "pl-2"}`}
+                  className={`flex items-center gap-1.5 rounded-md border border-border py-1 pr-2 text-[12px] text-muted transition-colors hover:text-fg aria-pressed:border-accent aria-pressed:text-accent ${bg ? "pl-1" : "pl-2"}`}
                 >
                   {bg && (
                     <span
@@ -174,7 +174,7 @@ export function Controls({ meta, values, onChange, onPreset, onReset }: Props) {
                           role="radio"
                           aria-checked={values[c.key] === o.value}
                           onClick={() => onChange(c.key, o.value)}
-                          className="rounded-md border border-border px-2 py-1 text-[12px] text-muted hover:text-fg aria-checked:border-fg aria-checked:text-fg"
+                          className="rounded-md border border-border px-2 py-1 text-[12px] text-muted transition-colors hover:text-fg aria-checked:border-accent aria-checked:text-accent"
                         >
                           {o.label}
                         </button>
@@ -194,7 +194,7 @@ export function Controls({ meta, values, onChange, onPreset, onReset }: Props) {
                       type="text"
                       value={String(values[c.key])}
                       onChange={(e) => onChange(c.key, e.target.value)}
-                      className="w-full rounded-md border border-border bg-transparent px-2 py-1.5 text-[13px] outline-none focus:border-fg"
+                      className="w-full rounded-md border border-border bg-transparent px-2 py-1.5 text-[13px] outline-none focus:border-accent"
                     />
                   </div>
                 );
@@ -211,10 +211,10 @@ export function Controls({ meta, values, onChange, onPreset, onReset }: Props) {
                     role="switch"
                     aria-checked={on}
                     onClick={() => onChange(c.key, !on)}
-                    className="relative h-5 w-9 rounded-full bg-border transition-colors aria-checked:bg-fg"
+                    className="relative h-5 w-9 rounded-full bg-border transition-colors aria-checked:bg-accent"
                   >
                     <span
-                      className="absolute top-0.5 left-0.5 size-4 rounded-full bg-panel shadow-sm transition-transform duration-200"
+                      className="absolute top-0.5 left-0.5 size-4 rounded-full bg-bg shadow-sm transition-transform duration-200"
                       style={{ transform: on ? "translateX(16px)" : undefined }}
                     />
                   </button>
