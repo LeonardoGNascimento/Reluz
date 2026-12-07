@@ -7,7 +7,7 @@ const base = {
   draggable: false,
   hoverTilt: 0,
   tilt: 0,
-  text: "LUME*COMPONENTES*REACT*",
+  text: "RELUZ*COMPONENTES*REACT*",
   size: 200,
   fontSize: 24,
   fontWeight: 900,
@@ -36,7 +36,7 @@ export const circularTextMeta: ComponentMeta = {
     { name: "Padrão", values: { ...base } },
     { name: "Planeta", values: { ...base, tilt: 55, hoverTilt: 12, ring: true, onHover: "slowDown", spinDuration: 14 } },
     { name: "Arrastável", values: { ...base, draggable: true, spinDuration: 0, ring: true } },
-    { name: "Pontual", values: { ...base, fill: false, letterSpacing: 0.12, text: "lume · componentes · ", fontWeight: 600, onHover: "pause" } },
+    { name: "Pontual", values: { ...base, fill: false, letterSpacing: 0.12, text: "reluz · componentes · ", fontWeight: 600, onHover: "pause" } },
   ],
   groups: [
     {
@@ -73,7 +73,7 @@ export const circularTextMeta: ComponentMeta = {
     {
       title: "Texto",
       controls: [
-        { key: "text", label: "Texto", kind: "text", default: "LUME*COMPONENTES*REACT*" },
+        { key: "text", label: "Texto", kind: "text", default: "RELUZ*COMPONENTES*REACT*" },
         { key: "size", label: "Tamanho", kind: "range", min: 120, max: 360, step: 4, default: 200 },
         { key: "fontSize", label: "Tamanho da fonte", kind: "range", min: 10, max: 48, step: 1, default: 24 },
         { key: "fontWeight", label: "Peso da fonte", kind: "range", min: 100, max: 900, step: 100, default: 900 },
@@ -86,7 +86,7 @@ export const circularTextMeta: ComponentMeta = {
     },
   ],
   props: [
-    { name: "text", type: "string", default: '"LUME*COMPONENTES*REACT*"', description: "Texto disposto ao redor do anel. Termine com um separador para um loop sem emendas." },
+    { name: "text", type: "string", default: '"RELUZ*COMPONENTES*REACT*"', description: "Texto disposto ao redor do anel. Termine com um separador para um loop sem emendas." },
     { name: "spinDuration", type: "number", default: "20", description: "Segundos por volta completa. 0 mantém o anel parado até ser arrastado." },
     { name: "onHover", type: "'slowDown' | 'speedUp' | 'pause' | 'goBonkers'", default: '"speedUp"', description: "O que acontece com o ponteiro sobre o anel. A velocidade muda suave e volta ao sair; goBonkers também encolhe o anel." },
     { name: "direction", type: "'clockwise' | 'counterclockwise'", default: '"clockwise"', description: "Sentido do giro." },

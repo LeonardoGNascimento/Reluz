@@ -43,7 +43,7 @@ function usage(meta: ComponentMeta, values: Values) {
         : [`    <${name}`, ...attrs.map((a) => `      ${a}`), u.children ? `    >` : `    />`];
   const body = u.children ? [...u.children.split("\n").map((l) => `      ${l}`), `    </${name}>`] : [];
   return [
-    `import { ${name} } from "@/components/lume/${meta.slug}";`,
+    `import { ${name} } from "@/components/reluz/${meta.slug}";`,
     ``,
     `export function Exemplo() {`,
     `  return (`,
@@ -143,7 +143,7 @@ export function Playground({ meta, source, sourceHtml }: Props) {
       <section id="instalacao" className="mt-14 scroll-mt-20">
         <h2 className="text-lg font-semibold tracking-tight">Instalação</h2>
         <p className="mt-1 text-sm text-muted">
-          A CLI copia o arquivo para <code className="font-mono text-[13px] text-fg">components/lume/</code>. O código é seu: mude o que quiser.
+          A CLI copia o arquivo para <code className="font-mono text-[13px] text-fg">components/reluz/</code>. O código é seu: mude o que quiser.
         </p>
         <div className="mt-4 flex items-center justify-between rounded-lg border border-border bg-panel py-1.5 pr-1.5 pl-4">
           <code className="font-mono text-[13px]">

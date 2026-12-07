@@ -36,11 +36,11 @@ const START = [
 function Field({ label, htmlFor, hint, error, children }: { label: string; htmlFor?: string; hint?: string; error?: string; children: ReactNode }) {
   return (
     <div className="flex flex-col gap-1.5">
-      <label htmlFor={htmlFor} className="text-sm font-medium text-lume-fg">
+      <label htmlFor={htmlFor} className="text-sm font-medium text-reluz-fg">
         {label}
       </label>
       {children}
-      {(error || hint) && <p className={`text-[13px] ${error ? "text-lume-danger" : "text-lume-muted"}`}>{error ?? hint}</p>}
+      {(error || hint) && <p className={`text-[13px] ${error ? "text-reluz-danger" : "text-reluz-muted"}`}>{error ?? hint}</p>}
     </div>
   );
 }
@@ -109,7 +109,7 @@ export function Basics() {
     <section className={`${wrap} pb-24 md:pb-40`}>
       <H2 className="max-w-[16ch]">E o básico também.</H2>
       <Lead>
-        Além dos efeitos, a lume tem um kit base em construção: os controles que todo formulário usa, no mesmo padrão. Este formulário é feito com eles e monta o comando para você.
+        Além dos efeitos, a reluz tem um kit base em construção: os controles que todo formulário usa, no mesmo padrão. Este formulário é feito com eles e monta o comando para você.
       </Lead>
 
       <div className="mt-12 grid gap-x-12 gap-y-10 md:mt-16 grid-cols-[minmax(0,1fr)] md:grid-cols-12">
@@ -136,7 +136,7 @@ export function Basics() {
             </div>
 
             <div className="flex flex-col gap-2">
-              <span id={`${uid}-start`} className="text-sm font-medium text-lume-fg">
+              <span id={`${uid}-start`} className="text-sm font-medium text-reluz-fg">
                 Começar por
               </span>
               <RadioGroup value={start} onValueChange={choose} aria-labelledby={`${uid}-start`} variant="card">
@@ -147,7 +147,7 @@ export function Basics() {
             </div>
 
             <fieldset className="flex flex-col gap-3">
-              <legend className="mb-1 text-sm font-medium text-lume-fg">Componentes</legend>
+              <legend className="mb-1 text-sm font-medium text-reluz-fg">Componentes</legend>
               <div className="grid grid-cols-2 gap-x-6 gap-y-3 sm:grid-cols-3">
                 {KIT.map((k) => (
                   <Checkbox key={k.slug} label={k.label} checked={picked.has(k.slug)} onCheckedChange={(on) => toggle(k.slug, on)} />
@@ -194,7 +194,7 @@ export function Basics() {
                 )}
               </pre>
               <div className="border-t border-white/[0.06] px-4 pb-5 pt-4 md:px-5">
-                <p className="font-mono text-[12px] text-[#85817a]">entram em src/components/lume/</p>
+                <p className="font-mono text-[12px] text-[#85817a]">entram em src/components/reluz/</p>
                 <ul className="mt-3 grid gap-x-4 gap-y-1 font-mono text-[13px] leading-6 text-[#9b978e]">
                   {KIT.filter((k) => picked.has(k.slug)).map((k) => (
                     <li key={k.slug} className="truncate">

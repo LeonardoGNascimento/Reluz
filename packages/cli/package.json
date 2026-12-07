@@ -1,7 +1,7 @@
 {
   "name": "reluz-ui",
-  "version": "0.1.0",
-  "description": "CLI da lume: copia componentes React com movimento para o seu projeto. O código passa a ser seu.",
+  "version": "0.2.0",
+  "description": "CLI da reluz: copia componentes React com movimento para o seu projeto. O código passa a ser seu.",
   "keywords": ["react", "components", "animation", "motion", "tailwind", "shadcn", "registry", "cli"],
   "license": "Apache-2.0",
   "type": "module",

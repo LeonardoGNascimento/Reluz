@@ -9,7 +9,7 @@ export const logoOrbitMeta: ComponentMeta = {
     "Logos girando em anéis inclinados em volta de um título, passando por cima e por baixo do texto. No hover os anéis freiam e o logo cresce e mostra o nome.",
   preview: "center",
   usage: {
-    children: '<h2>As ferramentas por trás do Lume</h2>',
+    children: '<h2>As ferramentas por trás do Reluz</h2>',
   },
   notes: [
     "Cada logo é um botão com aria-label do nome; o rótulo também aparece com foco de teclado. Com movimento reduzido os anéis ficam parados.",
@@ -17,16 +17,16 @@ export const logoOrbitMeta: ComponentMeta = {
     "Logos na frente ficam maiores e opacos, os de trás menores e esmaecidos, atrás do título. A animação pausa fora da tela e com a aba oculta.",
   ],
   presets: [
-    { name: "Padrão", values: { eyebrow: "A pilha", title: "As ferramentas por trás do Lume", speed: 1, tilt: 0.42, paused: false } },
-    { name: "Rápido", values: { eyebrow: "A pilha", title: "As ferramentas por trás do Lume", speed: 2.5, tilt: 0.42, paused: false } },
-    { name: "Achatado", values: { eyebrow: "A pilha", title: "As ferramentas por trás do Lume", speed: 1, tilt: 0.2, paused: false } },
+    { name: "Padrão", values: { eyebrow: "A pilha", title: "As ferramentas por trás do Reluz", speed: 1, tilt: 0.42, paused: false } },
+    { name: "Rápido", values: { eyebrow: "A pilha", title: "As ferramentas por trás do Reluz", speed: 2.5, tilt: 0.42, paused: false } },
+    { name: "Achatado", values: { eyebrow: "A pilha", title: "As ferramentas por trás do Reluz", speed: 1, tilt: 0.2, paused: false } },
   ],
   groups: [
     {
       title: "Conteúdo",
       controls: [
         { key: "eyebrow", label: "Linha de cima", kind: "text", default: "A pilha" },
-        { key: "title", label: "Título", kind: "text", default: "As ferramentas por trás do Lume" },
+        { key: "title", label: "Título", kind: "text", default: "As ferramentas por trás do Reluz" },
       ],
     },
     {

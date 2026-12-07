@@ -11,7 +11,7 @@ export function ForceDark() {
     return () => {
       let saved: string | null = null;
       try {
-        saved = localStorage.getItem("lume-theme");
+        saved = localStorage.getItem("reluz-theme");
       } catch {}
       const wants = saved === "dark" || (!saved && matchMedia("(prefers-color-scheme: dark)").matches);
       if (!had && !wants) root.classList.remove("dark");

@@ -79,35 +79,35 @@ function readableOn(color: string, fallback: string) {
 }
 
 const CSS = `
-.lume-sc{position:relative;display:inline-block;vertical-align:middle;font-family:inherit}
-.lume-sc[data-disabled]{pointer-events:none;opacity:.55}
-.lume-sc-track{position:relative;width:100%;height:100%;border-radius:var(--sc-radius);background:var(--sc-track);cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
-.lume-sc[data-held] .lume-sc-track{cursor:grabbing}
-.lume-sc[data-phase=pending] .lume-sc-track,.lume-sc[data-phase=done] .lume-sc-track{cursor:default}
-.lume-sc-text{position:absolute;inset:0;display:grid;place-items:center;white-space:nowrap;pointer-events:none;font-weight:500;font-size:var(--sc-font);line-height:1;letter-spacing:-.006em}
-.lume-sc-text>span{grid-area:1/1;transition:opacity .2s ease,filter .2s ease}
-.lume-sc-hint{color:color-mix(in srgb,var(--sc-ink) 45%,transparent)}
-.lume-sc-fail{color:var(--sc-no);opacity:0;filter:blur(2px)}
-.lume-sc[data-phase=error] .lume-sc-hint{opacity:0;filter:blur(2px)}
-.lume-sc[data-phase=error] .lume-sc-fail{opacity:1;filter:none}
-.lume-sc-handle{position:absolute;top:var(--sc-pad);left:var(--sc-pad);width:calc(100% - var(--sc-pad)*2);height:calc(100% - var(--sc-pad)*2);background:var(--sc-ink);color:var(--sc-on-ink);transform-origin:0 50%;outline:none;transition:background-color .2s ease,color .2s ease}
-.lume-sc[data-phase=done] .lume-sc-handle{background:var(--sc-ok);color:var(--sc-on-ok)}
-.lume-sc[data-phase=error] .lume-sc-handle{background:var(--sc-no);color:var(--sc-on-no)}
-.lume-sc-handle:focus-visible{box-shadow:inset 0 0 0 2px var(--sc-track)}
-.lume-sc-layer{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap;pointer-events:none;font-weight:600;font-size:var(--sc-font);line-height:1;letter-spacing:-.006em;transition:filter .2s ease}
-.lume-sc-layer>svg{display:block}
-.lume-sc-layer[data-k=arrow]{filter:none}
-.lume-sc[data-phase=pending] .lume-sc-layer[data-k=arrow]{filter:blur(2px)}
-.lume-sc-layer[data-k=spin]{filter:blur(2px)}
-.lume-sc[data-phase=pending] .lume-sc-layer[data-k=spin]{filter:none}
-.lume-sc-spin{animation:lume-sc-spin 1s linear infinite;animation-play-state:paused}
-.lume-sc[data-phase=pending] .lume-sc-spin{animation-play-state:running}
-@keyframes lume-sc-spin{to{transform:rotate(360deg)}}
+.reluz-sc{position:relative;display:inline-block;vertical-align:middle;font-family:inherit}
+.reluz-sc[data-disabled]{pointer-events:none;opacity:.55}
+.reluz-sc-track{position:relative;width:100%;height:100%;border-radius:var(--sc-radius);background:var(--sc-track);cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+.reluz-sc[data-held] .reluz-sc-track{cursor:grabbing}
+.reluz-sc[data-phase=pending] .reluz-sc-track,.reluz-sc[data-phase=done] .reluz-sc-track{cursor:default}
+.reluz-sc-text{position:absolute;inset:0;display:grid;place-items:center;white-space:nowrap;pointer-events:none;font-weight:500;font-size:var(--sc-font);line-height:1;letter-spacing:-.006em}
+.reluz-sc-text>span{grid-area:1/1;transition:opacity .2s ease,filter .2s ease}
+.reluz-sc-hint{color:color-mix(in srgb,var(--sc-ink) 45%,transparent)}
+.reluz-sc-fail{color:var(--sc-no);opacity:0;filter:blur(2px)}
+.reluz-sc[data-phase=error] .reluz-sc-hint{opacity:0;filter:blur(2px)}
+.reluz-sc[data-phase=error] .reluz-sc-fail{opacity:1;filter:none}
+.reluz-sc-handle{position:absolute;top:var(--sc-pad);left:var(--sc-pad);width:calc(100% - var(--sc-pad)*2);height:calc(100% - var(--sc-pad)*2);background:var(--sc-ink);color:var(--sc-on-ink);transform-origin:0 50%;outline:none;transition:background-color .2s ease,color .2s ease}
+.reluz-sc[data-phase=done] .reluz-sc-handle{background:var(--sc-ok);color:var(--sc-on-ok)}
+.reluz-sc[data-phase=error] .reluz-sc-handle{background:var(--sc-no);color:var(--sc-on-no)}
+.reluz-sc-handle:focus-visible{box-shadow:inset 0 0 0 2px var(--sc-track)}
+.reluz-sc-layer{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap;pointer-events:none;font-weight:600;font-size:var(--sc-font);line-height:1;letter-spacing:-.006em;transition:filter .2s ease}
+.reluz-sc-layer>svg{display:block}
+.reluz-sc-layer[data-k=arrow]{filter:none}
+.reluz-sc[data-phase=pending] .reluz-sc-layer[data-k=arrow]{filter:blur(2px)}
+.reluz-sc-layer[data-k=spin]{filter:blur(2px)}
+.reluz-sc[data-phase=pending] .reluz-sc-layer[data-k=spin]{filter:none}
+.reluz-sc-spin{animation:reluz-sc-spin 1s linear infinite;animation-play-state:paused}
+.reluz-sc[data-phase=pending] .reluz-sc-spin{animation-play-state:running}
+@keyframes reluz-sc-spin{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){
-.lume-sc-spin{animation:lume-sc-breathe 1.4s ease-in-out infinite;animation-play-state:paused}
-@keyframes lume-sc-breathe{0%,100%{opacity:1}50%{opacity:.4}}
+.reluz-sc-spin{animation:reluz-sc-breathe 1.4s ease-in-out infinite;animation-play-state:paused}
+@keyframes reluz-sc-breathe{0%,100%{opacity:1}50%{opacity:.4}}
 }
-.lume-sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.reluz-sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 `;
 
 function Arrow() {
@@ -121,7 +121,7 @@ function Arrow() {
 
 function Spinner() {
   return (
-    <svg className="lume-sc-spin" width={20} height={20} viewBox="0 0 24 24" fill="none" aria-hidden>
+    <svg className="reluz-sc-spin" width={20} height={20} viewBox="0 0 24 24" fill="none" aria-hidden>
       <circle cx={12} cy={12} r={9} stroke="currentColor" strokeWidth={2.4} strokeOpacity={0.25} />
       <path d="M12 3a9 9 0 0 1 9 9" stroke="currentColor" strokeWidth={2.4} strokeLinecap="round" />
     </svg>
@@ -556,31 +556,31 @@ export function SlideCommit({
   return (
     <div
       ref={rootRef}
-      className={`lume-sc${className ? ` ${className}` : ""}`}
+      className={`reluz-sc${className ? ` ${className}` : ""}`}
       data-phase={phase}
       data-held={held ? "" : undefined}
       data-disabled={disabled ? "" : undefined}
       style={cssVars}
     >
-      <style href="lume-slide-commit" precedence="lume">
+      <style href="reluz-slide-commit" precedence="reluz">
         {CSS}
       </style>
       <div
         ref={trackRef}
-        className="lume-sc-track"
+        className="reluz-sc-track"
         onPointerDown={onPointerDown}
         onPointerMove={onPointerMove}
         onPointerUp={() => release(false)}
         onPointerCancel={() => release(true)}
         onLostPointerCapture={() => release(true)}
       >
-        <span className="lume-sc-text" aria-hidden ref={hintRef}>
-          <span className="lume-sc-hint">{label}</span>
-          <span className="lume-sc-fail">{errorLabel}</span>
+        <span className="reluz-sc-text" aria-hidden ref={hintRef}>
+          <span className="reluz-sc-hint">{label}</span>
+          <span className="reluz-sc-fail">{errorLabel}</span>
         </span>
         <div
           ref={handleRef}
-          className="lume-sc-handle"
+          className="reluz-sc-handle"
           role="slider"
           tabIndex={disabled ? -1 : 0}
           aria-label={plainLabel}
@@ -593,18 +593,18 @@ export function SlideCommit({
           style={{ clipPath: `inset(0px ${travel}px 0px 0px round ${gripR}px)` }}
         >
           <div ref={innerRef} style={{ position: "absolute", inset: 0, transform: `translateX(${-travel / 2}px)` }}>
-            <span className="lume-sc-layer" data-k="arrow" aria-hidden>
+            <span className="reluz-sc-layer" data-k="arrow" aria-hidden>
               {icon ?? <Arrow />}
             </span>
-            <span className="lume-sc-layer" data-k="spin" aria-hidden style={{ opacity: 0 }}>
+            <span className="reluz-sc-layer" data-k="spin" aria-hidden style={{ opacity: 0 }}>
               <Spinner />
             </span>
-            <span className="lume-sc-layer" data-k="done" aria-hidden style={{ opacity: 0, transform: "scale(0.95)" }}>
+            <span className="reluz-sc-layer" data-k="done" aria-hidden style={{ opacity: 0, transform: "scale(0.95)" }}>
               <Check />
               {doneLabel}
             </span>
           </div>
-          <span className="lume-sr-only" aria-live="polite">
+          <span className="reluz-sr-only" aria-live="polite">
             {phase === "done" ? doneLabel : phase === "error" ? errorLabel : null}
           </span>
         </div>

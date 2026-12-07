@@ -42,8 +42,8 @@ export type CheckboxProps = Omit<
 };
 
 const BOX: Record<CheckboxSize, string> = {
-  sm: "size-4 rounded-[calc(var(--lume-radius)-6px)]",
-  md: "size-[18px] rounded-[calc(var(--lume-radius)-5px)]",
+  sm: "size-4 rounded-[calc(var(--reluz-radius)-6px)]",
+  md: "size-[18px] rounded-[calc(var(--reluz-radius)-5px)]",
 };
 const TEXT: Record<CheckboxSize, string> = {
   sm: "text-[13px] leading-4",
@@ -114,7 +114,7 @@ export function Checkbox({
   return (
     <div
       data-disabled={disabled ? "" : undefined}
-      className={["inline-flex items-start gap-2.5 text-lume-fg", disabled ? "opacity-50" : "", className ?? ""].join(" ")}
+      className={["inline-flex items-start gap-2.5 text-reluz-fg", disabled ? "opacity-50" : "", className ?? ""].join(" ")}
     >
       <span className="relative inline-flex shrink-0">
         <input
@@ -133,13 +133,13 @@ export function Checkbox({
         <span
           aria-hidden
           className={[
-            "pointer-events-none grid place-items-center border shadow-lume",
+            "pointer-events-none grid place-items-center border shadow-reluz",
             "transition-[background-color,border-color,box-shadow,transform] duration-150 ease-out",
-            "peer-hover:border-lume-muted peer-active:scale-90 motion-reduce:peer-active:scale-100",
-            "peer-focus-visible:ring-2 peer-focus-visible:ring-lume-ring peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-lume-bg",
-            filled ? "border-lume-accent bg-lume-accent text-lume-accent-fg" : "border-lume-border bg-lume-bg text-lume-accent-fg",
-            isInvalid ? "!border-lume-danger peer-focus-visible:ring-lume-danger" : "",
-            isInvalid && filled ? "!bg-lume-danger" : "",
+            "peer-hover:border-reluz-muted peer-active:scale-90 motion-reduce:peer-active:scale-100",
+            "peer-focus-visible:ring-2 peer-focus-visible:ring-reluz-ring peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-reluz-bg",
+            filled ? "border-reluz-accent bg-reluz-accent text-reluz-accent-fg" : "border-reluz-border bg-reluz-bg text-reluz-accent-fg",
+            isInvalid ? "!border-reluz-danger peer-focus-visible:ring-reluz-danger" : "",
+            isInvalid && filled ? "!bg-reluz-danger" : "",
             BOX[size],
             boxClassName ?? "",
           ].join(" ")}
@@ -171,7 +171,7 @@ export function Checkbox({
             </label>
           )}
           {description != null && (
-            <span id={descId} className={["text-lume-muted", size === "sm" ? "text-xs" : "text-[13px]"].join(" ")}>
+            <span id={descId} className={["text-reluz-muted", size === "sm" ? "text-xs" : "text-[13px]"].join(" ")}>
               {description}
             </span>
           )}

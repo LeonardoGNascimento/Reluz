@@ -57,7 +57,7 @@ export const liquidGlassLogoMeta: ComponentMeta = {
     },
   ],
   props: [
-    { name: "logo", type: "string", default: "marca lume", description: "URL da imagem do logo: SVG, PNG, WebP ou data URL." },
+    { name: "logo", type: "string", default: "marca reluz", description: "URL da imagem do logo: SVG, PNG, WebP ou data URL." },
     { name: "logoSize", type: "number", default: "256", description: "Lado da placa de vidro em pixels. Logo e lente encolhem juntos para caber no container." },
     { name: "logoScale", type: "number", default: "1", description: "Largura (ou altura) do logo como fração do lado da placa." },
     { name: "finalLogoScale", type: "number", default: "1", description: "Escala do logo em repouso. Em 1 ele mantém o tamanho normal enquanto o vidro some." },

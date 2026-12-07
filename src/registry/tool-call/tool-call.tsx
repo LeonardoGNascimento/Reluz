@@ -76,7 +76,7 @@ function Glyph({ d, size, spin }: { d: string; size: number; spin?: boolean }) {
       viewBox="0 0 256 256"
       fill="currentColor"
       aria-hidden="true"
-      className={spin ? "shrink-0 motion-safe:animate-[lume-tc-spin_0.9s_linear_infinite]" : "shrink-0"}
+      className={spin ? "shrink-0 motion-safe:animate-[reluz-tc-spin_0.9s_linear_infinite]" : "shrink-0"}
     >
       <path d={d} />
     </svg>
@@ -143,7 +143,7 @@ function Block({ label, value, cursor, tone }: { label: string; value: unknown; 
         {cursor && (
           <span
             aria-hidden="true"
-            className="ml-0.5 inline-block h-[1em] w-[7px] translate-y-[2px] bg-[#86868b] motion-safe:animate-[lume-tc-pulse_2s_cubic-bezier(0.4,0,0.6,1)_infinite] dark:bg-[#6e6e73]"
+            className="ml-0.5 inline-block h-[1em] w-[7px] translate-y-[2px] bg-[#86868b] motion-safe:animate-[reluz-tc-pulse_2s_cubic-bezier(0.4,0,0.6,1)_infinite] dark:bg-[#6e6e73]"
           />
         )}
       </pre>
@@ -202,18 +202,18 @@ export function ToolCall({
       style={style}
     >
       <style>{`
-@keyframes lume-tc-spin{to{transform:rotate(360deg)}}
-@keyframes lume-tc-pulse{50%{opacity:.5}}
-@keyframes lume-tc-shimmer{from{background-position:100% center,0 0}to{background-position:0% center,0 0}}
-.lume-tc-card{--tc-surface:#fff;--tc-line:#00000014;--tc-lit:#fff;box-shadow:0 0 0 1px rgb(0 0 0/.06),0 1px 2px rgb(0 0 0/.04),0 24px 48px -28px rgb(0 0 0/.2)}
-.dark .lume-tc-card,[data-theme="dark"] .lume-tc-card{--tc-surface:#141416;--tc-line:#ffffff14;--tc-lit:#ffffff38;box-shadow:0 0 0 1px #ffffff12,inset 0 1px 0 #ffffff0a,0 30px 60px -30px #000000e6}
-.lume-tc-shimmer{display:inline-block;color:transparent;-webkit-background-clip:text;background-clip:text;
+@keyframes reluz-tc-spin{to{transform:rotate(360deg)}}
+@keyframes reluz-tc-pulse{50%{opacity:.5}}
+@keyframes reluz-tc-shimmer{from{background-position:100% center,0 0}to{background-position:0% center,0 0}}
+.reluz-tc-card{--tc-surface:#fff;--tc-line:#00000014;--tc-lit:#fff;box-shadow:0 0 0 1px rgb(0 0 0/.06),0 1px 2px rgb(0 0 0/.04),0 24px 48px -28px rgb(0 0 0/.2)}
+.dark .reluz-tc-card,[data-theme="dark"] .reluz-tc-card{--tc-surface:#141416;--tc-line:#ffffff14;--tc-lit:#ffffff38;box-shadow:0 0 0 1px #ffffff12,inset 0 1px 0 #ffffff0a,0 30px 60px -30px #000000e6}
+.reluz-tc-shimmer{display:inline-block;color:transparent;-webkit-background-clip:text;background-clip:text;
 background-image:linear-gradient(90deg,transparent calc(50% - 60px),var(--tc-hi),transparent calc(50% + 60px)),linear-gradient(var(--tc-base),var(--tc-base));
-background-size:250% 100%,auto;background-repeat:no-repeat,padding-box;animation:lume-tc-shimmer 1.6s linear infinite}
-@media (prefers-reduced-motion:reduce){.lume-tc-shimmer{animation:none;background-image:none;color:var(--tc-base)}}
+background-size:250% 100%,auto;background-repeat:no-repeat,padding-box;animation:reluz-tc-shimmer 1.6s linear infinite}
+@media (prefers-reduced-motion:reduce){.reluz-tc-shimmer{animation:none;background-image:none;color:var(--tc-base)}}
 `}</style>
       <div
-        className="lume-tc-card relative w-full overflow-hidden rounded-[22px] border bg-[var(--tc-surface)] transition-[border-color] duration-500"
+        className="reluz-tc-card relative w-full overflow-hidden rounded-[22px] border bg-[var(--tc-surface)] transition-[border-color] duration-500"
         style={{ borderColor: borderColor ?? "var(--tc-line)" }}
       >
         <button
@@ -230,7 +230,7 @@ background-size:250% 100%,auto;background-repeat:no-repeat,padding-box;animation
             <span className="truncate text-[14px] font-semibold">
               {live ? (
                 <span
-                  className="lume-tc-shimmer [--tc-base:#86868b] [--tc-hi:#1d1d1f] dark:[--tc-base:#6e6e73] dark:[--tc-hi:#f5f5f7]"
+                  className="reluz-tc-shimmer [--tc-base:#86868b] [--tc-hi:#1d1d1f] dark:[--tc-base:#6e6e73] dark:[--tc-hi:#f5f5f7]"
                 >
                   {title ?? tool}
                 </span>

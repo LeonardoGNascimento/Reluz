@@ -705,7 +705,7 @@ export function PromptInput({
             >
               <div className="flex items-center gap-2 px-3 pb-1 pt-2 text-[12.5px]">
                 {model.icon && <Slot size={13}>{model.icon}</Slot>}
-                <span className="lume-pi-shimmer min-w-0 truncate font-medium">{label}</span>
+                <span className="reluz-pi-shimmer min-w-0 truncate font-medium">{label}</span>
                 <span className="ml-auto shrink-0 whitespace-nowrap text-[11px] text-[var(--pi-ink3)]">
                   <kbd className={KBD.replace("text-[var(--pi-ink2)]", "")}>esc</kbd>
                   <span className="hidden sm:inline"> para parar</span>
@@ -935,11 +935,11 @@ export function PromptInput({
       </div>
 
       <style>{`
-.lume-pi-shimmer{display:inline-block;color:transparent;-webkit-background-clip:text;background-clip:text;
+.reluz-pi-shimmer{display:inline-block;color:transparent;-webkit-background-clip:text;background-clip:text;
 background-image:linear-gradient(90deg,transparent calc(50% - 16%),var(--pi-ink),transparent calc(50% + 16%)),linear-gradient(var(--pi-ink3),var(--pi-ink3));
-background-size:250% 100%,auto;background-repeat:no-repeat,padding-box;animation:lume-pi-shimmer 1.8s linear infinite}
-@keyframes lume-pi-shimmer{from{background-position:100% center,0 0}to{background-position:0% center,0 0}}
-@media (prefers-reduced-motion:reduce){.lume-pi-shimmer{animation:none;background-image:none;color:var(--pi-ink3)}}
+background-size:250% 100%,auto;background-repeat:no-repeat,padding-box;animation:reluz-pi-shimmer 1.8s linear infinite}
+@keyframes reluz-pi-shimmer{from{background-position:100% center,0 0}to{background-position:0% center,0 0}}
+@media (prefers-reduced-motion:reduce){.reluz-pi-shimmer{animation:none;background-image:none;color:var(--pi-ink3)}}
 `}</style>
     </div>
   );

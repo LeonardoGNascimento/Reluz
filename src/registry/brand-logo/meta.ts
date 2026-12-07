@@ -8,7 +8,7 @@ export const brandLogoMeta: ComponentMeta = {
   description:
     "Logo em SVG por nome, em mono (herda a cor do texto) ou nas cores da marca, num tamanho único. Vem com 37 marcas fictícias; o seu logo entra por children.",
   preview: "center",
-  usage: { children: '<BrandLogo name="lume" variant="color" size={26} />' },
+  usage: { children: '<BrandLogo name="reluz" variant="color" size={26} />' },
   notes: [
     "Os logos incluídos são marcas fictícias, só formas geométricas. Para a sua marca, passe o <svg> como children: ele ocupa o mesmo lado e recebe o mesmo rótulo.",
     "Em mono o desenho usa currentColor, então segue a cor do texto nos temas claro e escuro. Em color cada marca traz a própria paleta.",
@@ -38,7 +38,7 @@ export const brandLogoMeta: ComponentMeta = {
     },
   ],
   props: [
-    { name: "name", type: "BrandName", default: '"lume"', description: "Marca incluída: lume, aurea, brisa, nodo, vetor, pulso e mais 31." },
+    { name: "name", type: "BrandName", default: '"reluz"', description: "Marca incluída: reluz, aurea, brisa, nodo, vetor, pulso e mais 31." },
     { name: "variant", type: '"mono" | "color"', default: '"mono"', description: "Mono herda a cor do texto; color usa as cores da marca." },
     { name: "size", type: "number", default: "20", description: "Lado em px." },
     { name: "label", type: "string", default: "nome da marca", description: "Texto para leitor de tela. Vazio esconde o logo." },

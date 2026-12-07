@@ -29,18 +29,18 @@ export type ButtonProps =
   | (Common & { as: "a"; /** Desabilita o link: aria-disabled, sem foco e sem navegação. */ disabled?: boolean } & Omit<ComponentPropsWithRef<"a">, keyof Common | Clash>);
 
 const base =
-  "relative inline-flex shrink-0 select-none items-center justify-center whitespace-nowrap rounded-lume font-medium " +
+  "relative inline-flex shrink-0 select-none items-center justify-center whitespace-nowrap rounded-reluz font-medium " +
   "transition-[background-color,border-color,color,box-shadow] duration-150 " +
-  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lume-ring focus-visible:ring-offset-2 focus-visible:ring-offset-lume-bg " +
+  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-reluz-ring focus-visible:ring-offset-2 focus-visible:ring-offset-reluz-bg " +
   "aria-disabled:cursor-default disabled:pointer-events-none aria-disabled:pointer-events-none";
 
 const variants: Record<ButtonVariant, string> = {
-  primary: "bg-lume-accent text-lume-accent-fg shadow-lume hover:bg-lume-accent/90",
-  secondary: "bg-lume-border/60 text-lume-fg hover:bg-lume-border",
-  outline: "border border-lume-border bg-lume-bg text-lume-fg shadow-lume hover:bg-lume-subtle",
-  ghost: "text-lume-fg hover:bg-lume-subtle",
-  danger: "bg-lume-danger text-lume-bg shadow-lume hover:bg-lume-danger/90",
-  link: "text-lume-fg underline-offset-4 hover:underline",
+  primary: "bg-reluz-accent text-reluz-accent-fg shadow-reluz hover:bg-reluz-accent/90",
+  secondary: "bg-reluz-border/60 text-reluz-fg hover:bg-reluz-border",
+  outline: "border border-reluz-border bg-reluz-bg text-reluz-fg shadow-reluz hover:bg-reluz-subtle",
+  ghost: "text-reluz-fg hover:bg-reluz-subtle",
+  danger: "bg-reluz-danger text-reluz-bg shadow-reluz hover:bg-reluz-danger/90",
+  link: "text-reluz-fg underline-offset-4 hover:underline",
 };
 
 const sizes: Record<ButtonSize, string> = {
@@ -71,7 +71,7 @@ function withoutAs<T extends { as?: unknown }>(props: T) {
 }
 
 /**
- * Botão base da lume. Renderiza `<button>` ou, com `as="a"`, um `<a>`. Aceita as props nativas do elemento.
+ * Botão base da reluz. Renderiza `<button>` ou, com `as="a"`, um `<a>`. Aceita as props nativas do elemento.
  */
 export function Button(props: ButtonProps) {
   const {

@@ -33,7 +33,7 @@ export async function Flow() {
         <div className="min-w-0 md:col-span-8">
           <div className="overflow-hidden rounded-[10px] border border-white/[0.09] bg-[#09090c]">
             <div className="flex items-center justify-between border-b border-white/[0.06] px-4 py-2.5 font-mono text-[12px] text-[#9b978e]">
-              <span>src/components/lume/{SLUG}.tsx</span>
+              <span>src/components/reluz/{SLUG}.tsx</span>
               <span className="text-[#85817a]">{total} linhas</span>
             </div>
             <div className="relative">

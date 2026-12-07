@@ -38,7 +38,7 @@ export function Demo({ size = "md", labelPosition = "left", disabled, invalid, s
   return (
     <form className="flex w-full max-w-[360px] flex-col gap-4" onSubmit={(e) => e.preventDefault()}>
       <fieldset className="m-0 flex min-w-0 flex-col gap-4 border-0 p-0">
-        <legend className="mb-4 p-0 text-sm font-semibold text-lume-fg">Preferências</legend>
+        <legend className="mb-4 p-0 text-sm font-semibold text-reluz-fg">Preferências</legend>
         {PREFS.map((p) => (
           <Switch
             key={p.id}
@@ -57,7 +57,7 @@ export function Demo({ size = "md", labelPosition = "left", disabled, invalid, s
           />
         ))}
       </fieldset>
-      <p className="text-[13px] text-lume-muted" aria-live="polite">
+      <p className="text-[13px] text-reluz-muted" aria-live="polite">
         {active === 0 ? "Tudo desligado." : `${active} de ${PREFS.length} ligadas.`}
       </p>
     </form>

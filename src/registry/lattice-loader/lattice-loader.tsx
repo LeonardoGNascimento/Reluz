@@ -67,29 +67,29 @@ const EASE_OUT = "cubic-bezier(0.23, 1, 0.32, 1)";
 const EASE_IN_OUT = "cubic-bezier(0.77, 0, 0.175, 1)";
 
 const CSS = `
-@keyframes lume-lattice-62 { 0%, 100% { opacity: var(--ll-idle); } 18%, 42% { opacity: var(--ll-peak); } 62% { opacity: var(--ll-idle); } }
-@keyframes lume-lattice-45 { 0%, 100% { opacity: var(--ll-idle); } 13%, 31% { opacity: var(--ll-peak); } 45% { opacity: var(--ll-idle); } }
-@keyframes lume-lattice-35 { 0%, 100% { opacity: var(--ll-idle); } 10%, 24% { opacity: var(--ll-peak); } 35% { opacity: var(--ll-idle); } }
-@keyframes lume-lattice-25 { 0%, 100% { opacity: var(--ll-idle); } 7%, 17% { opacity: var(--ll-peak); } 25% { opacity: var(--ll-idle); } }
-.lume-ll-cell { width: var(--ll-cell); height: var(--ll-cell); background: var(--ll-color); border-radius: max(1px, calc(var(--ll-cell) * 0.25)); opacity: var(--ll-idle); }
-.lume-ll[data-shape="round"] .lume-ll-cell { border-radius: 9999px; }
-.lume-ll-run { grid-area: 1 / 1; display: grid; grid-template-columns: repeat(var(--ll-n), var(--ll-cell)); gap: var(--ll-gap); transition: opacity 200ms ease; }
-.lume-ll-run > .lume-ll-cell[data-anim] { animation-duration: var(--ll-cycle); animation-iteration-count: infinite; animation-timing-function: ${EASE_IN_OUT}; }
-.lume-ll[data-glow] .lume-ll-run > .lume-ll-cell[data-anim] { box-shadow: 0 0 calc(var(--ll-cell) * 1.2) calc(var(--ll-cell) * 0.12) var(--ll-glow); }
-.lume-ll[data-status="done"] .lume-ll-run, .lume-ll[data-status="error"] .lume-ll-run { opacity: 0; }
-.lume-ll[data-status="done"] .lume-ll-run > .lume-ll-cell, .lume-ll[data-status="error"] .lume-ll-run > .lume-ll-cell { animation-play-state: paused; }
-.lume-ll-mark { grid-area: 1 / 1; display: grid; grid-template-columns: repeat(var(--ll-n), var(--ll-cell)); gap: var(--ll-gap); transform-origin: center; opacity: 0; transform: scale(0.9); transition: opacity 160ms ${EASE_OUT}, transform 160ms ${EASE_OUT}; }
-.lume-ll[data-status="done"] .lume-ll-mark, .lume-ll[data-status="error"] .lume-ll-mark { opacity: 1; transform: none; transition: opacity 200ms ease, transform 200ms ${EASE_OUT}; }
-.lume-ll-mark > .lume-ll-cell { transition: opacity 200ms ease, background-color 200ms ease; }
-.lume-ll-mark > .lume-ll-cell[data-on] { background: var(--ll-mark); opacity: var(--ll-peak); }
-.lume-ll[data-glow] .lume-ll-mark > .lume-ll-cell[data-on] { box-shadow: 0 0 calc(var(--ll-cell) * 1.2) calc(var(--ll-cell) * 0.12) var(--ll-mark-glow); }
-.lume-ll-text { position: absolute; top: 0; left: 0; white-space: nowrap; opacity: 0; filter: blur(2px); transition: opacity 200ms ease, filter 200ms ease; }
-.lume-ll-text[data-active] { position: static; opacity: 1; filter: blur(0); }
+@keyframes reluz-lattice-62 { 0%, 100% { opacity: var(--ll-idle); } 18%, 42% { opacity: var(--ll-peak); } 62% { opacity: var(--ll-idle); } }
+@keyframes reluz-lattice-45 { 0%, 100% { opacity: var(--ll-idle); } 13%, 31% { opacity: var(--ll-peak); } 45% { opacity: var(--ll-idle); } }
+@keyframes reluz-lattice-35 { 0%, 100% { opacity: var(--ll-idle); } 10%, 24% { opacity: var(--ll-peak); } 35% { opacity: var(--ll-idle); } }
+@keyframes reluz-lattice-25 { 0%, 100% { opacity: var(--ll-idle); } 7%, 17% { opacity: var(--ll-peak); } 25% { opacity: var(--ll-idle); } }
+.reluz-ll-cell { width: var(--ll-cell); height: var(--ll-cell); background: var(--ll-color); border-radius: max(1px, calc(var(--ll-cell) * 0.25)); opacity: var(--ll-idle); }
+.reluz-ll[data-shape="round"] .reluz-ll-cell { border-radius: 9999px; }
+.reluz-ll-run { grid-area: 1 / 1; display: grid; grid-template-columns: repeat(var(--ll-n), var(--ll-cell)); gap: var(--ll-gap); transition: opacity 200ms ease; }
+.reluz-ll-run > .reluz-ll-cell[data-anim] { animation-duration: var(--ll-cycle); animation-iteration-count: infinite; animation-timing-function: ${EASE_IN_OUT}; }
+.reluz-ll[data-glow] .reluz-ll-run > .reluz-ll-cell[data-anim] { box-shadow: 0 0 calc(var(--ll-cell) * 1.2) calc(var(--ll-cell) * 0.12) var(--ll-glow); }
+.reluz-ll[data-status="done"] .reluz-ll-run, .reluz-ll[data-status="error"] .reluz-ll-run { opacity: 0; }
+.reluz-ll[data-status="done"] .reluz-ll-run > .reluz-ll-cell, .reluz-ll[data-status="error"] .reluz-ll-run > .reluz-ll-cell { animation-play-state: paused; }
+.reluz-ll-mark { grid-area: 1 / 1; display: grid; grid-template-columns: repeat(var(--ll-n), var(--ll-cell)); gap: var(--ll-gap); transform-origin: center; opacity: 0; transform: scale(0.9); transition: opacity 160ms ${EASE_OUT}, transform 160ms ${EASE_OUT}; }
+.reluz-ll[data-status="done"] .reluz-ll-mark, .reluz-ll[data-status="error"] .reluz-ll-mark { opacity: 1; transform: none; transition: opacity 200ms ease, transform 200ms ${EASE_OUT}; }
+.reluz-ll-mark > .reluz-ll-cell { transition: opacity 200ms ease, background-color 200ms ease; }
+.reluz-ll-mark > .reluz-ll-cell[data-on] { background: var(--ll-mark); opacity: var(--ll-peak); }
+.reluz-ll[data-glow] .reluz-ll-mark > .reluz-ll-cell[data-on] { box-shadow: 0 0 calc(var(--ll-cell) * 1.2) calc(var(--ll-cell) * 0.12) var(--ll-mark-glow); }
+.reluz-ll-text { position: absolute; top: 0; left: 0; white-space: nowrap; opacity: 0; filter: blur(2px); transition: opacity 200ms ease, filter 200ms ease; }
+.reluz-ll-text[data-active] { position: static; opacity: 1; filter: blur(0); }
 @media (prefers-reduced-motion: reduce) {
-  .lume-ll-run { --ll-peak: 0.7; }
-  .lume-ll-run > .lume-ll-cell[data-anim] { animation-delay: 0ms !important; animation-duration: 1400ms !important; }
-  .lume-ll-mark { transform: none !important; }
-  .lume-ll-text { filter: none !important; }
+  .reluz-ll-run { --ll-peak: 0.7; }
+  .reluz-ll-run > .reluz-ll-cell[data-anim] { animation-delay: 0ms !important; animation-duration: 1400ms !important; }
+  .reluz-ll-mark { transform: none !important; }
+  .reluz-ll-text { filter: none !important; }
 }
 `;
 
@@ -148,7 +148,7 @@ export function LatticeLoader({
   const loop = def.loop ?? maxDelay + 1;
   const unit = step * (def.scale ?? 1);
   const lit = def.lit ?? 0.62;
-  const keyframes = `lume-lattice-${Math.round(lit * 100)}`;
+  const keyframes = `reluz-lattice-${Math.round(lit * 100)}`;
   const markOn = new Set((status === "error" ? CROSS : CHECK)[grid]);
   const activeLabel = status === "done" ? doneLabel : status === "error" ? errorLabel : label;
   const markColor = status === "error" ? errorColor : doneColor;
@@ -176,31 +176,31 @@ export function LatticeLoader({
   return (
     <span
       role="status"
-      className={`lume-ll${className ? ` ${className}` : ""}`}
+      className={`reluz-ll${className ? ` ${className}` : ""}`}
       data-status={status}
       data-shape={shape}
       data-glow={glow ? "" : undefined}
       style={vars}
     >
       <style>{CSS}</style>
-        <span style={{ display: "grid", flexShrink: 0 }} aria-hidden="true" className="lume-ll-wrap">
-          <span className="lume-ll-run">
+        <span style={{ display: "grid", flexShrink: 0 }} aria-hidden="true" className="reluz-ll-wrap">
+          <span className="reluz-ll-run">
             {delays.map((d, i) =>
               d === null ? (
-                <span key={i} className="lume-ll-cell" style={{ opacity: idleOpacity * 0.47 }} />
+                <span key={i} className="reluz-ll-cell" style={{ opacity: idleOpacity * 0.47 }} />
               ) : (
                 <span
                   key={i}
-                  className="lume-ll-cell"
+                  className="reluz-ll-cell"
                   data-anim=""
                   style={{ animationName: keyframes, animationDelay: `${Math.round(d * unit)}ms` }}
                 />
               ),
             )}
           </span>
-          <span className="lume-ll-mark">
+          <span className="reluz-ll-mark">
             {delays.map((_, i) => (
-              <span key={i} className="lume-ll-cell" data-on={markOn.has(i) ? "" : undefined} />
+              <span key={i} className="reluz-ll-cell" data-on={markOn.has(i) ? "" : undefined} />
             ))}
           </span>
         </span>
@@ -208,7 +208,7 @@ export function LatticeLoader({
           {[label, doneLabel, errorLabel].map((t, i) => {
             const active = t === activeLabel && (i === (status === "working" ? 0 : status === "done" ? 1 : 2));
             return (
-              <span key={i} className="lume-ll-text" data-active={active ? "" : undefined}>
+              <span key={i} className="reluz-ll-text" data-active={active ? "" : undefined}>
                 {t}
               </span>
             );

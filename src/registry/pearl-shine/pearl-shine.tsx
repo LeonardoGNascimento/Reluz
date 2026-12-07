@@ -22,8 +22,8 @@ export type PearlShineProps = {
   style?: CSSProperties;
 };
 
-const CSS = `@keyframes lume-pearl-shine{from{background-position:100% 0}to{background-position:-50% 0}}
-@media (prefers-reduced-motion:reduce){.lume-pearl-shine{animation:none!important;background-position:100% 0!important}}`;
+const CSS = `@keyframes reluz-pearl-shine{from{background-position:100% 0}to{background-position:-50% 0}}
+@media (prefers-reduced-motion:reduce){.reluz-pearl-shine{animation:none!important;background-position:100% 0!important}}`;
 
 /**
  * Um brilho perolado atravessa o texto devagar. Só um gradiente recortado
@@ -52,11 +52,11 @@ export function PearlShine({
     WebkitTextFillColor: "transparent",
     animation: disabled
       ? "none"
-      : `lume-pearl-shine ${speed}s cubic-bezier(0.45, 0, 0.25, 1) infinite`,
+      : `reluz-pearl-shine ${speed}s cubic-bezier(0.45, 0, 0.25, 1) infinite`,
     ...style,
   };
   return (
-    <Tag className={`lume-pearl-shine ${className}`} style={merged}>
+    <Tag className={`reluz-pearl-shine ${className}`} style={merged}>
       {children}
       <style>{CSS}</style>
     </Tag>

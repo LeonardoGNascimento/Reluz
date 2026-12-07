@@ -12,7 +12,7 @@ export type LiquidGlassLogoHandle = {
 };
 
 export type LiquidGlassLogoProps = {
-  /** URL da imagem do logo: SVG, PNG, WebP ou data URL. Padrão: marca "lume". */
+  /** URL da imagem do logo: SVG, PNG, WebP ou data URL. Padrão: marca "reluz". */
   logo?: string;
   /** Lado da placa de vidro, em pixels. Logo, lente e tudo mais encolhem juntos para caber no container. */
   logoSize?: number;
@@ -85,8 +85,8 @@ export type LiquidGlassLogoProps = {
 /** Duração da revelação em velocidade 1, em segundos. */
 const DURATION = 1.8;
 
-// Marca "lume": círculo cheio com um pequeno furo de luz.
-const LUME_LOGO =
+// Marca "reluz": círculo cheio com um pequeno furo de luz.
+const RELUZ_LOGO =
   "data:image/svg+xml;utf8," +
   encodeURIComponent(
     `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><mask id="m"><rect width="200" height="200" fill="#fff"/><path d="M-10 168L-10 150L210 42L210 60Z" fill="#000"/><circle cx="64" cy="62" r="21" fill="#000"/><circle cx="142" cy="140" r="9" fill="#000"/></mask><rect width="200" height="200" rx="47" fill="#000" mask="url(#m)"/></svg>`,
@@ -365,7 +365,7 @@ export function LiquidGlassLogo({
     api.current.wake();
   });
 
-  const logoSrc = logo ?? LUME_LOGO;
+  const logoSrc = logo ?? RELUZ_LOGO;
   useEffect(() => {
     api.current.reloadTexture();
   }, [logoSrc, resolved.logoColor]);

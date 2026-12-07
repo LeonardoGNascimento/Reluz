@@ -54,7 +54,7 @@ function Mark({ size, children }: { size: number; children: ReactNode }) {
 
 /** Marcas fictícias, só formas geométricas simples. */
 const DEFAULT_LOGOS: { name: string; color: string; draw: ReactNode }[] = [
-  { name: "Lume", color: "#18181a", draw: <circle cx="12" cy="12" r="10" /> },
+  { name: "Reluz", color: "#18181a", draw: <circle cx="12" cy="12" r="10" /> },
   { name: "Prisma", color: "#e2572b", draw: <path d="M12 2.5 22 20H2Z" /> },
   { name: "Colmeia", color: "#d99a1c", draw: <path d="M12 1.5 21 6.75v10.5L12 22.5 3 17.25V6.75ZM12 7.5l-4 2.3v4.4l4 2.3 4-2.3V9.8Z" fillRule="evenodd" /> },
   { name: "Faísca", color: "#7a5af8", draw: <path d="M12 1c.9 6.2 4.8 10.1 11 11-6.2.9-10.1 4.8-11 11-.9-6.2-4.8-10.1-11-11C7.2 11.1 11.1 7.2 12 1Z" /> },

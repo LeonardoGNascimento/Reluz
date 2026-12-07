@@ -91,10 +91,10 @@ function Mark() {
   );
 }
 
-const CSS = `.lume-orbit-spin{animation:lume-orbit-spin linear infinite}
-.lume-orbit-hover:hover .lume-orbit-spin{animation-play-state:paused}
-@keyframes lume-orbit-spin{to{rotate:360deg}}
-@media (prefers-reduced-motion:reduce){.lume-orbit-spin{animation:none}}`;
+const CSS = `.reluz-orbit-spin{animation:reluz-orbit-spin linear infinite}
+.reluz-orbit-hover:hover .reluz-orbit-spin{animation-play-state:paused}
+@keyframes reluz-orbit-spin{to{rotate:360deg}}
+@media (prefers-reduced-motion:reduce){.reluz-orbit-spin{animation:none}}`;
 
 export function OrbitRings({
   items = DEFAULT_ITEMS,
@@ -115,7 +115,7 @@ export function OrbitRings({
     <div
       role="img"
       aria-label="Equipe em órbita"
-      className={`lume-orbit-root relative mx-auto aspect-square ${pauseOnHover ? "lume-orbit-hover" : ""} ${className ?? ""}`}
+      className={`reluz-orbit-root relative mx-auto aspect-square ${pauseOnHover ? "reluz-orbit-hover" : ""} ${className ?? ""}`}
       style={{ width: `min(${size}px, 100%, 50vw)`, ...style }}
     >
       {counts.map((count, r) => {
@@ -132,7 +132,7 @@ export function OrbitRings({
               className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full border border-dashed border-current opacity-[0.16]"
               style={{ width: `${radius * 2}%`, height: `${radius * 2}%` }}
             />
-            <div className="lume-orbit-spin absolute inset-0" style={{ animationDuration: `${lap}s`, animationDirection: dir }}>
+            <div className="reluz-orbit-spin absolute inset-0" style={{ animationDuration: `${lap}s`, animationDirection: dir }}>
               {ids.map((id, k) => {
                 const a = ((base + (360 * k) / count) * Math.PI) / 180;
                 const item = list[id % list.length];
@@ -142,7 +142,7 @@ export function OrbitRings({
                     className="absolute aspect-square -translate-x-1/2 -translate-y-1/2"
                     style={{ left: `${(50 + radius * Math.cos(a)).toFixed(3)}%`, top: `${(50 + radius * Math.sin(a)).toFixed(3)}%`, width: `${tile}%` }}
                   >
-                    <div className="lume-orbit-spin h-full w-full" style={{ animationDuration: `${lap}s`, animationDirection: back }}>
+                    <div className="reluz-orbit-spin h-full w-full" style={{ animationDuration: `${lap}s`, animationDirection: back }}>
                       <Token item={item} fallbackShape={SHAPES[id % SHAPES.length]} fallbackColor={COLORS[id % COLORS.length]} />
                     </div>
                   </div>

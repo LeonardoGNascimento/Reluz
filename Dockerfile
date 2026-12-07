@@ -1,5 +1,5 @@
 # syntax=docker/dockerfile:1
-# Imagem de produção do site da lume (Next.js 16, build standalone).
+# Imagem de produção do site da reluz (Next.js 16, build standalone).
 # Dokploy: Build Type = Dockerfile, porta 3000. Nenhuma variável de ambiente é obrigatória.
 
 ARG NODE_VERSION=22-alpine

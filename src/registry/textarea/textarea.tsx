@@ -211,12 +211,12 @@ export function Textarea({
         aria-describedby={describedIds}
         data-invalid={isInvalid ? "" : undefined}
         className={[
-          "block w-full min-w-0 rounded-lume border border-lume-border bg-lume-bg text-lume-fg shadow-lume outline-none",
-          "placeholder:text-lume-muted",
+          "block w-full min-w-0 rounded-reluz border border-reluz-border bg-reluz-bg text-reluz-fg shadow-reluz outline-none",
+          "placeholder:text-reluz-muted",
           "transition-[border-color,box-shadow,background-color] duration-200 ease-out",
-          "hover:border-lume-muted/60 focus:border-lume-ring focus:ring-[3px] focus:ring-lume-ring/20",
-          "data-[invalid]:border-lume-danger data-[invalid]:focus:ring-lume-danger/25",
-          "read-only:bg-lume-subtle read-only:cursor-default",
+          "hover:border-reluz-muted/60 focus:border-reluz-ring focus:ring-[3px] focus:ring-reluz-ring/20",
+          "data-[invalid]:border-reluz-danger data-[invalid]:focus:ring-reluz-danger/25",
+          "read-only:bg-reluz-subtle read-only:cursor-default",
           "disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50",
           SIZES[size],
           RESIZE[effectiveResize],
@@ -230,7 +230,7 @@ export function Textarea({
             id={counterId}
             className={[
               "text-[13px] tabular-nums transition-colors duration-200",
-              overLimit ? "text-lume-danger" : nearLimit ? "text-lume-warning" : "text-lume-muted",
+              overLimit ? "text-reluz-danger" : nearLimit ? "text-reluz-warning" : "text-reluz-muted",
             ].join(" ")}
           >
             <span aria-hidden>{maxLength !== undefined ? `${length}/${maxLength}` : length}</span>

@@ -1,12 +1,12 @@
-// Gera o registro da lume em public/r/: um JSON por componente (formato registry-item do shadcn) + index.json.
-// Roda no `prebuild`. Base pública dos URLs: LUME_REGISTRY_URL (padrão: o GitHub, que já serve public/r/ sem deploy).
+// Gera o registro da reluz em public/r/: um JSON por componente (formato registry-item do shadcn) + index.json.
+// Roda no `prebuild`. Base pública dos URLs: RELUZ_REGISTRY_URL (padrão: o GitHub, que já serve public/r/ sem deploy).
 import { readdir, readFile, writeFile, mkdir, rm } from "node:fs/promises";
 import path from "node:path";
 
 const ROOT = path.resolve(import.meta.dirname, "..");
 const SRC = path.join(ROOT, "src/registry");
 const OUT = path.join(ROOT, "public/r");
-const BASE = (process.env.LUME_REGISTRY_URL || "https://raw.githubusercontent.com/LeonardoGNascimento/Lume/main/public/r").replace(/\/$/, "");
+const BASE = (process.env.RELUZ_REGISTRY_URL || "https://raw.githubusercontent.com/LeonardoGNascimento/Lume/main/public/r").replace(/\/$/, "");
 const SCHEMA = "https://ui.shadcn.com/schema/registry-item.json";
 
 const str = (src, key) => {
@@ -25,7 +25,7 @@ const depsOf = (code) => {
   return [...deps].sort();
 };
 
-const usesTokens = (code) => /\b(?:bg|text|border|ring|ring-offset|shadow|rounded)-lume\b|-lume-(?:bg|fg|muted|subtle|border|ring|accent|danger|success|warning|overlay)\b/.test(code);
+const usesTokens = (code) => /\b(?:bg|text|border|ring|ring-offset|shadow|rounded)-reluz\b|-reluz-(?:bg|fg|muted|subtle|border|ring|accent|danger|success|warning|overlay)\b/.test(code);
 
 await rm(OUT, { recursive: true, force: true });
 await mkdir(OUT, { recursive: true });
@@ -33,14 +33,14 @@ await mkdir(OUT, { recursive: true });
 const index = [];
 
 // Tokens do kit base: um item próprio, instalado uma vez.
-const tokensCss = await readFile(path.join(ROOT, "src/styles/lume.css"), "utf8");
+const tokensCss = await readFile(path.join(ROOT, "src/styles/reluz.css"), "utf8");
 const tokens = {
   $schema: SCHEMA,
   name: "tokens",
   type: "registry:style",
-  title: "Tokens da lume",
+  title: "Tokens da reluz",
   description: "Cores, raio e sombras do kit base para tema claro e escuro. Importe depois do Tailwind no CSS global.",
-  files: [{ path: "styles/lume.css", type: "registry:file", target: "styles/lume.css", content: tokensCss }],
+  files: [{ path: "styles/reluz.css", type: "registry:file", target: "styles/reluz.css", content: tokensCss }],
 };
 await writeFile(path.join(OUT, "tokens.json"), JSON.stringify(tokens, null, 2) + "\n");
 index.push({ name: "tokens", type: tokens.type, title: tokens.title, description: tokens.description });
@@ -64,7 +64,7 @@ for (const slug of (await readdir(SRC, { withFileTypes: true })).filter((d) => d
     categories: [str(meta, "category")].filter(Boolean),
     dependencies: depsOf(code),
     registryDependencies: usesTokens(code) ? [`${BASE}/tokens.json`] : [],
-    files: [{ path: `registry/${slug}/${slug}.tsx`, type: "registry:ui", target: `components/lume/${slug}.tsx`, content: code }],
+    files: [{ path: `registry/${slug}/${slug}.tsx`, type: "registry:ui", target: `components/reluz/${slug}.tsx`, content: code }],
   };
   await writeFile(path.join(OUT, `${slug}.json`), JSON.stringify(item, null, 2) + "\n");
   index.push({ name: slug, type: item.type, title: item.title, description: item.description, categories: item.categories, dependencies: item.dependencies, tokens: item.registryDependencies.length > 0 });
@@ -72,6 +72,6 @@ for (const slug of (await readdir(SRC, { withFileTypes: true })).filter((d) => d
 
 await writeFile(
   path.join(OUT, "index.json"),
-  JSON.stringify({ $schema: "https://ui.shadcn.com/schema/registry.json", name: "lume", homepage: "https://github.com/LeonardoGNascimento/Lume", items: index }, null, 2) + "\n",
+  JSON.stringify({ $schema: "https://ui.shadcn.com/schema/registry.json", name: "reluz", homepage: "https://github.com/LeonardoGNascimento/Lume", items: index }, null, 2) + "\n",
 );
-console.log(`lume: ${index.length - 1} componentes + tokens em public/r (base ${BASE})`);
+console.log(`reluz: ${index.length - 1} componentes + tokens em public/r (base ${BASE})`);

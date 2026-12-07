@@ -34,12 +34,12 @@ function Field({
   const msg = error ?? hint;
   return (
     <div className="flex flex-col gap-1.5">
-      <label htmlFor={id} className="text-sm font-medium text-lume-fg">
+      <label htmlFor={id} className="text-sm font-medium text-reluz-fg">
         {label}
       </label>
       {children({ id, "aria-describedby": msg ? msgId : undefined })}
       {msg && (
-        <p id={msgId} className={`text-[13px] ${error ? "text-lume-danger" : "text-lume-muted"}`}>
+        <p id={msgId} className={`text-[13px] ${error ? "text-reluz-danger" : "text-reluz-muted"}`}>
           {msg}
         </p>
       )}

@@ -42,25 +42,25 @@ const REACT_AT = 1.92; // momento da onda em que a carga contorna a pílula
 const PAD_FADE = 0.45;
 
 const CSS = `
-.lume-ew{--ew-wire:light-dark(rgb(0 0 0/.16),rgb(255 255 255/.21));--ew-dim:light-dark(#7a7a7a,#969696);--ew-on:light-dark(#000,#fff);--ew-pad:light-dark(#c9c9c9,#3a3a3a);
+.reluz-ew{--ew-wire:light-dark(rgb(0 0 0/.16),rgb(255 255 255/.21));--ew-dim:light-dark(#7a7a7a,#969696);--ew-on:light-dark(#000,#fff);--ew-pad:light-dark(#c9c9c9,#3a3a3a);
   position:relative;width:min(100%,960px);aspect-ratio:960/540;overflow:hidden}
-.lume-ew > svg{position:absolute;inset:0;width:100%;height:100%}
-.lume-ew .ew-wire{fill:none;stroke:var(--ew-wire);stroke-width:1.1}
-.lume-ew .ew-pulse{fill:none;stroke:var(--ew-c);stroke-width:1.7;stroke-linecap:round;opacity:0}
-.lume-ew .ew-pill{position:absolute;left:41.25%;top:44.4444%;width:17.5%;height:11.1111%;padding:0;border:0;border-radius:999px;cursor:pointer;
+.reluz-ew > svg{position:absolute;inset:0;width:100%;height:100%}
+.reluz-ew .ew-wire{fill:none;stroke:var(--ew-wire);stroke-width:1.1}
+.reluz-ew .ew-pulse{fill:none;stroke:var(--ew-c);stroke-width:1.7;stroke-linecap:round;opacity:0}
+.reluz-ew .ew-pill{position:absolute;left:41.25%;top:44.4444%;width:17.5%;height:11.1111%;padding:0;border:0;border-radius:999px;cursor:pointer;
   display:grid;place-items:center;container-type:size;color:var(--ew-dim);font:inherit;
   background:linear-gradient(180deg,light-dark(#f0f0f0,#1f1f1f),light-dark(#e6e6e6,#191919));
   box-shadow:inset 0 1px 0 light-dark(#fff,rgb(255 255 255/.05)),0 0 0 1px light-dark(rgb(0 0 0/.06),rgb(255 255 255/.05)),0 10px 30px -10px light-dark(rgb(0 0 0/.15),rgb(0 0 0/.9));
   transition:transform .4s cubic-bezier(.2,.9,.25,1);animation:ew-in .8s ease backwards;-webkit-tap-highlight-color:transparent}
-.lume-ew .ew-pill:hover{transform:scale(1.03)}
-.lume-ew .ew-pill:active{transform:scale(.97)}
-.lume-ew .ew-pill:focus-visible{outline:1.5px solid var(--ew-c);outline-offset:4px}
-.lume-ew .ew-word{display:flex;font-weight:600;font-size:clamp(9px,30cqh,19px);letter-spacing:-.01em;white-space:pre;line-height:1}
-.lume-ew .ew-word span{display:inline-block}
-.lume-ew .ew-trace{fill:none;stroke:var(--ew-on);stroke-width:1.4;stroke-linecap:round;stroke-dasharray:.3 1.4;stroke-dashoffset:.3;opacity:0;vector-effect:non-scaling-stroke}
-.lume-ew .ew-pad{position:absolute;width:7.1429%;height:6.6667%;border-radius:2px;background:var(--ew-pad);transform:translate(-50%,-50%)}
+.reluz-ew .ew-pill:hover{transform:scale(1.03)}
+.reluz-ew .ew-pill:active{transform:scale(.97)}
+.reluz-ew .ew-pill:focus-visible{outline:1.5px solid var(--ew-c);outline-offset:4px}
+.reluz-ew .ew-word{display:flex;font-weight:600;font-size:clamp(9px,30cqh,19px);letter-spacing:-.01em;white-space:pre;line-height:1}
+.reluz-ew .ew-word span{display:inline-block}
+.reluz-ew .ew-trace{fill:none;stroke:var(--ew-on);stroke-width:1.4;stroke-linecap:round;stroke-dasharray:.3 1.4;stroke-dashoffset:.3;opacity:0;vector-effect:non-scaling-stroke}
+.reluz-ew .ew-pad{position:absolute;width:7.1429%;height:6.6667%;border-radius:2px;background:var(--ew-pad);transform:translate(-50%,-50%)}
 @keyframes ew-in{from{opacity:0}to{opacity:1}}
-@media (prefers-reduced-motion:reduce){.lume-ew .ew-pill{animation:none;transition:none}}
+@media (prefers-reduced-motion:reduce){.reluz-ew .ew-pill{animation:none;transition:none}}
 `;
 
 export function ElectroWave({
@@ -225,7 +225,7 @@ export function ElectroWave({
   const rootStyle = { "--ew-c": color, ...style } as CSSProperties;
 
   return (
-    <div ref={rootRef} className={["lume-ew", className].filter(Boolean).join(" ")} style={rootStyle}>
+    <div ref={rootRef} className={["reluz-ew", className].filter(Boolean).join(" ")} style={rootStyle}>
       <style>{CSS}</style>
       <svg viewBox="0 0 960 540" aria-hidden="true">
         <defs>

@@ -27,7 +27,7 @@ export function Demo({ size = "md", disabled, invalid, showDescription = true }:
   return (
     <form className="flex w-full max-w-[320px] flex-col gap-3.5" onSubmit={(e) => e.preventDefault()}>
       <fieldset className="m-0 flex min-w-0 flex-col gap-3.5 border-0 p-0">
-        <legend className="mb-3 p-0 text-sm font-semibold text-lume-fg">Comodidades</legend>
+        <legend className="mb-3 p-0 text-sm font-semibold text-reluz-fg">Comodidades</legend>
         <Checkbox
           size={size}
           disabled={disabled}
@@ -36,7 +36,7 @@ export function Demo({ size = "md", disabled, invalid, showDescription = true }:
           checked={all}
           onCheckedChange={(on) => setPicked(on ? OPTIONS.map((o) => o.id) : [])}
         />
-        <div className="ml-[9px] flex flex-col gap-3.5 border-l border-lume-border pl-5">
+        <div className="ml-[9px] flex flex-col gap-3.5 border-l border-reluz-border pl-5">
           {OPTIONS.map((o) => (
             <Checkbox
               key={o.id}
@@ -53,7 +53,7 @@ export function Demo({ size = "md", disabled, invalid, showDescription = true }:
           ))}
         </div>
       </fieldset>
-      <p className="text-[13px] text-lume-muted" aria-live="polite">
+      <p className="text-[13px] text-reluz-muted" aria-live="polite">
         {picked.length === 0 ? "Nenhuma selecionada." : `${picked.length} de ${OPTIONS.length} selecionadas.`}
       </p>
     </form>

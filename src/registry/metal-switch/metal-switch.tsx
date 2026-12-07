@@ -238,30 +238,30 @@ function settled(s: Sim, p: Params) {
 /* ------------------------------------------------------------------ */
 
 const STYLE = `
-.lume-ms { display: inline-flex; align-items: center; gap: 14px; font: inherit; color: light-dark(#0b0b0c, #f5f5f7); cursor: pointer; user-select: none; -webkit-tap-highlight-color: transparent; }
-.lume-ms[data-disabled="true"] { cursor: default; }
-.lume-ms-track {
+.reluz-ms { display: inline-flex; align-items: center; gap: 14px; font: inherit; color: light-dark(#0b0b0c, #f5f5f7); cursor: pointer; user-select: none; -webkit-tap-highlight-color: transparent; }
+.reluz-ms[data-disabled="true"] { cursor: default; }
+.reluz-ms-track {
   position: relative; flex: none; width: var(--ms-w); height: var(--ms-h); border: 0; padding: 0; border-radius: 999px;
   background: light-dark(#e4e5e9, #1d1d21);
   box-shadow: inset 0 2px 5px light-dark(#0000001f, #000000b0), inset 0 -1px 0 light-dark(#ffffff, #ffffff12), 0 1px 0 light-dark(#ffffff, #ffffff08);
   cursor: inherit; outline: none; touch-action: none; transition: background 0.45s ease;
 }
-.lume-ms-track[aria-checked="true"] { background: light-dark(#141416, #3a3b41); }
-.lume-ms-track:focus-visible { box-shadow: 0 0 0 3px light-dark(#0b0b0c40, #ffffff55); }
-.lume-ms-track:disabled { opacity: 0.5; }
-.lume-ms-marks { position: absolute; inset: 0; display: flex; align-items: center; justify-content: space-between; padding: 0 calc(var(--ms-h) * 0.36); pointer-events: none; }
-.lume-ms-marks i { width: 2px; height: calc(var(--ms-h) * 0.3); border-radius: 2px; background: light-dark(#ffffffcc, #ffffff99); transition: opacity 0.3s ease; }
-.lume-ms-marks b { width: calc(var(--ms-h) * 0.26); height: calc(var(--ms-h) * 0.26); border: 1.6px solid light-dark(#0000004d, #ffffff40); border-radius: 50%; transition: opacity 0.3s ease; }
-.lume-ms-track[aria-checked="false"] .lume-ms-marks i, .lume-ms-track[aria-checked="true"] .lume-ms-marks b { opacity: 0; }
-.lume-ms-canvas { position: absolute; left: calc(var(--ms-pad) * -1); top: calc(var(--ms-pad) * -1); width: calc(100% + var(--ms-pad) * 2); height: calc(100% + var(--ms-pad) * 2); pointer-events: none; }
-.lume-ms-pin { position: absolute; top: 4px; left: 4px; width: calc(var(--ms-h) - 8px); height: calc(var(--ms-h) - 8px); border-radius: 50%; display: none;
+.reluz-ms-track[aria-checked="true"] { background: light-dark(#141416, #3a3b41); }
+.reluz-ms-track:focus-visible { box-shadow: 0 0 0 3px light-dark(#0b0b0c40, #ffffff55); }
+.reluz-ms-track:disabled { opacity: 0.5; }
+.reluz-ms-marks { position: absolute; inset: 0; display: flex; align-items: center; justify-content: space-between; padding: 0 calc(var(--ms-h) * 0.36); pointer-events: none; }
+.reluz-ms-marks i { width: 2px; height: calc(var(--ms-h) * 0.3); border-radius: 2px; background: light-dark(#ffffffcc, #ffffff99); transition: opacity 0.3s ease; }
+.reluz-ms-marks b { width: calc(var(--ms-h) * 0.26); height: calc(var(--ms-h) * 0.26); border: 1.6px solid light-dark(#0000004d, #ffffff40); border-radius: 50%; transition: opacity 0.3s ease; }
+.reluz-ms-track[aria-checked="false"] .reluz-ms-marks i, .reluz-ms-track[aria-checked="true"] .reluz-ms-marks b { opacity: 0; }
+.reluz-ms-canvas { position: absolute; left: calc(var(--ms-pad) * -1); top: calc(var(--ms-pad) * -1); width: calc(100% + var(--ms-pad) * 2); height: calc(100% + var(--ms-pad) * 2); pointer-events: none; }
+.reluz-ms-pin { position: absolute; top: 4px; left: 4px; width: calc(var(--ms-h) - 8px); height: calc(var(--ms-h) - 8px); border-radius: 50%; display: none;
   background: conic-gradient(from 210deg, #f4f5f7, #9aa0a8 18%, #fdfdfd 30%, #6b7078 44%, #e9ebee 58%, #8d939b 72%, #ffffff 86%, #f4f5f7); box-shadow: 0 2px 6px #0000004d; transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1); }
-.lume-ms-track[aria-checked="true"] .lume-ms-pin { transform: translateX(calc(var(--ms-w) - var(--ms-h))); }
-.lume-ms[data-metal="css"] .lume-ms-pin { display: block; }
-.lume-ms[data-metal="css"] .lume-ms-canvas { display: none; }
-.lume-ms-label { display: grid; line-height: 1.25; }
-.lume-ms-label small { color: light-dark(#6b6c72, #9a9aa2); font-size: 0.86em; }
-@media (prefers-reduced-motion: reduce) { .lume-ms-track, .lume-ms-marks i, .lume-ms-marks b, .lume-ms-pin { transition-duration: 0.01ms; } }
+.reluz-ms-track[aria-checked="true"] .reluz-ms-pin { transform: translateX(calc(var(--ms-w) - var(--ms-h))); }
+.reluz-ms[data-metal="css"] .reluz-ms-pin { display: block; }
+.reluz-ms[data-metal="css"] .reluz-ms-canvas { display: none; }
+.reluz-ms-label { display: grid; line-height: 1.25; }
+.reluz-ms-label small { color: light-dark(#6b6c72, #9a9aa2); font-size: 0.86em; }
+@media (prefers-reduced-motion: reduce) { .reluz-ms-track, .reluz-ms-marks i, .reluz-ms-marks b, .reluz-ms-pin { transition-duration: 0.01ms; } }
 `;
 
 type GL = {
@@ -556,7 +556,7 @@ export function MetalSwitch({
 
   return (
     <label
-      className={`lume-ms${className ? ` ${className}` : ""}`}
+      className={`reluz-ms${className ? ` ${className}` : ""}`}
       data-metal={metal}
       data-disabled={disabled}
       htmlFor={btnId}
@@ -573,7 +573,7 @@ export function MetalSwitch({
         aria-checked={checked}
         aria-label={label ? undefined : ariaLabel}
         disabled={disabled}
-        className="lume-ms-track"
+        className="reluz-ms-track"
         style={{ "--ms-w": `${w}px`, "--ms-h": `${h}px`, "--ms-pad": `${pad}px` } as CSSProperties}
         onPointerDown={onPointerDown}
         onPointerUp={onPointerEnd}
@@ -581,16 +581,16 @@ export function MetalSwitch({
         onClick={onClick}
         onKeyDown={onKeyDown}
       >
-        <span className="lume-ms-marks" aria-hidden="true">
+        <span className="reluz-ms-marks" aria-hidden="true">
           <i />
           <b />
         </span>
-        <span className="lume-ms-pin" aria-hidden="true" />
-        <canvas ref={canvasRef} className="lume-ms-canvas" aria-hidden="true" />
+        <span className="reluz-ms-pin" aria-hidden="true" />
+        <canvas ref={canvasRef} className="reluz-ms-canvas" aria-hidden="true" />
       </button>
       {name && checked ? <input type="hidden" name={name} value={value} /> : null}
       {label || description ? (
-        <span className="lume-ms-label">
+        <span className="reluz-ms-label">
           {label}
           {description ? <small>{description}</small> : null}
         </span>

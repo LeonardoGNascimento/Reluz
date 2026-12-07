@@ -1,5 +1,5 @@
 @import "tailwindcss";
-@import "../styles/lume.css";
+@import "../styles/reluz.css";
 
 @custom-variant dark (&:where(.dark, .dark *));
 
@@ -60,7 +60,7 @@ body {
 }
 
 /* slider */
-input[type="range"].lume-range {
+input[type="range"].reluz-range {
   -webkit-appearance: none;
   appearance: none;
   width: 100%;
@@ -68,17 +68,17 @@ input[type="range"].lume-range {
   background: transparent;
   cursor: pointer;
 }
-input[type="range"].lume-range::-webkit-slider-runnable-track {
+input[type="range"].reluz-range::-webkit-slider-runnable-track {
   height: 2px;
   border-radius: 2px;
   background: linear-gradient(to right, var(--fg) var(--fill), var(--border) var(--fill));
 }
-input[type="range"].lume-range::-moz-range-track {
+input[type="range"].reluz-range::-moz-range-track {
   height: 2px;
   border-radius: 2px;
   background: linear-gradient(to right, var(--fg) var(--fill), var(--border) var(--fill));
 }
-input[type="range"].lume-range::-webkit-slider-thumb {
+input[type="range"].reluz-range::-webkit-slider-thumb {
   -webkit-appearance: none;
   width: 12px;
   height: 12px;
@@ -87,20 +87,20 @@ input[type="range"].lume-range::-webkit-slider-thumb {
   background: var(--panel);
   border: 1.5px solid var(--fg);
 }
-input[type="range"].lume-range::-moz-range-thumb {
+input[type="range"].reluz-range::-moz-range-thumb {
   width: 12px;
   height: 12px;
   border-radius: 999px;
   background: var(--panel);
   border: 1.5px solid var(--fg);
 }
-input[type="range"].lume-range:focus-visible {
+input[type="range"].reluz-range:focus-visible {
   outline: 2px solid var(--ring);
   outline-offset: 4px;
   border-radius: 4px;
 }
 
-input[type="color"].lume-swatch {
+input[type="color"].reluz-swatch {
   -webkit-appearance: none;
   appearance: none;
   padding: 0;
@@ -108,14 +108,14 @@ input[type="color"].lume-swatch {
   background: none;
   cursor: pointer;
 }
-input[type="color"].lume-swatch::-webkit-color-swatch-wrapper {
+input[type="color"].reluz-swatch::-webkit-color-swatch-wrapper {
   padding: 0;
 }
-input[type="color"].lume-swatch::-webkit-color-swatch {
+input[type="color"].reluz-swatch::-webkit-color-swatch {
   border: 1px solid var(--border);
   border-radius: 6px;
 }
-input[type="color"].lume-swatch::-moz-color-swatch {
+input[type="color"].reluz-swatch::-moz-color-swatch {
   border: 1px solid var(--border);
   border-radius: 6px;
 }

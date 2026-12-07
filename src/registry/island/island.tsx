@@ -65,7 +65,7 @@ export function IslandDot({
           style={{
             background: color,
             opacity: 0.55,
-            animation: "lume-island-ping 1.8s cubic-bezier(0,0,0.2,1) infinite",
+            animation: "reluz-island-ping 1.8s cubic-bezier(0,0,0.2,1) infinite",
           }}
         />
       )}
@@ -75,7 +75,7 @@ export function IslandDot({
       />
       <style>
         {
-          "@keyframes lume-island-ping{75%,100%{transform:scale(2.4);opacity:0}}"
+          "@keyframes reluz-island-ping{75%,100%{transform:scale(2.4);opacity:0}}"
         }
       </style>
     </span>

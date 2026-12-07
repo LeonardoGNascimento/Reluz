@@ -12,7 +12,7 @@ export const electricLogoMeta: ComponentMeta = {
   notes: [
     "O contorno vem da imagem: PNG/SVG transparente é traçado pelo alpha; imagem opaca, removendo a cor de fundo. Imagens de outro domínio precisam de CORS liberado.",
     "Pausa fora da tela e, com movimento reduzido no sistema, desenha um quadro parado sem arcos. Em theme=\"auto\" segue a classe `dark` do <html>.",
-    "O logo de exemplo é a marca lume (círculo com recortes). Passe a sua marca em `src`; `onRender` entrega o canvas a cada frame, para reflexos ao vivo.",
+    "O logo de exemplo é a marca reluz (círculo com recortes). Passe a sua marca em `src`; `onRender` entrega o canvas a cada frame, para reflexos ao vivo.",
   ],
   presets: [
     { name: "Violeta", values: { color: "#ecc7ff", glowColor: "#ad6dff" } },

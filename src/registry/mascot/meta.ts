@@ -24,7 +24,7 @@ export const mascotMeta: ComponentMeta = {
   notes: [
     "O corpo é um único SVG animado por mola: trocar shape ou mood morfa a forma, sem salto. Os olhos são furos no corpo, então funcionam em qualquer fundo.",
     "Em listas grandes use still: o desenho fica parado por dentro (sem piscar, sem seguir o cursor) e o custo cai. Pausa fora da tela e respeita movimento reduzido.",
-    "MascotGroup junta até quatro mascotes num quadrado do tamanho de um. O selo e o indicador de digitando usam a variável --lume-mascot-ring para o aro; defina-a com a cor do fundo.",
+    "MascotGroup junta até quatro mascotes num quadrado do tamanho de um. O selo e o indicador de digitando usam a variável --reluz-mascot-ring para o aro; defina-a com a cor do fundo.",
   ],
   presets: [
     { name: "Pensando", values: { shape: "bolha", eyes: "ovais", mood: "think", color: "#f08a24" } },

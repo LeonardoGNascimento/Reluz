@@ -114,7 +114,7 @@ export function Reasoning({
   const caret = isStreaming ? (
     <span
       aria-hidden="true"
-      className="ml-0.5 inline-block h-[1.05em] w-[2px] translate-y-[3px] rounded-full bg-[#515154] motion-safe:animate-[lume-reasoning-caret_1s_steps(1)_infinite] dark:bg-[#a1a1a6]"
+      className="ml-0.5 inline-block h-[1.05em] w-[2px] translate-y-[3px] rounded-full bg-[#515154] motion-safe:animate-[reluz-reasoning-caret_1s_steps(1)_infinite] dark:bg-[#a1a1a6]"
     />
   ) : null;
   const body =
@@ -140,12 +140,12 @@ export function Reasoning({
       ].join(" ")}
       style={style}
     >
-      <style>{`@keyframes lume-reasoning-caret{50%{opacity:0}}
-@keyframes lume-reasoning-shimmer{from{background-position:100% center,0 0}to{background-position:0% center,0 0}}
-.lume-reasoning-shimmer{display:inline-block;color:transparent;-webkit-background-clip:text;background-clip:text;
+      <style>{`@keyframes reluz-reasoning-caret{50%{opacity:0}}
+@keyframes reluz-reasoning-shimmer{from{background-position:100% center,0 0}to{background-position:0% center,0 0}}
+.reluz-reasoning-shimmer{display:inline-block;color:transparent;-webkit-background-clip:text;background-clip:text;
 background-image:linear-gradient(90deg,transparent calc(50% - 24px),var(--lr-ink),transparent calc(50% + 24px)),linear-gradient(var(--lr-ink-3),var(--lr-ink-3));
-background-size:250% 100%,auto;background-repeat:no-repeat,padding-box;animation:lume-reasoning-shimmer 1.4s linear infinite}
-@media (prefers-reduced-motion:reduce){.lume-reasoning-shimmer{animation:none;background-image:none;color:var(--lr-ink-3)}}`}</style>
+background-size:250% 100%,auto;background-repeat:no-repeat,padding-box;animation:reluz-reasoning-shimmer 1.4s linear infinite}
+@media (prefers-reduced-motion:reduce){.reluz-reasoning-shimmer{animation:none;background-image:none;color:var(--lr-ink-3)}}`}</style>
 
       <button
         type="button"
@@ -174,7 +174,7 @@ background-size:250% 100%,auto;background-repeat:no-repeat,padding-box;animation
               exit={reduce ? { opacity: 0 } : { opacity: 0, y: -8 }}
               transition={{ duration: reduce ? 0.12 : 0.22, ease: [0.16, 1, 0.3, 1] }}
             >
-              {isStreaming ? <span className="lume-reasoning-shimmer">{label}</span> : label}
+              {isStreaming ? <span className="reluz-reasoning-shimmer">{label}</span> : label}
             </motion.span>
           </AnimatePresence>
         </span>

@@ -1,6 +1,6 @@
 # reluz-ui
 
-CLI da [lume](https://github.com/LeonardoGNascimento/Lume): copia componentes React com movimento para o seu projeto. Cada componente é um arquivo; depois de copiado, o código é seu.
+CLI da [reluz](https://github.com/LeonardoGNascimento/Lume): copia componentes React com movimento para o seu projeto. Cada componente é um arquivo; depois de copiado, o código é seu.
 
 ```bash
 npx reluz-ui add ink-drift          # um componente
@@ -8,9 +8,9 @@ npx reluz-ui add button input select # vários
 npx reluz-ui list                   # o que existe
 ```
 
-- Grava em `src/components/lume/` (ou `components/lume/` sem `src/`); mude com `--dir`.
+- Grava em `src/components/reluz/` (ou `components/reluz/` sem `src/`); mude com `--dir`.
 - Instala as dependências que faltarem (ex.: `motion`) com o gerenciador do projeto (npm, pnpm, yarn ou bun); pule com `--no-install`.
-- Os componentes do kit base trazem `styles/lume.css` (tokens de tema) e importam esse arquivo no seu CSS global.
+- Os componentes do kit base trazem `styles/reluz.css` (tokens de tema) e importam esse arquivo no seu CSS global.
 - Não sobrescreve arquivos existentes sem `--overwrite`.
 
 Requer Node 18.17+, React 18+ e Tailwind CSS 4.

@@ -163,7 +163,7 @@ function Mascot({ node, hub, id }: { node: NodeData; hub: boolean; id: string })
     </>
   );
   return (
-    <svg viewBox="-158 -158 316 316" className="lume-an-body" aria-hidden="true">
+    <svg viewBox="-158 -158 316 316" className="reluz-an-body" aria-hidden="true">
       {hub ? (
         <>
           <defs>
@@ -189,32 +189,32 @@ function Mascot({ node, hub, id }: { node: NodeData; hub: boolean; id: string })
 }
 
 const CSS = `
-.lume-an{position:relative;width:100%;max-width:640px;margin-inline:auto;color:inherit;user-select:none}
-.lume-an-edges{position:absolute;inset:0;width:100%;height:100%;overflow:visible;color:color-mix(in srgb,currentColor 55%,transparent)}
-.lume-an-node{position:absolute;translate:-50% -50%;opacity:0;scale:.3}
-.lume-an.is-on .lume-an-node{animation:lume-an-pop .7s cubic-bezier(.34,1.5,.64,1) both}
-.lume-an-node.is-talking{z-index:5}
-.lume-an-edge{opacity:0}
-.lume-an.is-on .lume-an-edge{animation:lume-an-fade .6s ease both}
-.lume-an-float{display:flex;flex-direction:column;align-items:center;animation:lume-an-float var(--float) ease-in-out infinite alternate}
-.lume-an-mascot{position:relative;display:inline-grid;place-items:center;flex-shrink:0}
-.lume-an-body{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.lume-an-badge{position:absolute;z-index:2;right:-6%;top:-6%;width:34%;height:34%;min-width:14px;min-height:14px;border-radius:50%;display:grid;place-items:center;background:#1c1c1f;box-shadow:0 0 0 max(1.5px,4%) var(--lume-an-ring)}
-.lume-an-badge svg{width:60%;height:60%}
-.lume-an-typing{position:absolute;z-index:2;right:-24%;bottom:2%;display:flex;align-items:center;gap:3px;padding:4px 6px;border-radius:999px;background:#1c1c1f;box-shadow:0 0 0 2px var(--lume-an-ring)}
-.lume-an-typing i{width:4px;height:4px;border-radius:50%;background:#e8e8ea;animation:lume-an-dot 1.1s ease-in-out infinite}
-.lume-an-typing i:nth-child(2){animation-delay:.15s}.lume-an-typing i:nth-child(3){animation-delay:.3s}
-.lume-an-label{margin-top:6px;white-space:nowrap;font-size:13px;font-weight:600;opacity:.6;line-height:1.25}
-.lume-an-bubble{position:absolute;bottom:calc(100% + 14px);left:50%;translate:-50% 0;width:max-content;max-width:240px;border-radius:14px;padding:10px 14px;font-size:13.5px;font-weight:500;line-height:1.375;background:#232325;color:#f5f5f7;box-shadow:0 10px 30px -12px rgb(0 0 0/.5);transform-origin:50% 100%;animation:lume-an-say 3.2s cubic-bezier(.16,1,.3,1) both;pointer-events:none}
-.lume-an-node.is-left .lume-an-bubble{left:-8px;translate:0 0;transform-origin:0 100%}
-.lume-an-node.is-right .lume-an-bubble{left:auto;right:-8px;translate:0 0;transform-origin:100% 100%}
-.lume-an.is-paused *{animation-play-state:paused!important}
-@keyframes lume-an-pop{from{opacity:0;scale:.3}to{opacity:1;scale:1}}
-@keyframes lume-an-fade{from{opacity:0}to{opacity:1}}
-@keyframes lume-an-float{from{translate:0 -3px}to{translate:0 4px}}
-@keyframes lume-an-say{0%{opacity:0;scale:.85}10%,85%{opacity:1;scale:1}100%{opacity:0;scale:.96}}
-@keyframes lume-an-dot{0%,60%,100%{transform:translateY(0);opacity:.45}30%{transform:translateY(-2px);opacity:1}}
-@media (prefers-reduced-motion:reduce){.lume-an *{animation:none!important}.lume-an-node,.lume-an-edge{opacity:1!important;scale:1!important}.lume-an-bubble{opacity:1}}
+.reluz-an{position:relative;width:100%;max-width:640px;margin-inline:auto;color:inherit;user-select:none}
+.reluz-an-edges{position:absolute;inset:0;width:100%;height:100%;overflow:visible;color:color-mix(in srgb,currentColor 55%,transparent)}
+.reluz-an-node{position:absolute;translate:-50% -50%;opacity:0;scale:.3}
+.reluz-an.is-on .reluz-an-node{animation:reluz-an-pop .7s cubic-bezier(.34,1.5,.64,1) both}
+.reluz-an-node.is-talking{z-index:5}
+.reluz-an-edge{opacity:0}
+.reluz-an.is-on .reluz-an-edge{animation:reluz-an-fade .6s ease both}
+.reluz-an-float{display:flex;flex-direction:column;align-items:center;animation:reluz-an-float var(--float) ease-in-out infinite alternate}
+.reluz-an-mascot{position:relative;display:inline-grid;place-items:center;flex-shrink:0}
+.reluz-an-body{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.reluz-an-badge{position:absolute;z-index:2;right:-6%;top:-6%;width:34%;height:34%;min-width:14px;min-height:14px;border-radius:50%;display:grid;place-items:center;background:#1c1c1f;box-shadow:0 0 0 max(1.5px,4%) var(--reluz-an-ring)}
+.reluz-an-badge svg{width:60%;height:60%}
+.reluz-an-typing{position:absolute;z-index:2;right:-24%;bottom:2%;display:flex;align-items:center;gap:3px;padding:4px 6px;border-radius:999px;background:#1c1c1f;box-shadow:0 0 0 2px var(--reluz-an-ring)}
+.reluz-an-typing i{width:4px;height:4px;border-radius:50%;background:#e8e8ea;animation:reluz-an-dot 1.1s ease-in-out infinite}
+.reluz-an-typing i:nth-child(2){animation-delay:.15s}.reluz-an-typing i:nth-child(3){animation-delay:.3s}
+.reluz-an-label{margin-top:6px;white-space:nowrap;font-size:13px;font-weight:600;opacity:.6;line-height:1.25}
+.reluz-an-bubble{position:absolute;bottom:calc(100% + 14px);left:50%;translate:-50% 0;width:max-content;max-width:240px;border-radius:14px;padding:10px 14px;font-size:13.5px;font-weight:500;line-height:1.375;background:#232325;color:#f5f5f7;box-shadow:0 10px 30px -12px rgb(0 0 0/.5);transform-origin:50% 100%;animation:reluz-an-say 3.2s cubic-bezier(.16,1,.3,1) both;pointer-events:none}
+.reluz-an-node.is-left .reluz-an-bubble{left:-8px;translate:0 0;transform-origin:0 100%}
+.reluz-an-node.is-right .reluz-an-bubble{left:auto;right:-8px;translate:0 0;transform-origin:100% 100%}
+.reluz-an.is-paused *{animation-play-state:paused!important}
+@keyframes reluz-an-pop{from{opacity:0;scale:.3}to{opacity:1;scale:1}}
+@keyframes reluz-an-fade{from{opacity:0}to{opacity:1}}
+@keyframes reluz-an-float{from{translate:0 -3px}to{translate:0 4px}}
+@keyframes reluz-an-say{0%{opacity:0;scale:.85}10%,85%{opacity:1;scale:1}100%{opacity:0;scale:.96}}
+@keyframes reluz-an-dot{0%,60%,100%{transform:translateY(0);opacity:.45}30%{transform:translateY(-2px);opacity:1}}
+@media (prefers-reduced-motion:reduce){.reluz-an *{animation:none!important}.reluz-an-node,.reluz-an-edge{opacity:1!important;scale:1!important}.reluz-an-bubble{opacity:1}}
 `;
 
 export function AgentNetwork({
@@ -223,7 +223,7 @@ export function AgentNetwork({
   pace = 130,
   lines = DEFAULT_LINES,
   names = DEFAULT_NAMES,
-  hubLabel = "lume",
+  hubLabel = "reluz",
   ringColor,
   className,
   style,
@@ -288,7 +288,7 @@ export function AgentNetwork({
   const px = (v: number) => `${v}px`;
   const rootStyle = {
     aspectRatio: `${W} / ${H}`,
-    "--lume-an-ring": ringColor ?? "var(--subtle, #f3f2ef)",
+    "--reluz-an-ring": ringColor ?? "var(--subtle, #f3f2ef)",
     ...style,
   } as CSSProperties;
 
@@ -297,11 +297,11 @@ export function AgentNetwork({
       ref={rootRef}
       role="img"
       aria-label="Rede de agentes conversando"
-      className={["lume-an", on ? "is-on" : "", paused ? "is-paused" : "", className ?? ""].join(" ").trim()}
+      className={["reluz-an", on ? "is-on" : "", paused ? "is-paused" : "", className ?? ""].join(" ").trim()}
       style={rootStyle}
     >
       <style>{CSS}</style>
-      <svg viewBox={`0 0 ${W} ${H}`} className="lume-an-edges" aria-hidden="true">
+      <svg viewBox={`0 0 ${W} ${H}`} className="reluz-an-edges" aria-hidden="true">
         {nodes.map((n, k) => {
           if (k === 0) return null;
           const p = nodes[n.parent];
@@ -309,7 +309,7 @@ export function AgentNetwork({
           const d = `M${p.x} ${p.y}L${n.x} ${n.y}`;
           const dd = n.dotReverse ? `M${n.x} ${n.y}L${p.x} ${p.y}` : d;
           return (
-            <g key={k} className="lume-an-edge" style={{ animationDelay: `${delay}ms` }}>
+            <g key={k} className="reluz-an-edge" style={{ animationDelay: `${delay}ms` }}>
               <path d={d} stroke="currentColor" strokeWidth={3.2} strokeLinecap="round" strokeDasharray="0.1 11" fill="none" />
               {k % 3 === 0 && !reduced && (
                 <circle r={5} fill={n.color} visibility="hidden">
@@ -331,31 +331,31 @@ export function AgentNetwork({
         return (
           <div
             key={k}
-            className={`lume-an-node ${side} ${speaker === k ? "is-talking" : ""}`}
+            className={`reluz-an-node ${side} ${speaker === k ? "is-talking" : ""}`}
             style={{ left: `${xp}%`, top: `${(n.y / H) * 100}%`, animationDelay: `${k * pace}ms`, ["--float" as string]: `${n.float}s` }}
           >
-            <div className="lume-an-float">
-              <span className="lume-an-mascot" style={{ width: px(size), height: px(size) }}>
-                <Mascot node={n} hub={hub} id={`lume-an-${uid}-${k}`} />
+            <div className="reluz-an-float">
+              <span className="reluz-an-mascot" style={{ width: px(size), height: px(size) }}>
+                <Mascot node={n} hub={hub} id={`reluz-an-${uid}-${k}`} />
                 {badge && (
-                  <span className="lume-an-badge" aria-hidden="true">
+                  <span className="reluz-an-badge" aria-hidden="true">
                     <svg viewBox="0 0 24 24" fill="none" stroke={badge.color} strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
                       <path d={badge.d} />
                     </svg>
                   </span>
                 )}
                 {typing.includes(k) && (
-                  <span className="lume-an-typing" aria-hidden="true">
+                  <span className="reluz-an-typing" aria-hidden="true">
                     <i />
                     <i />
                     <i />
                   </span>
                 )}
               </span>
-              {name && <span className="lume-an-label" style={{ fontSize: px(Math.max(11, Math.min(15, 13 * scale))) }}>{name}</span>}
+              {name && <span className="reluz-an-label" style={{ fontSize: px(Math.max(11, Math.min(15, 13 * scale))) }}>{name}</span>}
             </div>
             {speaker === k && line && (
-              <div key={talk} className="lume-an-bubble" style={{ maxWidth: px(240 * scale), fontSize: px(Math.max(11.5, Math.min(15, 13.5 * scale))) }}>
+              <div key={talk} className="reluz-an-bubble" style={{ maxWidth: px(240 * scale), fontSize: px(Math.max(11.5, Math.min(15, 13.5 * scale))) }}>
                 {line}
               </div>
             )}

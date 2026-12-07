@@ -29,7 +29,7 @@ export function Demo({ size = "md", orientation = "vertical", disabled, invalid,
   return (
     <form className="flex w-full max-w-[340px] flex-col gap-5 sm:gap-7" onSubmit={(e) => e.preventDefault()}>
       <div className="flex flex-col gap-2 sm:gap-3">
-        <h3 id="rg-freq" className="m-0 text-sm font-semibold text-lume-fg">
+        <h3 id="rg-freq" className="m-0 text-sm font-semibold text-reluz-fg">
           Notificações
         </h3>
         <RadioGroup
@@ -53,7 +53,7 @@ export function Demo({ size = "md", orientation = "vertical", disabled, invalid,
         </RadioGroup>
       </div>
       <div className="flex flex-col gap-2 sm:gap-3">
-        <h3 id="rg-plan" className="m-0 text-sm font-semibold text-lume-fg">
+        <h3 id="rg-plan" className="m-0 text-sm font-semibold text-reluz-fg">
           Plano
         </h3>
         <RadioGroup

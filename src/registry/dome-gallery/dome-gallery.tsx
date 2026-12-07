@@ -104,32 +104,32 @@ const num = (el: HTMLElement, name: string, fallback: number) => {
 };
 
 const CSS = `
-.lume-dg{position:relative;width:100%;height:100%;--radius:520px;--viewer-pad:72px;--circ:calc(var(--radius)*3.14);--rot-y:calc((360deg/var(--segments-x))/2);--rot-x:calc((360deg/var(--segments-y))/2);--item-width:calc(var(--circ)/var(--segments-x));--item-height:calc(var(--circ)/var(--segments-y))}
-.lume-dg *{box-sizing:border-box}
-.lume-dg .dg-sphere,.lume-dg .dg-item,.lume-dg .dg-tile{transform-style:preserve-3d}
-.lume-dg .dg-main{position:absolute;inset:0;display:grid;place-items:center;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;background:var(--overlay-blur-color)}
-.lume-dg .dg-stage{width:100%;height:100%;display:grid;place-items:center;perspective:calc(var(--radius)*2);perspective-origin:50% 50%;contain:layout paint size}
-.lume-dg .dg-sphere{transform:translateZ(calc(var(--radius)*-1));will-change:transform}
-.lume-dg .dg-veil,.lume-dg .dg-veil-blur{position:absolute;inset:0;margin:auto;z-index:3;pointer-events:none}
-.lume-dg .dg-veil{background-image:radial-gradient(rgba(235,235,235,0) 65%,var(--overlay-blur-color) 100%)}
-.lume-dg .dg-veil-blur{-webkit-mask-image:radial-gradient(rgba(235,235,235,0) 70%,var(--overlay-blur-color) 90%);mask-image:radial-gradient(rgba(235,235,235,0) 70%,var(--overlay-blur-color) 90%);backdrop-filter:blur(3px)}
-.lume-dg .dg-item{width:calc(var(--item-width)*var(--item-size-x));height:calc(var(--item-height)*var(--item-size-y));position:absolute;top:-999px;bottom:-999px;left:-999px;right:-999px;margin:auto;transform-origin:50% 50%;backface-visibility:hidden;transition:transform 300ms;transform:rotateY(calc(var(--rot-y)*(var(--offset-x) + ((var(--item-size-x) - 1)/2)) + var(--rot-y-delta,0deg))) rotateX(calc(var(--rot-x)*(var(--offset-y) - ((var(--item-size-y) - 1)/2)) + var(--rot-x-delta,0deg))) translateZ(var(--radius))}
-.lume-dg .dg-tile{position:absolute;display:block;inset:10px;border-radius:var(--tile-radius,12px);background:var(--overlay-blur-color);overflow:hidden;backface-visibility:hidden;transition:transform 300ms;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;pointer-events:auto;transform:translateZ(0)}
-.lume-dg .dg-tile:focus{outline:none}
-.lume-dg .dg-tile:focus-visible{outline:2px solid #fff;outline-offset:-4px}
-.lume-dg .dg-tile img{width:100%;height:100%;object-fit:cover;pointer-events:none;backface-visibility:hidden;filter:var(--image-filter,none)}
-.lume-dg .dg-viewer{position:absolute;inset:0;z-index:20;pointer-events:none;display:flex;align-items:center;justify-content:center;padding:var(--viewer-pad)}
-.lume-dg .dg-frame{height:100%;aspect-ratio:1;border-radius:var(--enlarge-radius,32px);display:flex}
-@media (max-aspect-ratio:1/1){.lume-dg .dg-frame{height:auto;width:100%}}
-.lume-dg .dg-scrim{position:absolute;inset:0;z-index:10;background:rgba(0,0,0,.4);pointer-events:none;opacity:0;transition:opacity 500ms ease;backdrop-filter:blur(3px)}
-.lume-dg[data-enlarging='true'] .dg-scrim{opacity:1;pointer-events:all}
-.lume-dg .dg-enlarge{position:absolute;z-index:30;border-radius:var(--enlarge-radius,32px);overflow:hidden;transform-origin:top left;box-shadow:0 10px 30px rgba(0,0,0,.35)}
-.lume-dg .dg-enlarge img{width:100%;height:100%;object-fit:cover;filter:var(--image-filter,none)}
-.lume-dg .dg-closing img{filter:var(--image-filter,none)}
-.lume-dg .dg-edge{position:absolute;left:0;right:0;height:120px;z-index:5;pointer-events:none;background:linear-gradient(to bottom,transparent,var(--overlay-blur-color))}
-.lume-dg .dg-edge-top{top:0;transform:rotate(180deg)}
-.lume-dg .dg-edge-bottom{bottom:0}
-@media (prefers-reduced-motion:reduce){.lume-dg .dg-item,.lume-dg .dg-tile,.lume-dg .dg-scrim{transition:none}}
+.reluz-dg{position:relative;width:100%;height:100%;--radius:520px;--viewer-pad:72px;--circ:calc(var(--radius)*3.14);--rot-y:calc((360deg/var(--segments-x))/2);--rot-x:calc((360deg/var(--segments-y))/2);--item-width:calc(var(--circ)/var(--segments-x));--item-height:calc(var(--circ)/var(--segments-y))}
+.reluz-dg *{box-sizing:border-box}
+.reluz-dg .dg-sphere,.reluz-dg .dg-item,.reluz-dg .dg-tile{transform-style:preserve-3d}
+.reluz-dg .dg-main{position:absolute;inset:0;display:grid;place-items:center;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;background:var(--overlay-blur-color)}
+.reluz-dg .dg-stage{width:100%;height:100%;display:grid;place-items:center;perspective:calc(var(--radius)*2);perspective-origin:50% 50%;contain:layout paint size}
+.reluz-dg .dg-sphere{transform:translateZ(calc(var(--radius)*-1));will-change:transform}
+.reluz-dg .dg-veil,.reluz-dg .dg-veil-blur{position:absolute;inset:0;margin:auto;z-index:3;pointer-events:none}
+.reluz-dg .dg-veil{background-image:radial-gradient(rgba(235,235,235,0) 65%,var(--overlay-blur-color) 100%)}
+.reluz-dg .dg-veil-blur{-webkit-mask-image:radial-gradient(rgba(235,235,235,0) 70%,var(--overlay-blur-color) 90%);mask-image:radial-gradient(rgba(235,235,235,0) 70%,var(--overlay-blur-color) 90%);backdrop-filter:blur(3px)}
+.reluz-dg .dg-item{width:calc(var(--item-width)*var(--item-size-x));height:calc(var(--item-height)*var(--item-size-y));position:absolute;top:-999px;bottom:-999px;left:-999px;right:-999px;margin:auto;transform-origin:50% 50%;backface-visibility:hidden;transition:transform 300ms;transform:rotateY(calc(var(--rot-y)*(var(--offset-x) + ((var(--item-size-x) - 1)/2)) + var(--rot-y-delta,0deg))) rotateX(calc(var(--rot-x)*(var(--offset-y) - ((var(--item-size-y) - 1)/2)) + var(--rot-x-delta,0deg))) translateZ(var(--radius))}
+.reluz-dg .dg-tile{position:absolute;display:block;inset:10px;border-radius:var(--tile-radius,12px);background:var(--overlay-blur-color);overflow:hidden;backface-visibility:hidden;transition:transform 300ms;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;pointer-events:auto;transform:translateZ(0)}
+.reluz-dg .dg-tile:focus{outline:none}
+.reluz-dg .dg-tile:focus-visible{outline:2px solid #fff;outline-offset:-4px}
+.reluz-dg .dg-tile img{width:100%;height:100%;object-fit:cover;pointer-events:none;backface-visibility:hidden;filter:var(--image-filter,none)}
+.reluz-dg .dg-viewer{position:absolute;inset:0;z-index:20;pointer-events:none;display:flex;align-items:center;justify-content:center;padding:var(--viewer-pad)}
+.reluz-dg .dg-frame{height:100%;aspect-ratio:1;border-radius:var(--enlarge-radius,32px);display:flex}
+@media (max-aspect-ratio:1/1){.reluz-dg .dg-frame{height:auto;width:100%}}
+.reluz-dg .dg-scrim{position:absolute;inset:0;z-index:10;background:rgba(0,0,0,.4);pointer-events:none;opacity:0;transition:opacity 500ms ease;backdrop-filter:blur(3px)}
+.reluz-dg[data-enlarging='true'] .dg-scrim{opacity:1;pointer-events:all}
+.reluz-dg .dg-enlarge{position:absolute;z-index:30;border-radius:var(--enlarge-radius,32px);overflow:hidden;transform-origin:top left;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.reluz-dg .dg-enlarge img{width:100%;height:100%;object-fit:cover;filter:var(--image-filter,none)}
+.reluz-dg .dg-closing img{filter:var(--image-filter,none)}
+.reluz-dg .dg-edge{position:absolute;left:0;right:0;height:120px;z-index:5;pointer-events:none;background:linear-gradient(to bottom,transparent,var(--overlay-blur-color))}
+.reluz-dg .dg-edge-top{top:0;transform:rotate(180deg)}
+.reluz-dg .dg-edge-bottom{bottom:0}
+@media (prefers-reduced-motion:reduce){.reluz-dg .dg-item,.reluz-dg .dg-tile,.reluz-dg .dg-scrim{transition:none}}
 `;
 
 export function DomeGallery({
@@ -554,7 +554,7 @@ export function DomeGallery({
   } as CSSProperties;
 
   return (
-    <div ref={rootRef} className={`lume-dg ${className ?? ""}`.trim()} style={{ ...vars, ...style }} {...rest}>
+    <div ref={rootRef} className={`reluz-dg ${className ?? ""}`.trim()} style={{ ...vars, ...style }} {...rest}>
       <style>{CSS}</style>
       <main ref={mainRef} className="dg-main" onPointerDown={onPointerDown}>
         <div className="dg-stage">

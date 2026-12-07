@@ -11,7 +11,7 @@ const mark = (children: ReactNode) => (
 
 // Marcas fictícias, só formas geométricas.
 const RING_A = [
-  { name: "Lume", icon: mark(<circle cx="12" cy="12" r="10" />) },
+  { name: "Reluz", icon: mark(<circle cx="12" cy="12" r="10" />) },
   { name: "Prisma", icon: mark(<path d="M12 2 23 21H1Z" />) },
   { name: "Cubo", icon: mark(<path d="M12 1.5 21.5 7v10L12 22.5 2.5 17V7ZM12 7 7 9.9v4.2L12 17l5-2.9V9.9Z" fillRule="evenodd" />) },
   { name: "Faísca", icon: mark(<path d="M12 1c.8 6.4 4.6 10.2 11 11-6.4.8-10.2 4.6-11 11-.8-6.4-4.6-10.2-11-11C7.4 11.2 11.2 7.4 12 1Z" />) },
@@ -40,7 +40,7 @@ export type LogoOrbitDemoProps = Omit<LogoOrbitProps, "rings" | "children"> & {
   speed?: number;
 };
 
-export function Demo({ eyebrow = "A pilha", title = "As ferramentas por trás do Lume", speed = 1, ...rest }: LogoOrbitDemoProps) {
+export function Demo({ eyebrow = "A pilha", title = "As ferramentas por trás do Reluz", speed = 1, ...rest }: LogoOrbitDemoProps) {
   const s = speed > 0 ? speed : 0.001;
   return (
     <LogoOrbit

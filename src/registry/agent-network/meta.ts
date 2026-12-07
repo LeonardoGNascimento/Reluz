@@ -32,7 +32,7 @@ export const agentNetworkMeta: ComponentMeta = {
     { name: "pace", type: "number", default: "130", description: "Milissegundos entre um agente chegar e o próximo." },
     { name: "lines", type: "string[]", default: "—", description: "Falas que aparecem em balões, uma a cada 3,2 s." },
     { name: "names", type: "string[]", default: "—", description: "Nomes dos primeiros agentes, na ordem de chegada." },
-    { name: "hubLabel", type: "string", default: '"lume"', description: "Nome do agente do centro." },
+    { name: "hubLabel", type: "string", default: '"reluz"', description: "Nome do agente do centro." },
     { name: "ringColor", type: "string", default: "var(--subtle)", description: "Cor do anel dos selos, igual à do fundo." },
     { name: "className", type: "string", default: "—", description: "Classes do contêiner. A largura define o tamanho dos agentes; o padrão é no máximo 640 px, centralizado." },
   ],

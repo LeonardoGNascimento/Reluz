@@ -1,0 +1,57 @@
+/*
+ * reluz.css — tokens do kit base da reluz (componentes "B": input, select, dialog…).
+ * A CLI instala este arquivo uma vez; importe-o no CSS global depois do Tailwind:
+ *   @import "tailwindcss";
+ *   @import "./reluz.css";
+ * Tema escuro: classe `.dark` em um ancestral (ou no <html>).
+ */
+:root {
+  --reluz-bg: #ffffff;          /* superfície dos controles (input, popover, dialog) */
+  --reluz-fg: #18181b;          /* texto principal */
+  --reluz-muted: #71717a;       /* texto secundário, placeholder */
+  --reluz-subtle: #f4f4f5;      /* fundos neutros (hover, trilho, badge neutro) */
+  --reluz-border: #e4e4e7;      /* bordas */
+  --reluz-ring: #18181b;        /* anel de foco */
+  --reluz-accent: #18181b;      /* ação principal (botão primário, check, slider) */
+  --reluz-accent-fg: #fafafa;   /* texto sobre accent */
+  --reluz-danger: #dc2626;
+  --reluz-success: #16a34a;
+  --reluz-warning: #d97706;
+  --reluz-overlay: rgb(9 9 11 / 0.45);
+  --reluz-radius: 10px;         /* raio base; controles usam o base, cards o base + 4px */
+  --reluz-shadow: 0 1px 2px rgb(0 0 0 / 0.05);
+  --reluz-shadow-lg: 0 12px 32px -8px rgb(0 0 0 / 0.18), 0 2px 6px rgb(0 0 0 / 0.06);
+}
+.dark {
+  --reluz-bg: #111113;
+  --reluz-fg: #ececee;
+  --reluz-muted: #9a9aa3;
+  --reluz-subtle: #1c1c1f;
+  --reluz-border: #2a2a2e;
+  --reluz-ring: #ececee;
+  --reluz-accent: #ececee;
+  --reluz-accent-fg: #111113;
+  --reluz-danger: #f87171;
+  --reluz-success: #4ade80;
+  --reluz-warning: #fbbf24;
+  --reluz-overlay: rgb(0 0 0 / 0.6);
+  --reluz-shadow: 0 1px 2px rgb(0 0 0 / 0.3);
+  --reluz-shadow-lg: 0 12px 32px -8px rgb(0 0 0 / 0.6), 0 2px 6px rgb(0 0 0 / 0.3);
+}
+@theme inline {
+  --color-reluz-bg: var(--reluz-bg);
+  --color-reluz-fg: var(--reluz-fg);
+  --color-reluz-muted: var(--reluz-muted);
+  --color-reluz-subtle: var(--reluz-subtle);
+  --color-reluz-border: var(--reluz-border);
+  --color-reluz-ring: var(--reluz-ring);
+  --color-reluz-accent: var(--reluz-accent);
+  --color-reluz-accent-fg: var(--reluz-accent-fg);
+  --color-reluz-danger: var(--reluz-danger);
+  --color-reluz-success: var(--reluz-success);
+  --color-reluz-warning: var(--reluz-warning);
+  --color-reluz-overlay: var(--reluz-overlay);
+  --radius-reluz: var(--reluz-radius);
+  --shadow-reluz: var(--reluz-shadow);
+  --shadow-reluz-lg: var(--reluz-shadow-lg);
+}

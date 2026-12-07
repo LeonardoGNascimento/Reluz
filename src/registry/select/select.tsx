@@ -423,9 +423,9 @@ export function Select({
           triggerRef.current?.focus();
         }}
         className={[
-          "relative flex w-full cursor-default select-none items-center rounded-[calc(var(--lume-radius)-4px)] pl-2.5 pr-8",
+          "relative flex w-full cursor-default select-none items-center rounded-[calc(var(--reluz-radius)-4px)] pl-2.5 pr-8",
           OPTION_SIZES[size],
-          "data-[active]:bg-lume-subtle",
+          "data-[active]:bg-reluz-subtle",
           isSelected ? "font-medium" : "",
           o.disabled ? "cursor-not-allowed opacity-50" : "",
         ].join(" ")}
@@ -435,7 +435,7 @@ export function Select({
           <svg
             aria-hidden
             viewBox="0 0 16 16"
-            className="absolute right-2.5 size-4 text-lume-fg"
+            className="absolute right-2.5 size-4 text-reluz-fg"
             fill="none"
             stroke="currentColor"
             strokeWidth={1.75}
@@ -484,7 +484,7 @@ export function Select({
           }}
           className={[
             darkScope ? "dark" : "",
-            "overflow-y-auto overscroll-contain rounded-lume border border-lume-border bg-lume-bg p-1 text-lume-fg shadow-lume-lg outline-none",
+            "overflow-y-auto overscroll-contain rounded-reluz border border-reluz-border bg-reluz-bg p-1 text-reluz-fg shadow-reluz-lg outline-none",
             listClassName ?? "",
           ].join(" ")}
         >
@@ -496,7 +496,7 @@ export function Select({
                 <div
                   id={`${reactId}-${row.key}`}
                   style={{ height: GROUP_LABEL_HEIGHT }}
-                  className="flex items-end px-2.5 pb-1 text-xs font-medium text-lume-muted"
+                  className="flex items-end px-2.5 pb-1 text-xs font-medium text-reluz-muted"
                 >
                   {row.label}
                 </div>
@@ -539,24 +539,24 @@ export function Select({
         }}
         onBlur={hide}
         className={[
-          "flex w-full min-w-0 items-center justify-between gap-2 rounded-lume border border-lume-border bg-lume-bg text-left text-lume-fg shadow-lume outline-none",
+          "flex w-full min-w-0 items-center justify-between gap-2 rounded-reluz border border-reluz-border bg-reluz-bg text-left text-reluz-fg shadow-reluz outline-none",
           "transition-[border-color,box-shadow] duration-200 ease-out",
-          "hover:border-lume-muted/60 focus-visible:border-lume-ring focus-visible:ring-[3px] focus-visible:ring-lume-ring/20",
-          "data-[open]:border-lume-ring data-[open]:ring-[3px] data-[open]:ring-lume-ring/20",
-          "data-[invalid]:border-lume-danger data-[invalid]:focus-visible:ring-lume-danger/25 data-[invalid]:data-[open]:ring-lume-danger/25",
+          "hover:border-reluz-muted/60 focus-visible:border-reluz-ring focus-visible:ring-[3px] focus-visible:ring-reluz-ring/20",
+          "data-[open]:border-reluz-ring data-[open]:ring-[3px] data-[open]:ring-reluz-ring/20",
+          "data-[invalid]:border-reluz-danger data-[invalid]:focus-visible:ring-reluz-danger/25 data-[invalid]:data-[open]:ring-reluz-danger/25",
           "disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50",
           TRIGGER_SIZES[size],
           className ?? "",
         ].join(" ")}
       >
-        <span className={["truncate", selected ? "" : "text-lume-muted"].join(" ")}>
+        <span className={["truncate", selected ? "" : "text-reluz-muted"].join(" ")}>
           {selected ? selected.label : placeholder}
         </span>
         <svg
           aria-hidden
           viewBox="0 0 16 16"
           className={[
-            "size-4 shrink-0 text-lume-muted transition-transform duration-200 ease-out",
+            "size-4 shrink-0 text-reluz-muted transition-transform duration-200 ease-out",
             open ? "rotate-180" : "",
           ].join(" ")}
           fill="none"

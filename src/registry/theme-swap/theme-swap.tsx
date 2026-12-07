@@ -263,7 +263,7 @@ function coverTime(plan: Plan, duration: number, x: number, y: number, variant: 
 
 /* ------------------------------------------------ motor da troca ------------------------------------------------ */
 
-const STYLE_ID = "lume-theme-swap-style";
+const STYLE_ID = "reluz-theme-swap-style";
 type SwapEvent = { source: HTMLElement | null; scope: HTMLElement; plan: Plan; duration: number; variant: ThemeSwapVariant; start: number; rect: DOMRect };
 const listeners = new Set<(e: SwapEvent) => void>();
 
@@ -286,7 +286,7 @@ function ensureStyle() {
   const s = document.createElement("style");
   s.id = STYLE_ID;
   s.textContent =
-    "::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}:root.lume-swapping,:root.lume-swapping *{transition:none!important}";
+    "::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}:root.reluz-swapping,:root.reluz-swapping *{transition:none!important}";
   document.head.appendChild(s);
 }
 
@@ -299,7 +299,7 @@ async function swapPage(variant: ThemeSwapVariant, duration: number, origin: { x
   }
   ensureStyle();
   const plan = buildPlan(variant, { w: window.innerWidth, h: window.innerHeight, ox: origin.x, oy: origin.y });
-  root.classList.add("lume-swapping");
+  root.classList.add("reluz-swapping");
   const vt = start.call(document, () => apply(next));
   try {
     await vt.ready;
@@ -312,7 +312,7 @@ async function swapPage(variant: ThemeSwapVariant, duration: number, origin: { x
   } catch {
     /* a troca já foi aplicada pelo callback */
   } finally {
-    root.classList.remove("lume-swapping");
+    root.classList.remove("reluz-swapping");
   }
 }
 
@@ -338,11 +338,11 @@ async function swapScoped(
   const plan = buildPlan(variant, { w: rect.width, h: rect.height, ox: origin.x - rect.left, oy: origin.y - rect.top });
   const clone = scope.cloneNode(true) as HTMLElement;
   clone.querySelectorAll("[id]").forEach((n) => n.removeAttribute("id"));
-  clone.querySelectorAll("[data-lume-swap-overlay]").forEach((n) => n.remove());
-  clone.querySelectorAll("[data-lume-swap-btn]").forEach((n) => ((n as HTMLElement).style.visibility = "hidden"));
+  clone.querySelectorAll("[data-reluz-swap-overlay]").forEach((n) => n.remove());
+  clone.querySelectorAll("[data-reluz-swap-btn]").forEach((n) => ((n as HTMLElement).style.visibility = "hidden"));
   clone.removeAttribute("id");
   applyDefault(clone, next);
-  clone.setAttribute("data-lume-swap-overlay", "");
+  clone.setAttribute("data-reluz-swap-overlay", "");
   clone.setAttribute("aria-hidden", "true");
   clone.setAttribute("inert", "");
   Object.assign(clone.style, {
@@ -364,7 +364,7 @@ async function swapScoped(
   let shade: HTMLElement | null = null;
   if (variant === "eclipse") {
     shade = document.createElement("div");
-    shade.setAttribute("data-lume-swap-overlay", "");
+    shade.setAttribute("data-reluz-swap-overlay", "");
     shade.setAttribute("aria-hidden", "true");
     Object.assign(shade.style, { position: "absolute", left: `${-bl}px`, top: `${-bt}px`, width: `${rect.width}px`, height: `${rect.height}px`, background: "#000", opacity: "0", pointerEvents: "none", zIndex: "899", borderRadius: cs.borderRadius });
     scope.appendChild(shade);
@@ -824,7 +824,7 @@ export function ThemeSwap({ variant = "circle", theme, onThemeChange, apply, dur
     <button
       ref={btnRef}
       type="button"
-      data-lume-swap-btn=""
+      data-reluz-swap-btn=""
       aria-label={current === "dark" ? "Mudar para o tema claro" : "Mudar para o tema escuro"}
       title={current === "dark" ? "Mudar para o tema claro" : "Mudar para o tema escuro"}
       onClick={click}

@@ -9,7 +9,7 @@ import { Hero } from "./_lp/hero";
 import { Showcase, type Info } from "./_lp/showcase";
 
 export const metadata: Metadata = {
-  title: "lume — componentes React com movimento",
+  title: "reluz — componentes React com movimento",
   description: "Componentes React com movimento. Um comando copia um arquivo para o seu projeto; o código passa a ser seu.",
 };
 

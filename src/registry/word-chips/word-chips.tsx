@@ -266,7 +266,7 @@ function Chip({ slot, index, onClick }: { slot: WordChipSlot[]; index: number; o
   );
 }
 
-export function WordChips({ title = "Lume", parts = DEFAULT_PARTS, after = ".", interval = 1700, className, style }: WordChipsProps) {
+export function WordChips({ title = "Reluz", parts = DEFAULT_PARTS, after = ".", interval = 1700, className, style }: WordChipsProps) {
   const [idx, setIdx] = useState<number[]>(() => parts.map(() => 0));
   const rootRef = useRef<HTMLDivElement>(null);
   const turn = useRef(0);

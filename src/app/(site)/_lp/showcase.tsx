@@ -72,7 +72,7 @@ function Orb({ info }: { info: Info }) {
   );
 }
 
-const PHRASES = ["LUME", "MOVIMENTO", "UM ARQUIVO", "SEU CODIGO"];
+const PHRASES = ["RELUZ", "MOVIMENTO", "UM ARQUIVO", "SEU CODIGO"];
 
 function Flap({ info }: { info: Info }) {
   const [i, setI] = useState(0);

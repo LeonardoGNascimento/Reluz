@@ -4,7 +4,7 @@ export function ThemeToggle() {
   const toggle = () => {
     const dark = document.documentElement.classList.toggle("dark");
     try {
-      localStorage.setItem("lume-theme", dark ? "dark" : "light");
+      localStorage.setItem("reluz-theme", dark ? "dark" : "light");
     } catch {}
   };
   return (

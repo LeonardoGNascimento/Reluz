@@ -58,7 +58,7 @@ export const logoSwirlMeta: ComponentMeta = {
     },
   ],
   props: [
-    { name: "logo", type: "string", default: "marca lume", description: "Imagem do logo: SVG, PNG ou data URL. Só o contorno é usado; borda vazia é cortada e, numa imagem sem transparência, o logo é separado do fundo pela cor." },
+    { name: "logo", type: "string", default: "marca reluz", description: "Imagem do logo: SVG, PNG ou data URL. Só o contorno é usado; borda vazia é cortada e, numa imagem sem transparência, o logo é separado do fundo pela cor." },
     { name: "materials", type: "(nome | LogoSwirlMaterial)[]", default: '["purple", "metal"]', description: "Os materiais do seletor. Nomes prontos: purple, metal, ember, ocean, mint, gold." },
     { name: "value / defaultValue / onChange", type: "number / (i) => void", default: "—", description: "Material ativo, controlado ou não." },
     { name: "autoplay", type: "number", default: "0", description: "Troca sozinha a cada N segundos; pausa com o ponteiro em cima ou com foco." },

@@ -94,7 +94,7 @@ function FileChip({ name }: { name: string }) {
 function Shimmer({ on, hi, spread, children }: { on: boolean; hi: string; spread: number; children: ReactNode }) {
   if (!on) return <>{children}</>;
   return (
-    <span className="lume-ap-shimmer" style={{ ["--ap-sh-hi" as string]: hi, ["--ap-sh-spread" as string]: `${spread}px` }}>
+    <span className="reluz-ap-shimmer" style={{ ["--ap-sh-hi" as string]: hi, ["--ap-sh-spread" as string]: `${spread}px` }}>
       {children}
     </span>
   );
@@ -269,7 +269,7 @@ export function AgentPlan({ title, subtitle, steps, isStreaming = false, followR
           </motion.div>
         )}
       </AnimatePresence>
-      <style>{`.lume-ap-shimmer{display:inline-block;color:transparent;-webkit-background-clip:text;background-clip:text;background-image:linear-gradient(90deg,transparent calc(50% - var(--ap-sh-spread)),var(--ap-sh-hi),transparent calc(50% + var(--ap-sh-spread))),linear-gradient(var(--ap-ink-3),var(--ap-ink-3));background-size:250% 100%,auto;background-repeat:no-repeat,padding-box;animation:lume-ap-sh 1.8s linear infinite}@keyframes lume-ap-sh{from{background-position:100% center,0 0}to{background-position:0% center,0 0}}`}</style>
+      <style>{`.reluz-ap-shimmer{display:inline-block;color:transparent;-webkit-background-clip:text;background-clip:text;background-image:linear-gradient(90deg,transparent calc(50% - var(--ap-sh-spread)),var(--ap-sh-hi),transparent calc(50% + var(--ap-sh-spread))),linear-gradient(var(--ap-ink-3),var(--ap-ink-3));background-size:250% 100%,auto;background-repeat:no-repeat,padding-box;animation:reluz-ap-sh 1.8s linear infinite}@keyframes reluz-ap-sh{from{background-position:100% center,0 0}to{background-position:0% center,0 0}}`}</style>
     </div>
   );
 }

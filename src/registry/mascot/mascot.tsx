@@ -518,7 +518,7 @@ export function Mascot({
             placeItems: "center",
             background: "#1c1c1f",
             color: "#f5f5f7",
-            boxShadow: "0 0 0 max(1.5px, 4%) var(--lume-mascot-ring, var(--color-subtle, #f3f2ef))",
+            boxShadow: "0 0 0 max(1.5px, 4%) var(--reluz-mascot-ring, var(--color-subtle, #f3f2ef))",
           }}
         >
           <span style={{ display: "grid", width: "60%", height: "60%" }} className="[&>svg]:h-full [&>svg]:w-full">
@@ -570,16 +570,16 @@ function TypingPill() {
         padding: "4px 6px",
         borderRadius: 999,
         background: "#1c1c1f",
-        boxShadow: "0 0 0 2px var(--lume-mascot-ring, var(--color-subtle, #f3f2ef))",
+        boxShadow: "0 0 0 2px var(--reluz-mascot-ring, var(--color-subtle, #f3f2ef))",
       }}
     >
-      <style>{`@keyframes lume-m-dot{0%,60%,100%{transform:translateY(0);opacity:.45}30%{transform:translateY(-2px);opacity:1}}
-@media (prefers-reduced-motion:reduce){.lume-m-dot{animation:none!important}}`}</style>
+      <style>{`@keyframes reluz-m-dot{0%,60%,100%{transform:translateY(0);opacity:.45}30%{transform:translateY(-2px);opacity:1}}
+@media (prefers-reduced-motion:reduce){.reluz-m-dot{animation:none!important}}`}</style>
       {[0, 0.15, 0.3].map((d) => (
         <i
           key={d}
-          className="lume-m-dot"
-          style={{ width: 4, height: 4, borderRadius: "50%", background: "#e8e8ea", animation: `lume-m-dot 1.1s ease-in-out ${d}s infinite` }}
+          className="reluz-m-dot"
+          style={{ width: 4, height: 4, borderRadius: "50%", background: "#e8e8ea", animation: `reluz-m-dot 1.1s ease-in-out ${d}s infinite` }}
         />
       ))}
     </span>

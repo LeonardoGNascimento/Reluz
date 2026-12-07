@@ -75,7 +75,7 @@ function CloseIcon() {
 }
 
 const ICON_BUTTON =
-  "inline-flex size-6 shrink-0 items-center justify-center rounded-[calc(var(--lume-radius)-4px)] text-lume-muted outline-none transition-colors hover:bg-lume-subtle hover:text-lume-fg focus-visible:ring-2 focus-visible:ring-lume-ring";
+  "inline-flex size-6 shrink-0 items-center justify-center rounded-[calc(var(--reluz-radius)-4px)] text-reluz-muted outline-none transition-colors hover:bg-reluz-subtle hover:text-reluz-fg focus-visible:ring-2 focus-visible:ring-reluz-ring";
 
 export function Input({
   size = "md",
@@ -151,18 +151,18 @@ export function Input({
       data-invalid={isInvalid ? "" : undefined}
       data-disabled={disabled ? "" : undefined}
       className={[
-        "group/lume-input flex w-full items-center rounded-lume border border-lume-border bg-lume-bg text-lume-fg shadow-lume",
+        "group/reluz-input flex w-full items-center rounded-reluz border border-reluz-border bg-reluz-bg text-reluz-fg shadow-reluz",
         "transition-[border-color,box-shadow,background-color] duration-200 ease-out",
-        "hover:border-lume-muted/60 has-[input:focus]:border-lume-ring has-[input:focus]:ring-[3px] has-[input:focus]:ring-lume-ring/20",
-        "data-[invalid]:border-lume-danger data-[invalid]:has-[input:focus]:ring-lume-danger/25",
-        readOnly ? "bg-lume-subtle" : "",
+        "hover:border-reluz-muted/60 has-[input:focus]:border-reluz-ring has-[input:focus]:ring-[3px] has-[input:focus]:ring-reluz-ring/20",
+        "data-[invalid]:border-reluz-danger data-[invalid]:has-[input:focus]:ring-reluz-danger/25",
+        readOnly ? "bg-reluz-subtle" : "",
         disabled ? "pointer-events-none opacity-50" : "",
         SIZES[size],
         className ?? "",
       ].join(" ")}
     >
       {startAdornment != null && (
-        <span className="flex shrink-0 items-center text-lume-muted [&_svg]:size-4">{startAdornment}</span>
+        <span className="flex shrink-0 items-center text-reluz-muted [&_svg]:size-4">{startAdornment}</span>
       )}
       <input
         {...rest}
@@ -175,7 +175,7 @@ export function Input({
         readOnly={readOnly}
         aria-invalid={isInvalid ? true : undefined}
         className={[
-          "h-full min-w-0 flex-1 bg-transparent text-lume-fg outline-none placeholder:text-lume-muted",
+          "h-full min-w-0 flex-1 bg-transparent text-reluz-fg outline-none placeholder:text-reluz-muted",
           "[&::-webkit-search-cancel-button]:hidden [&::-webkit-search-decoration]:hidden",
           "disabled:cursor-not-allowed read-only:cursor-default",
           inputClassName ?? "",
@@ -210,7 +210,7 @@ export function Input({
         </button>
       )}
       {endAdornment != null && (
-        <span className="flex shrink-0 items-center text-lume-muted [&_svg]:size-4">{endAdornment}</span>
+        <span className="flex shrink-0 items-center text-reluz-muted [&_svg]:size-4">{endAdornment}</span>
       )}
     </div>
   );

@@ -12,7 +12,7 @@ export const buttonMeta: ComponentMeta = {
   notes: [
     "Carregando, o botão continua focável mas ignora cliques e envio de formulário; expõe aria-busy e aria-disabled. Desabilitado usa o atributo nativo (anchor usa aria-disabled e sai da ordem de Tab).",
     "No tamanho icon passe aria-label: sem texto visível o leitor de tela não tem nome para ler.",
-    "A mola do toque é desligada com prefers-reduced-motion. Cores vêm só dos tokens de lume.css.",
+    "A mola do toque é desligada com prefers-reduced-motion. Cores vêm só dos tokens de reluz.css.",
   ],
   presets: [
     { name: "Primário", values: { variant: "primary", size: "md", loading: false, disabled: false } },

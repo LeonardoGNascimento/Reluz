@@ -101,7 +101,7 @@ export function Switch({
     <div
       data-disabled={disabled ? "" : undefined}
       className={[
-        "inline-flex items-start gap-3 text-lume-fg",
+        "inline-flex items-start gap-3 text-reluz-fg",
         labelPosition === "left" ? "flex-row-reverse" : "",
         disabled ? "opacity-50" : "",
         className ?? "",
@@ -155,12 +155,12 @@ export function Switch({
           setPressed(false);
         }}
         className={[
-          "relative inline-block shrink-0 cursor-pointer rounded-full border p-0 shadow-lume outline-none",
+          "relative inline-block shrink-0 cursor-pointer rounded-full border p-0 shadow-reluz outline-none",
           "transition-[background-color,border-color,box-shadow] duration-200 ease-out",
-          "focus-visible:ring-2 focus-visible:ring-lume-ring focus-visible:ring-offset-2 focus-visible:ring-offset-lume-bg",
-          on ? "border-lume-accent bg-lume-accent" : "border-lume-border bg-lume-subtle hover:border-lume-muted",
-          isInvalid ? "!border-lume-danger focus-visible:ring-lume-danger" : "",
-          isInvalid && on ? "!bg-lume-danger" : "",
+          "focus-visible:ring-2 focus-visible:ring-reluz-ring focus-visible:ring-offset-2 focus-visible:ring-offset-reluz-bg",
+          on ? "border-reluz-accent bg-reluz-accent" : "border-reluz-border bg-reluz-subtle hover:border-reluz-muted",
+          isInvalid ? "!border-reluz-danger focus-visible:ring-reluz-danger" : "",
+          isInvalid && on ? "!bg-reluz-danger" : "",
           disabled ? "cursor-not-allowed" : "",
           d.track,
           trackClassName ?? "",
@@ -173,10 +173,10 @@ export function Switch({
           transition={spring}
           style={{ height: d.thumb }}
           className={[
-            "pointer-events-none absolute left-0.5 top-0.5 grid place-items-center rounded-full shadow-lume",
+            "pointer-events-none absolute left-0.5 top-0.5 grid place-items-center rounded-full shadow-reluz",
             "transition-colors duration-200",
-            on ? "bg-lume-accent-fg text-lume-accent" : "bg-lume-muted text-lume-bg",
-            isInvalid && on ? "!text-lume-danger" : "",
+            on ? "bg-reluz-accent-fg text-reluz-accent" : "bg-reluz-muted text-reluz-bg",
+            isInvalid && on ? "!text-reluz-danger" : "",
           ].join(" ")}
         >
           {(checkedIcon != null || uncheckedIcon != null) && (
@@ -213,7 +213,7 @@ export function Switch({
             </label>
           )}
           {description != null && (
-            <span id={descId} className={["text-lume-muted", size === "sm" ? "text-xs" : "text-[13px]"].join(" ")}>
+            <span id={descId} className={["text-reluz-muted", size === "sm" ? "text-xs" : "text-[13px]"].join(" ")}>
               {description}
             </span>
           )}

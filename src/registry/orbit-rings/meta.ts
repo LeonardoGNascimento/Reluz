@@ -41,7 +41,7 @@ export const orbitRingsMeta: ComponentMeta = {
     { name: "items", type: "{ src?, shape?, color?, label? }[]", default: "mascotes padrão", description: "Fotos (src) ou mascotes desenhados (shape + color). Se faltar, repete." },
     { name: "rings", type: "number[]", default: "[6, 10]", description: "Quantos itens em cada anel, de dentro para fora." },
     { name: "duration", type: "number", default: "38", description: "Segundos da volta do anel de dentro. Cada anel seguinte é 55% mais lento e gira ao contrário." },
-    { name: "center", type: "ReactNode", default: "marca lume", description: "O que fica no meio." },
+    { name: "center", type: "ReactNode", default: "marca reluz", description: "O que fica no meio." },
     { name: "pauseOnHover", type: "boolean", default: "true", description: "Para o giro com o cursor em cima." },
     { name: "size", type: "number", default: "420", description: "Largura da órbita em px; encolhe com o contêiner e nunca passa de metade da largura da tela." },
     { name: "className", type: "string", default: "—", description: "Classes extras no contêiner." },

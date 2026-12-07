@@ -16,7 +16,7 @@ const display = Fraunces({
  */
 const force = `
 html:has(.lp){--bg:#050507;--fg:#f2eee6;--muted:#9b978e;--faint:#85817a;--border:#1b1b1e;--panel:#0a0a0d;--subtle:#131316;color-scheme:dark;
---lume-bg:#111113;--lume-fg:#ececee;--lume-muted:#9a9aa3;--lume-subtle:#1c1c1f;--lume-border:#2a2a2e;--lume-ring:#ffd7a0;--lume-accent:#ececee;--lume-accent-fg:#111113;--lume-danger:#f87171;--lume-success:#4ade80;--lume-warning:#fbbf24;--lume-overlay:rgb(0 0 0 / 0.6);--lume-shadow:0 1px 2px rgb(0 0 0 / 0.3);--lume-shadow-lg:0 12px 32px -8px rgb(0 0 0 / 0.6),0 2px 6px rgb(0 0 0 / 0.3)}
+--reluz-bg:#111113;--reluz-fg:#ececee;--reluz-muted:#9a9aa3;--reluz-subtle:#1c1c1f;--reluz-border:#2a2a2e;--reluz-ring:#ffd7a0;--reluz-accent:#ececee;--reluz-accent-fg:#111113;--reluz-danger:#f87171;--reluz-success:#4ade80;--reluz-warning:#fbbf24;--reluz-overlay:rgb(0 0 0 / 0.6);--reluz-shadow:0 1px 2px rgb(0 0 0 / 0.3);--reluz-shadow-lg:0 12px 32px -8px rgb(0 0 0 / 0.6),0 2px 6px rgb(0 0 0 / 0.3)}
 html:has(.lp) body{background:#050507}
 html:has(.lp) header button[aria-label="Trocar tema"]{display:none}
 .lp .shiki,.lp .shiki span{color:var(--shiki-dark)!important;background:transparent!important}

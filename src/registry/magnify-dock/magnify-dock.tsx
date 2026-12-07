@@ -44,7 +44,7 @@ export type MagnifyDockProps = {
   style?: CSSProperties;
 };
 
-/* Glifos de exemplo: desenhados para a lume, traço branco de 2px em grade 24. */
+/* Glifos de exemplo: desenhados para a reluz, traço branco de 2px em grade 24. */
 function Glyph({ children }: { children: ReactNode }) {
   return (
     <svg

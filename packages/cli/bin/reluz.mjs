@@ -1,10 +1,10 @@
 #!/usr/bin/env node
-// reluz: copia componentes da lume para o seu projeto. Sem dependências: só Node 18+.
+// reluz: copia componentes da reluz para o seu projeto. Sem dependências: só Node 18+.
 import { existsSync, readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { spawnSync } from "node:child_process";
 import path from "node:path";
 
-const VERSION = "0.1.0";
+const VERSION = "0.2.0";
 const DEFAULT_REGISTRY = "https://raw.githubusercontent.com/LeonardoGNascimento/Lume/main/public/r";
 const c = process.stdout.isTTY && !process.env.NO_COLOR
   ? { dim: (s) => `\x1b[2m${s}\x1b[22m`, bold: (s) => `\x1b[1m${s}\x1b[22m`, green: (s) => `\x1b[32m${s}\x1b[39m`, yellow: (s) => `\x1b[33m${s}\x1b[39m`, red: (s) => `\x1b[31m${s}\x1b[39m` }
@@ -18,7 +18,7 @@ ${c.bold("Uso")}
   npx reluz-ui list                  lista os componentes disponíveis
 
 ${c.bold("Opções de add")}
-  --dir <pasta>       onde gravar (padrão: src/components/lume ou components/lume)
+  --dir <pasta>       onde gravar (padrão: src/components/reluz ou components/reluz)
   --overwrite         substitui arquivos que já existem
   --no-install        não instala as dependências npm
   --registry <url>    outro registro (ou pasta local); também via RELUZ_REGISTRY
@@ -89,7 +89,7 @@ function wireTokens(root, tokensFile) {
   const text = readFileSync(css, "utf8");
   let rel = path.relative(path.dirname(css), tokensFile).split(path.sep).join("/");
   if (!rel.startsWith(".")) rel = `./${rel}`;
-  if (text.includes("lume.css")) return null;
+  if (text.includes("reluz.css")) return null;
   const line = `@import "${rel}";`;
   const tw = text.match(/@import\s+["']tailwindcss["'];?[^\n]*\n?/);
   const next = tw ? text.replace(tw[0], `${tw[0].replace(/\n?$/, "\n")}${line}\n`) : `${line}\n${text}`;
@@ -106,7 +106,7 @@ async function add(args) {
   if (!have.react) console.log(`${c.yellow("aviso")} react não está no package.json; os componentes precisam de React 18+ e Tailwind 4.`);
 
   const base = existsSync(path.join(root, "src")) ? path.join(root, "src") : root;
-  const dir = args.dir ? path.resolve(root, args.dir) : path.join(base, "components", "lume");
+  const dir = args.dir ? path.resolve(root, args.dir) : path.join(base, "components", "reluz");
 
   const queue = [...new Set(args._)];
   const done = new Set();
@@ -133,7 +133,7 @@ async function add(args) {
 
     for (const f of item.files ?? []) {
       const isTokens = item.name === "tokens";
-      const target = isTokens ? path.join(base, "styles", "lume.css") : path.join(dir, path.basename(f.target ?? f.path));
+      const target = isTokens ? path.join(base, "styles", "reluz.css") : path.join(dir, path.basename(f.target ?? f.path));
       const rel = path.relative(root, target);
       if (existsSync(target) && !args.overwrite) {
         if (!isTokens) console.log(`${c.yellow("•")} ${rel} já existe ${c.dim("(use --overwrite para substituir)")}`);

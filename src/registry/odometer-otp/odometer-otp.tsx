@@ -114,70 +114,70 @@ function nextCells(prev: Cell[], value: string, stagger: boolean): Cell[] {
 }
 
 const CSS = `
-.lume-otp{--o-ink:#0b1320;--o-muted:#8e8e8e;--o-ghost:#dadada;--o-pill:rgb(0 0 0/.047);--o-text:#0d0d0f;--o-sub:#7d7d80;
+.reluz-otp{--o-ink:#0b1320;--o-muted:#8e8e8e;--o-ghost:#dadada;--o-pill:rgb(0 0 0/.047);--o-text:#0d0d0f;--o-sub:#7d7d80;
 --o-bad-mix:9%;--o-ok-mix:32%;
 --o-ok:color-mix(in srgb,var(--o-success) var(--o-ok-mix),transparent);
 --o-bad-bg:color-mix(in srgb,var(--o-danger) var(--o-bad-mix),transparent);
 position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;max-width:100%;color:var(--o-text);
 font-family:inherit;-webkit-font-smoothing:antialiased}
-.lume-otp[data-theme=dark]{--o-ink:#f4f6fa;--o-muted:#9a9ca4;--o-ghost:rgb(255 255 255/.16);--o-pill:rgb(255 255 255/.065);--o-text:#f4f5f7;--o-sub:#8d8f96;--o-ok-mix:26%;--o-bad-mix:16%}
-html.dark .lume-otp[data-theme=auto]{--o-ink:#f4f6fa;--o-muted:#9a9ca4;--o-ghost:rgb(255 255 255/.16);--o-pill:rgb(255 255 255/.065);--o-text:#f4f5f7;--o-sub:#8d8f96;--o-ok-mix:26%;--o-bad-mix:16%}
-.lume-otp-icon{width:50px;height:41px;margin-bottom:18px}
-.lume-otp-title{margin:0;font-size:18px;font-weight:600;letter-spacing:-.01em;line-height:1.25}
-.lume-otp-desc{max-width:36em;margin:9px 0 0;font-size:12.75px;line-height:1.4;color:var(--o-sub);white-space:pre-line}
-.lume-otp-field{position:relative;display:flex;gap:${GUTTER}em;margin-top:24px;font-size:var(--o-size);font-weight:650;line-height:1;font-variant-numeric:tabular-nums}
-.lume-otp-input{position:absolute;inset:-6px;z-index:3;width:calc(100% + 12px);height:calc(100% + 12px);margin:0;padding:0;border:0;
+.reluz-otp[data-theme=dark]{--o-ink:#f4f6fa;--o-muted:#9a9ca4;--o-ghost:rgb(255 255 255/.16);--o-pill:rgb(255 255 255/.065);--o-text:#f4f5f7;--o-sub:#8d8f96;--o-ok-mix:26%;--o-bad-mix:16%}
+html.dark .reluz-otp[data-theme=auto]{--o-ink:#f4f6fa;--o-muted:#9a9ca4;--o-ghost:rgb(255 255 255/.16);--o-pill:rgb(255 255 255/.065);--o-text:#f4f5f7;--o-sub:#8d8f96;--o-ok-mix:26%;--o-bad-mix:16%}
+.reluz-otp-icon{width:50px;height:41px;margin-bottom:18px}
+.reluz-otp-title{margin:0;font-size:18px;font-weight:600;letter-spacing:-.01em;line-height:1.25}
+.reluz-otp-desc{max-width:36em;margin:9px 0 0;font-size:12.75px;line-height:1.4;color:var(--o-sub);white-space:pre-line}
+.reluz-otp-field{position:relative;display:flex;gap:${GUTTER}em;margin-top:24px;font-size:var(--o-size);font-weight:650;line-height:1;font-variant-numeric:tabular-nums}
+.reluz-otp-input{position:absolute;inset:-6px;z-index:3;width:calc(100% + 12px);height:calc(100% + 12px);margin:0;padding:0;border:0;
 border-radius:.4em;background:transparent;color:transparent;caret-color:transparent;font-size:16px;outline:none;cursor:text;opacity:0}
-.lume-otp-input:disabled{cursor:default}
-.lume-otp-group{position:relative;display:flex;align-items:center;justify-content:center;height:1.25em;border-radius:.31em;background:var(--o-pill);
+.reluz-otp-input:disabled{cursor:default}
+.reluz-otp-group{position:relative;display:flex;align-items:center;justify-content:center;height:1.25em;border-radius:.31em;background:var(--o-pill);
 transition:background-color .22s ease calc(var(--g)*150ms)}
-.lume-otp-ring{position:absolute;top:-.068em;left:0;z-index:2;height:1.386em;border:.038em solid var(--o-accent);border-radius:.378em;
+.reluz-otp-ring{position:absolute;top:-.068em;left:0;z-index:2;height:1.386em;border:.038em solid var(--o-accent);border-radius:.378em;
 pointer-events:none;opacity:0;transition:transform .42s cubic-bezier(.3,1.25,.45,1),width .3s ease,opacity .2s ease}
-.lume-otp[data-focus][data-state=idle] .lume-otp-ring{opacity:1}
-.lume-otp-digits{display:flex;transition:opacity .16s ease calc(var(--g)*150ms),filter .16s ease calc(var(--g)*150ms)}
-.lume-otp-slot{position:relative;width:${SLOT}em;height:1em;color:var(--o-ghost);transition:color .18s ease}
-.lume-otp-slot[data-tone=next]{color:var(--o-muted)}
-.lume-otp-slot[data-tone=ink]{color:var(--o-ink)}
-.lume-otp-layer{position:absolute;inset:0;display:grid;place-items:center;transform-origin:50% 50%}
-.lume-otp-layer[data-phase=in][data-dir=up]{animation:lume-otp-in-up .24s cubic-bezier(.2,.8,.25,1) both var(--d,0ms)}
-.lume-otp-layer[data-phase=in][data-dir=down]{animation:lume-otp-in-down .3s cubic-bezier(.2,.8,.25,1) both var(--d,0ms)}
-.lume-otp-layer[data-phase=out][data-dir=up]{animation:lume-otp-out-up .2s cubic-bezier(.4,0,.7,.4) both var(--d,0ms)}
-.lume-otp-layer[data-phase=out][data-dir=down]{animation:lume-otp-out-down .26s cubic-bezier(.4,0,.7,.4) both var(--d,0ms)}
-@keyframes lume-otp-in-up{from{transform:translateY(.5em) scale(.12);opacity:0}35%{opacity:1}to{transform:none;opacity:1}}
-@keyframes lume-otp-out-up{from{transform:none;opacity:1}to{transform:translateY(-.5em) scale(.18);opacity:0}}
-@keyframes lume-otp-in-down{from{transform:translateY(-.5em) scale(.18);opacity:0;filter:blur(.03em)}40%{opacity:.8}to{transform:none;opacity:1;filter:blur(0)}}
-@keyframes lume-otp-out-down{from{transform:none;opacity:1}to{transform:translateY(.42em) scale(.3);opacity:0;filter:blur(.02em)}}
-.lume-otp[data-state=checking] .lume-otp-slot{animation:lume-otp-wave 1.05s ease-in-out infinite calc(var(--i)*75ms - 1.05s)}
-@keyframes lume-otp-wave{0%,100%{color:var(--o-ink)}45%{color:var(--o-muted);opacity:.62}}
-.lume-otp[data-state=success] .lume-otp-group{background:var(--o-ok)}
-.lume-otp[data-state=success] .lume-otp-digits{opacity:0;filter:blur(.06em)}
-.lume-otp-badge{position:absolute;left:50%;top:50%;width:.58em;height:.58em;margin:-.29em 0 0 -.29em;border-radius:50%;background:var(--o-success);transform:scale(0);pointer-events:none}
-.lume-otp-badge svg{position:absolute;inset:0;width:100%;height:100%}
-.lume-otp-badge path{fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:12;stroke-dashoffset:12}
-.lume-otp[data-state=success] .lume-otp-badge{animation:lume-otp-dot .36s cubic-bezier(.3,1.4,.5,1) both calc(120ms + var(--g)*150ms)}
-.lume-otp[data-state=success] .lume-otp-badge path{animation:lume-otp-tick .2s ease-out both calc(300ms + var(--g)*150ms)}
-@keyframes lume-otp-dot{0%{transform:scale(0)}40%{transform:scale(.42)}62%{transform:scale(.42)}100%{transform:scale(1)}}
-@keyframes lume-otp-tick{to{stroke-dashoffset:0}}
-.lume-otp-error{display:grid;grid-template-rows:0fr;transition:grid-template-rows .14s ease-out}
-.lume-otp-error>div{min-height:0;overflow:hidden}
-.lume-otp-error span{display:inline-block;margin-top:15px;padding:5px 11px;border-radius:999px;background:var(--o-bad-bg);color:var(--o-danger);
+.reluz-otp[data-focus][data-state=idle] .reluz-otp-ring{opacity:1}
+.reluz-otp-digits{display:flex;transition:opacity .16s ease calc(var(--g)*150ms),filter .16s ease calc(var(--g)*150ms)}
+.reluz-otp-slot{position:relative;width:${SLOT}em;height:1em;color:var(--o-ghost);transition:color .18s ease}
+.reluz-otp-slot[data-tone=next]{color:var(--o-muted)}
+.reluz-otp-slot[data-tone=ink]{color:var(--o-ink)}
+.reluz-otp-layer{position:absolute;inset:0;display:grid;place-items:center;transform-origin:50% 50%}
+.reluz-otp-layer[data-phase=in][data-dir=up]{animation:reluz-otp-in-up .24s cubic-bezier(.2,.8,.25,1) both var(--d,0ms)}
+.reluz-otp-layer[data-phase=in][data-dir=down]{animation:reluz-otp-in-down .3s cubic-bezier(.2,.8,.25,1) both var(--d,0ms)}
+.reluz-otp-layer[data-phase=out][data-dir=up]{animation:reluz-otp-out-up .2s cubic-bezier(.4,0,.7,.4) both var(--d,0ms)}
+.reluz-otp-layer[data-phase=out][data-dir=down]{animation:reluz-otp-out-down .26s cubic-bezier(.4,0,.7,.4) both var(--d,0ms)}
+@keyframes reluz-otp-in-up{from{transform:translateY(.5em) scale(.12);opacity:0}35%{opacity:1}to{transform:none;opacity:1}}
+@keyframes reluz-otp-out-up{from{transform:none;opacity:1}to{transform:translateY(-.5em) scale(.18);opacity:0}}
+@keyframes reluz-otp-in-down{from{transform:translateY(-.5em) scale(.18);opacity:0;filter:blur(.03em)}40%{opacity:.8}to{transform:none;opacity:1;filter:blur(0)}}
+@keyframes reluz-otp-out-down{from{transform:none;opacity:1}to{transform:translateY(.42em) scale(.3);opacity:0;filter:blur(.02em)}}
+.reluz-otp[data-state=checking] .reluz-otp-slot{animation:reluz-otp-wave 1.05s ease-in-out infinite calc(var(--i)*75ms - 1.05s)}
+@keyframes reluz-otp-wave{0%,100%{color:var(--o-ink)}45%{color:var(--o-muted);opacity:.62}}
+.reluz-otp[data-state=success] .reluz-otp-group{background:var(--o-ok)}
+.reluz-otp[data-state=success] .reluz-otp-digits{opacity:0;filter:blur(.06em)}
+.reluz-otp-badge{position:absolute;left:50%;top:50%;width:.58em;height:.58em;margin:-.29em 0 0 -.29em;border-radius:50%;background:var(--o-success);transform:scale(0);pointer-events:none}
+.reluz-otp-badge svg{position:absolute;inset:0;width:100%;height:100%}
+.reluz-otp-badge path{fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:12;stroke-dashoffset:12}
+.reluz-otp[data-state=success] .reluz-otp-badge{animation:reluz-otp-dot .36s cubic-bezier(.3,1.4,.5,1) both calc(120ms + var(--g)*150ms)}
+.reluz-otp[data-state=success] .reluz-otp-badge path{animation:reluz-otp-tick .2s ease-out both calc(300ms + var(--g)*150ms)}
+@keyframes reluz-otp-dot{0%{transform:scale(0)}40%{transform:scale(.42)}62%{transform:scale(.42)}100%{transform:scale(1)}}
+@keyframes reluz-otp-tick{to{stroke-dashoffset:0}}
+.reluz-otp-error{display:grid;grid-template-rows:0fr;transition:grid-template-rows .14s ease-out}
+.reluz-otp-error>div{min-height:0;overflow:hidden}
+.reluz-otp-error span{display:inline-block;margin-top:15px;padding:5px 11px;border-radius:999px;background:var(--o-bad-bg);color:var(--o-danger);
 font-size:12.5px;font-weight:500;line-height:1.3;opacity:0;transform:scale(.82);transition:opacity .1s ease,transform .14s ease}
-.lume-otp[data-state=error] .lume-otp-error{grid-template-rows:1fr;transition:grid-template-rows .28s cubic-bezier(.3,.9,.3,1)}
-.lume-otp[data-state=error] .lume-otp-error span{opacity:1;transform:none;transition:opacity .2s ease .1s,transform .3s cubic-bezier(.3,1.4,.5,1) .1s}
-.lume-otp-foot{margin:17px 0 0;font-size:12.5px;color:var(--o-sub)}
-.lume-otp-foot button{padding:0;border:0;background:none;color:var(--o-accent);font:inherit;cursor:pointer}
-.lume-otp-foot button:focus-visible{outline:2px solid var(--o-accent);outline-offset:2px;border-radius:4px}
-.lume-otp-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.reluz-otp[data-state=error] .reluz-otp-error{grid-template-rows:1fr;transition:grid-template-rows .28s cubic-bezier(.3,.9,.3,1)}
+.reluz-otp[data-state=error] .reluz-otp-error span{opacity:1;transform:none;transition:opacity .2s ease .1s,transform .3s cubic-bezier(.3,1.4,.5,1) .1s}
+.reluz-otp-foot{margin:17px 0 0;font-size:12.5px;color:var(--o-sub)}
+.reluz-otp-foot button{padding:0;border:0;background:none;color:var(--o-accent);font:inherit;cursor:pointer}
+.reluz-otp-foot button:focus-visible{outline:2px solid var(--o-accent);outline-offset:2px;border-radius:4px}
+.reluz-otp-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 @media (prefers-reduced-motion:reduce){
-.lume-otp-layer[data-phase]{animation-duration:1ms!important}
-.lume-otp[data-state=checking] .lume-otp-slot{animation:none}
-.lume-otp-ring{transition:opacity .2s ease}
+.reluz-otp-layer[data-phase]{animation-duration:1ms!important}
+.reluz-otp[data-state=checking] .reluz-otp-slot{animation:none}
+.reluz-otp-ring{transition:opacity .2s ease}
 }
 `;
 
 function PaperPlane() {
   return (
-    <svg className="lume-otp-icon" viewBox="0 0 54 44" aria-hidden="true">
+    <svg className="reluz-otp-icon" viewBox="0 0 54 44" aria-hidden="true">
       <path d="M50 4 4 21.5l14 5.2 5.4 12.3 6.6-8.6 9 6.6Z" fill="#a6defe" />
       <path d="M50 4 18 26.7l5.4 12.3 3.1-9.2Z" fill="#62b8f6" />
       <path d="m23.4 39 3.1-9.2 4.2 2.9-4.6 6.3Z" fill="#4aa9f2" />
@@ -382,7 +382,7 @@ export function OdometerOtp({
 
   return (
     <div
-      className={`lume-otp${className ? ` ${className}` : ""}`}
+      className={`reluz-otp${className ? ` ${className}` : ""}`}
       data-theme={theme}
       data-state={status}
       data-focus={focus ? "" : undefined}
@@ -390,12 +390,12 @@ export function OdometerOtp({
     >
       <style>{CSS}</style>
       {icon === undefined ? <PaperPlane /> : icon}
-      {title ? <h3 className="lume-otp-title">{title}</h3> : null}
-      {desc ? <p className="lume-otp-desc">{desc}</p> : null}
-      <div className="lume-otp-field">
+      {title ? <h3 className="reluz-otp-title">{title}</h3> : null}
+      {desc ? <p className="reluz-otp-desc">{desc}</p> : null}
+      <div className="reluz-otp-field">
         <input
           ref={inputRef}
-          className="lume-otp-input"
+          className="reluz-otp-input"
           name={name}
           value={digits}
           disabled={locked}
@@ -416,22 +416,22 @@ export function OdometerOtp({
           }}
         />
         <span
-          className="lume-otp-ring"
+          className="reluz-otp-ring"
           aria-hidden="true"
           style={{ width: `${ringW}em`, transform: `translateX(${ringX - 0.068}em)` }}
         />
         {groups.map((g, gi) => (
-          <span key={gi} className="lume-otp-group" aria-hidden="true" style={{ "--g": gi, width: `${gw(g.length)}em` } as CSSProperties}>
-            <span className="lume-otp-digits">
+          <span key={gi} className="reluz-otp-group" aria-hidden="true" style={{ "--g": gi, width: `${gw(g.length)}em` } as CSSProperties}>
+            <span className="reluz-otp-digits">
               {g.map((i) => {
                 const c = cells[i];
                 const tone = c.typed ? "ink" : focus && status === "idle" && i === digits.length ? "next" : "ghost";
                 return (
-                  <span key={i} className="lume-otp-slot" data-tone={tone} style={{ "--i": i } as CSSProperties}>
+                  <span key={i} className="reluz-otp-slot" data-tone={tone} style={{ "--i": i } as CSSProperties}>
                     {c.out ? (
                       <span
                         key={`o${c.out.key}`}
-                        className="lume-otp-layer"
+                        className="reluz-otp-layer"
                         data-phase="out"
                         data-dir={c.dir}
                         style={{ "--d": `${c.delay}ms`, color: c.out.typed ? "var(--o-ink)" : undefined } as CSSProperties}
@@ -441,7 +441,7 @@ export function OdometerOtp({
                     ) : null}
                     <span
                       key={`i${c.key}`}
-                      className="lume-otp-layer"
+                      className="reluz-otp-layer"
                       data-phase="in"
                       data-dir={c.dir}
                       style={{ "--d": `${c.delay}ms` } as CSSProperties}
@@ -452,7 +452,7 @@ export function OdometerOtp({
                 );
               })}
             </span>
-            <span className="lume-otp-badge">
+            <span className="reluz-otp-badge">
               <svg viewBox="0 0 20 20" aria-hidden="true">
                 <path d="M6.2 10.3l2.6 2.6 5-5.3" />
               </svg>
@@ -460,16 +460,16 @@ export function OdometerOtp({
           </span>
         ))}
       </div>
-      <div className="lume-otp-error" id={errId} role="status">
+      <div className="reluz-otp-error" id={errId} role="status">
         <div>
           <span>{errorLabel}</span>
         </div>
       </div>
-      <span className="lume-otp-sr" aria-live="polite">
+      <span className="reluz-otp-sr" aria-live="polite">
         {live}
       </span>
       {resendLabel ? (
-        <p className="lume-otp-foot">
+        <p className="reluz-otp-foot">
           {resendPrompt}{" "}
           <button
             type="button"

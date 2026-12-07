@@ -42,7 +42,7 @@ const LINE_HEIGHT = 1.45;
 const HOVER_FACTOR = { slowDown: 0.25, speedUp: 4, pause: 0, goBonkers: 10 } as const;
 
 export function CircularText({
-  text = "LUME*COMPONENTES*REACT*",
+  text = "RELUZ*COMPONENTES*REACT*",
   spinDuration = 20,
   onHover = "speedUp",
   direction = "clockwise",

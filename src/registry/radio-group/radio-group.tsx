@@ -209,16 +209,16 @@ export function RadioGroupItem({
       data-checked={checked ? "" : undefined}
       data-disabled={disabled ? "" : undefined}
       className={[
-        "group/radio flex items-start gap-2.5 text-lume-fg",
+        "group/radio flex items-start gap-2.5 text-reluz-fg",
         disabled ? "pointer-events-none opacity-50" : "cursor-pointer",
         card
           ? [
-              "rounded-[calc(var(--lume-radius)+4px)] border bg-lume-bg p-3.5 shadow-lume",
+              "rounded-[calc(var(--reluz-radius)+4px)] border bg-reluz-bg p-3.5 shadow-reluz",
               "transition-[border-color,box-shadow] duration-150 ease-out",
-              "has-focus-visible:ring-2 has-focus-visible:ring-lume-ring has-focus-visible:ring-offset-2 has-focus-visible:ring-offset-lume-bg",
-              invalid ? "border-lume-danger" : checked ? "border-lume-accent shadow-[0_0_0_1px_var(--lume-accent)]" : "border-lume-border hover:border-lume-muted",
-              invalid && checked ? "shadow-[0_0_0_1px_var(--lume-danger)]" : "",
-              invalid ? "has-focus-visible:ring-lume-danger" : "",
+              "has-focus-visible:ring-2 has-focus-visible:ring-reluz-ring has-focus-visible:ring-offset-2 has-focus-visible:ring-offset-reluz-bg",
+              invalid ? "border-reluz-danger" : checked ? "border-reluz-accent shadow-[0_0_0_1px_var(--reluz-accent)]" : "border-reluz-border hover:border-reluz-muted",
+              invalid && checked ? "shadow-[0_0_0_1px_var(--reluz-danger)]" : "",
+              invalid ? "has-focus-visible:ring-reluz-danger" : "",
               "horizontal" === ctx.orientation ? "min-w-0 flex-1 basis-40" : "",
             ].join(" ")
           : "",
@@ -243,12 +243,12 @@ export function RadioGroupItem({
         }}
         onKeyDown={handleKeyDown}
         className={[
-          "grid shrink-0 cursor-[inherit] place-items-center rounded-full border bg-lume-bg p-0 shadow-lume outline-none",
+          "grid shrink-0 cursor-[inherit] place-items-center rounded-full border bg-reluz-bg p-0 shadow-reluz outline-none",
           "transition-[border-color,box-shadow,transform] duration-150 ease-out",
           "active:scale-90 motion-reduce:active:scale-100",
-          card ? "" : "hover:border-lume-muted focus-visible:ring-2 focus-visible:ring-lume-ring focus-visible:ring-offset-2 focus-visible:ring-offset-lume-bg",
-          checked ? "!border-lume-accent" : "border-lume-border",
-          invalid ? "!border-lume-danger focus-visible:ring-lume-danger" : "",
+          card ? "" : "hover:border-reluz-muted focus-visible:ring-2 focus-visible:ring-reluz-ring focus-visible:ring-offset-2 focus-visible:ring-offset-reluz-bg",
+          checked ? "!border-reluz-accent" : "border-reluz-border",
+          invalid ? "!border-reluz-danger focus-visible:ring-reluz-danger" : "",
           CIRCLE[size],
         ].join(" ")}
       >
@@ -257,7 +257,7 @@ export function RadioGroupItem({
           initial={false}
           animate={reduce ? { opacity: checked ? 1 : 0 } : { scale: checked ? 1 : 0, opacity: checked ? 1 : 0 }}
           transition={spring}
-          className={["block rounded-full", invalid ? "bg-lume-danger" : "bg-lume-accent", DOT[size]].join(" ")}
+          className={["block rounded-full", invalid ? "bg-reluz-danger" : "bg-reluz-accent", DOT[size]].join(" ")}
         />
       </button>
       {(label != null || description != null) && (
@@ -268,7 +268,7 @@ export function RadioGroupItem({
             </span>
           )}
           {description != null && (
-            <span id={descId} className={["select-none text-lume-muted", size === "sm" ? "text-xs" : "text-[13px]"].join(" ")}>
+            <span id={descId} className={["select-none text-reluz-muted", size === "sm" ? "text-xs" : "text-[13px]"].join(" ")}>
               {description}
             </span>
           )}

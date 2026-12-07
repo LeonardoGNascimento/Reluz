@@ -12,11 +12,11 @@ function Typing() {
         {[0, 0.16, 0.32].map((d) => (
           <i
             key={d}
-            className="block rounded-full motion-safe:animate-[lume-typing_1.2s_ease-in-out_infinite]"
+            className="block rounded-full motion-safe:animate-[reluz-typing_1.2s_ease-in-out_infinite]"
             style={{ width: 6, height: 6, background: "currentColor", animationDelay: `${d}s` }}
           />
         ))}
-        <style>{"@keyframes lume-typing{0%,60%,100%{transform:translateY(0);opacity:.35}30%{transform:translateY(-45%);opacity:1}}"}</style>
+        <style>{"@keyframes reluz-typing{0%,60%,100%{transform:translateY(0);opacity:.35}30%{transform:translateY(-45%);opacity:1}}"}</style>
       </span>
     </span>
   );

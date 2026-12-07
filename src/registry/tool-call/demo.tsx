@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { ToolCall, type ToolCallProps, type ToolState } from "./tool-call";
 
-const INPUT = { repo: "lume/site", pull: 212, method: "squash", delete_branch: true };
+const INPUT = { repo: "reluz/site", pull: 212, method: "squash", delete_branch: true };
 const OUTPUT = { merged: true, sha: "9f3c2e1", message: "feat(sessao): cookie Secure em toda origem https" };
 
 type DemoProps = Partial<ToolCallProps> & { approval?: boolean };

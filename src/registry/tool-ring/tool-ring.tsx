@@ -224,7 +224,7 @@ export const TOOL_RING_ITEMS: ToolRingItem[] = [
     ),
   },
   { name: "Sulco", bg: "#1b1b1f", icon: S(<path d="M3 8c3-3 6-3 9 0s6 3 9 0v4c-3 3-6 3-9 0s-6-3-9 0zm0 7c3-3 6-3 9 0s6 3 9 0v3c-3 3-6 3-9 0s-6-3-9 0z" />) },
-  { name: "lume", bg: "currentColor", icon: S(<circle cx="12" cy="12" r="8" />) },
+  { name: "reluz", bg: "currentColor", icon: S(<circle cx="12" cy="12" r="8" />) },
 ];
 
 /* ------------------------------------------------------------------- layout e curvas */

@@ -56,8 +56,8 @@ export function Demo({
   }, [auto, code, n]);
 
   return (
-    <div className="lume-otp-demo">
-      <style>{`@media (max-width:640px){.lume-otp-demo{zoom:.76}}`}</style>
+    <div className="reluz-otp-demo">
+      <style>{`@media (max-width:640px){.reluz-otp-demo{zoom:.76}}`}</style>
       <OdometerOtp
         ref={ref}
         {...rest}

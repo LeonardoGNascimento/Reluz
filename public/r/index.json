@@ -1,12 +1,12 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry.json",
-  "name": "lume",
+  "name": "reluz",
   "homepage": "https://github.com/LeonardoGNascimento/Lume",
   "items": [
     {
       "name": "tokens",
       "type": "registry:style",
-      "title": "Tokens da lume",
+      "title": "Tokens da reluz",
       "description": "Cores, raio e sombras do kit base para tema claro e escuro. Importe depois do Tailwind no CSS global."
     },
     {

@@ -105,7 +105,7 @@ export function Controls({ meta, values, onChange, onPreset, onReset }: Props) {
                     <input
                       id={id}
                       type="color"
-                      className="lume-swatch size-5 shrink-0"
+                      className="reluz-swatch size-5 shrink-0"
                       value={v}
                       onChange={(e) => onChange(c.key, e.target.value)}
                     />
@@ -144,7 +144,7 @@ export function Controls({ meta, values, onChange, onPreset, onReset }: Props) {
                     <input
                       id={id}
                       type="range"
-                      className="lume-range"
+                      className="reluz-range"
                       min={c.min}
                       max={c.max}
                       step={c.step}

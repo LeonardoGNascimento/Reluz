@@ -126,12 +126,12 @@ export function Hero({ exports }: { exports: Record<string, string> }) {
                 <span aria-hidden className="ml-px inline-block h-[1.1em] w-[7px] translate-y-[3px] bg-[#f2eee6]/80 motion-safe:animate-pulse" />
               </p>
               <p className="min-h-7 truncate text-[13px] text-[#9b978e] transition-opacity duration-300 md:text-[14px]" style={{ opacity: done ? 1 : 0.4 }} aria-live="polite">
-                + src/components/lume/{slug}.tsx
+                + src/components/reluz/{slug}.tsx
               </p>
               <p className="mt-3 hidden min-h-6 truncate text-[12px] leading-6 text-[#85817a] transition-opacity duration-300 md:block md:text-[13px]" style={{ opacity: done ? 1 : 0.4 }}>
                 import {"{ "}
                 {exportName}
-                {" }"} from &quot;@/components/lume/{slug}&quot;;
+                {" }"} from &quot;@/components/reluz/{slug}&quot;;
               </p>
             </div>
           </div>

@@ -7,7 +7,7 @@ export function Header() {
       <div className="mx-auto flex h-14 max-w-[1440px] items-center gap-6 px-4 md:px-6">
         <Link href="/" className="flex items-center gap-2 text-[15px] font-semibold tracking-tight">
           <span aria-hidden className="size-3 rounded-full bg-fg" />
-          lume
+          reluz
         </Link>
         <nav className="hidden items-center gap-5 text-sm text-muted md:flex">
           <Link href="/componentes" className="text-fg">

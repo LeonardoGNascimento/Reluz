@@ -12,8 +12,8 @@ const S = { fill: "none", strokeLinecap: "round", strokeLinejoin: "round" } as c
 
 /** Marcas fictícias, desenhadas só com formas geométricas. */
 const MARKS = {
-  lume: {
-    label: "Lume",
+  reluz: {
+    label: "Reluz",
     colors: ["#f2a93b"],
     draw: (c) => <circle cx="12" cy="12" r="9" fill={c(0)} />,
   },
@@ -353,7 +353,7 @@ export type BrandLogoProps = {
   style?: CSSProperties;
 };
 
-export function BrandLogo({ name = "lume", variant = "mono", size = 20, label, children, className, style }: BrandLogoProps) {
+export function BrandLogo({ name = "reluz", variant = "mono", size = 20, label, children, className, style }: BrandLogoProps) {
   const mark = MARKS[name] as Mark | undefined;
   const text = label ?? (children ? undefined : mark?.label);
   const a11y = text ? ({ role: "img", "aria-label": text } as const) : ({ "aria-hidden": true } as const);

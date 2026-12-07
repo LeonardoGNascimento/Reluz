@@ -76,7 +76,7 @@ export function Closing() {
       <footer className={`${wrap} flex flex-wrap items-center justify-between gap-x-8 gap-y-3 py-8 text-[13px] text-[#85817a]`}>
         <Link href="/" className="flex items-center gap-2 text-[#9b978e]">
           <span aria-hidden className="size-2.5 rounded-full bg-[#f2eee6]" />
-          lume
+          reluz
         </Link>
         <div className="flex items-center gap-6">
           <a href="https://github.com/LeonardoGNascimento/Lume" className="transition-colors hover:text-[#f2eee6]">

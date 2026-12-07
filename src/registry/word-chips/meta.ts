@@ -16,14 +16,14 @@ export const wordChipsMeta: ComponentMeta = {
     "As palavras e ícones vêm de parts: cada trecho tem o texto antes e a lista de { word, icon }, onde icon é qualquer ReactNode.",
   ],
   presets: [
-    { name: "Padrão", values: { title: "Lume", interval: 1700 } },
-    { name: "Lento", values: { title: "Lume", interval: 3200 } },
-    { name: "Manual", values: { title: "Lume", interval: 0 } },
+    { name: "Padrão", values: { title: "Reluz", interval: 1700 } },
+    { name: "Lento", values: { title: "Reluz", interval: 3200 } },
+    { name: "Manual", values: { title: "Reluz", interval: 0 } },
   ],
   groups: [
     {
       title: "Conteúdo",
-      controls: [{ key: "title", label: "Selo", kind: "text", default: "Lume" }],
+      controls: [{ key: "title", label: "Selo", kind: "text", default: "Reluz" }],
     },
     {
       title: "Movimento",
@@ -31,7 +31,7 @@ export const wordChipsMeta: ComponentMeta = {
     },
   ],
   props: [
-    { name: "title", type: "string", default: '"Lume"', description: "Texto do selo de cima." },
+    { name: "title", type: "string", default: '"Reluz"', description: "Texto do selo de cima." },
     { name: "parts", type: "{ before: string; slot: { word: string; icon: ReactNode }[] }[]", default: "frase de exemplo", description: "Trechos da frase: o texto antes e as palavras que o chip alterna." },
     { name: "after", type: "string", default: '"."', description: "Fim da frase." },
     { name: "interval", type: "number", default: "1700", description: "Intervalo da troca automática, em ms. 0 desliga; o clique sempre troca." },
