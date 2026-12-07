@@ -1,11 +1,11 @@
 {
-  "name": "lumeui",
+  "name": "reluz-ui",
   "version": "0.1.0",
   "description": "CLI da lume: copia componentes React com movimento para o seu projeto. O código passa a ser seu.",
   "keywords": ["react", "components", "animation", "motion", "tailwind", "shadcn", "registry", "cli"],
   "license": "Apache-2.0",
   "type": "module",
-  "bin": { "lumeui": "bin/lumeui.mjs" },
+  "bin": { "reluz-ui": "bin/reluz.mjs" },
   "files": ["bin", "README.md", "LICENSE"],
   "engines": { "node": ">=18.17" },
   "repository": { "type": "git", "url": "git+https://github.com/LeonardoGNascimento/Lume.git", "directory": "packages/cli" },

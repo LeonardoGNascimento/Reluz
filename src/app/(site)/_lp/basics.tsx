@@ -90,7 +90,7 @@ export function Basics() {
     const lines = [
       ...(note.trim() ? note.trim().split("\n").map((l) => `# ${l}`) : []),
       ...(useCd ? [`cd ${dir}`] : []),
-      `${runner} lumeui add ${slugs.join(" ")}`,
+      `${runner} reluz-ui add ${slugs.join(" ")}`,
     ];
     setOut(lines.join("\n"));
     setCopied(false);
@@ -186,7 +186,7 @@ export function Basics() {
                 {out ? (
                   out.split("\n").map((l, i) => (
                     <span key={i} className="block" style={{ color: l.startsWith("#") ? "#85817a" : undefined }}>
-                      {l.startsWith("#") ? l : <><span className="text-[#85817a]">$ </span>{l.replace(/lumeui add (.*)$/, "lumeui add ")}{l.includes("lumeui add") && <span style={{ color: AMBER }}>{l.replace(/^.*lumeui add /, "")}</span>}</>}
+                      {l.startsWith("#") ? l : <><span className="text-[#85817a]">$ </span>{l.replace(/reluz-ui add (.*)$/, "reluz-ui add ")}{l.includes("reluz-ui add") && <span style={{ color: AMBER }}>{l.replace(/^.*reluz-ui add /, "")}</span>}</>}
                     </span>
                   ))
                 ) : (

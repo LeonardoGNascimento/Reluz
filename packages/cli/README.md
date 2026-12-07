@@ -1,11 +1,11 @@
-# lumeui
+# reluz-ui
 
 CLI da [lume](https://github.com/LeonardoGNascimento/Lume): copia componentes React com movimento para o seu projeto. Cada componente é um arquivo; depois de copiado, o código é seu.
 
 ```bash
-npx lumeui add ink-drift          # um componente
-npx lumeui add button input select # vários
-npx lumeui list                   # o que existe
+npx reluz-ui add ink-drift          # um componente
+npx reluz-ui add button input select # vários
+npx reluz-ui list                   # o que existe
 ```
 
 - Grava em `src/components/lume/` (ou `components/lume/` sem `src/`); mude com `--dir`.

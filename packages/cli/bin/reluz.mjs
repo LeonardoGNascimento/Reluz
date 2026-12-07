@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// lumeui: copia componentes da lume para o seu projeto. Sem dependências: só Node 18+.
+// reluz: copia componentes da lume para o seu projeto. Sem dependências: só Node 18+.
 import { existsSync, readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { spawnSync } from "node:child_process";
 import path from "node:path";
@@ -11,21 +11,21 @@ const c = process.stdout.isTTY && !process.env.NO_COLOR
   : { dim: (s) => s, bold: (s) => s, green: (s) => s, yellow: (s) => s, red: (s) => s };
 
 const HELP = `
-${c.bold("lumeui")} ${c.dim(`v${VERSION}`)}: componentes React com movimento, um arquivo cada.
+${c.bold("reluz-ui")} ${c.dim(`v${VERSION}`)}: componentes React com movimento, um arquivo cada.
 
 ${c.bold("Uso")}
-  npx lumeui add <componente...>   copia os componentes para o projeto
-  npx lumeui list                  lista os componentes disponíveis
+  npx reluz-ui add <componente...>   copia os componentes para o projeto
+  npx reluz-ui list                  lista os componentes disponíveis
 
 ${c.bold("Opções de add")}
   --dir <pasta>       onde gravar (padrão: src/components/lume ou components/lume)
   --overwrite         substitui arquivos que já existem
   --no-install        não instala as dependências npm
-  --registry <url>    outro registro (ou pasta local); também via LUMEUI_REGISTRY
+  --registry <url>    outro registro (ou pasta local); também via RELUZ_REGISTRY
 
 ${c.bold("Exemplos")}
-  npx lumeui add ink-drift
-  npx lumeui add button input select
+  npx reluz-ui add ink-drift
+  npx reluz-ui add button input select
 `;
 
 function parseArgs(argv) {
@@ -98,8 +98,8 @@ function wireTokens(root, tokensFile) {
 }
 
 async function add(args) {
-  if (!args._.length) fail("diga quais componentes. Ex.: npx lumeui add ink-drift");
-  const registry = (args.registry || process.env.LUMEUI_REGISTRY || DEFAULT_REGISTRY).replace(/\/$/, "");
+  if (!args._.length) fail("diga quais componentes. Ex.: npx reluz-ui add ink-drift");
+  const registry = (args.registry || process.env.RELUZ_REGISTRY || DEFAULT_REGISTRY).replace(/\/$/, "");
   const root = findRoot(process.cwd());
   const pkg = JSON.parse(readFileSync(path.join(root, "package.json"), "utf8"));
   const have = { ...pkg.dependencies, ...pkg.devDependencies };
@@ -126,7 +126,7 @@ async function add(args) {
     if (!item) {
       index ??= await load(registry, "index");
       const near = (index?.items ?? []).map((i) => i.name).filter((n) => n.includes(name) || name.includes(n)).slice(0, 4);
-      fail(`componente "${name}" não existe.${near.length ? ` Você quis dizer: ${near.join(", ")}?` : " Veja a lista com: npx lumeui list"}`);
+      fail(`componente "${name}" não existe.${near.length ? ` Você quis dizer: ${near.join(", ")}?` : " Veja a lista com: npx reluz-ui list"}`);
     }
     for (const d of item.dependencies ?? []) if (!have[d]) deps.add(d);
     for (const r of item.registryDependencies ?? []) queue.push(r);
@@ -167,7 +167,7 @@ async function add(args) {
 }
 
 async function list(args) {
-  const registry = (args.registry || process.env.LUMEUI_REGISTRY || DEFAULT_REGISTRY).replace(/\/$/, "");
+  const registry = (args.registry || process.env.RELUZ_REGISTRY || DEFAULT_REGISTRY).replace(/\/$/, "");
   const index = await load(registry, "index");
   if (!index) fail("não consegui ler o índice do registro.");
   const byCat = new Map();
@@ -179,7 +179,7 @@ async function list(args) {
     console.log(`\n${c.bold(cat)}`);
     for (const i of items) console.log(`  ${i.name.padEnd(22)} ${c.dim(i.title)}`);
   }
-  console.log(`\n${index.items.length - 1} componentes. ${c.dim("npx lumeui add <nome>")}`);
+  console.log(`\n${index.items.length - 1} componentes. ${c.dim("npx reluz-ui add <nome>")}`);
 }
 
 const args = parseArgs(process.argv.slice(2));
