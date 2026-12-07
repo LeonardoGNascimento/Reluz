@@ -1,0 +1,110 @@
+import type { ComponentMeta } from "@/lib/meta";
+
+export const laserFlowMeta: ComponentMeta = {
+  slug: "laser-flow",
+  name: "Laser Flow",
+  exportName: "LaserFlow",
+  category: "Fundos",
+  description:
+    "Um feixe de laser cai numa superfície e se espalha por ela, com névoa, poeira e faíscas no impacto. Fundo em WebGL que pousa em qualquer elemento da página e transborda pelos cantos dele.",
+  preview: "fill",
+  replay: true,
+  usage: { className: "h-svh w-full", children: "<h1>Seu conteúdo aqui</h1>" },
+  notes: [
+    "Passe `surfaceRef` para o feixe pousar em um elemento seu: a luz acompanha a borda superior e o raio dos cantos dele, mesmo se ele mudar de lugar ou tamanho.",
+    "Use theme=\"light\" em páginas claras. Pausa fora da tela e mostra um quadro estático quando o sistema pede menos movimento.",
+    "A prévia usa o Demo (janela de tarefas como superfície); com surfaceLevel abaixo de 1 a janela some e o feixe pousa no chão.",
+  ],
+  presets: [
+    { name: "Cascata", values: { color: "#3847ff", beamPosition: 0.6, surfaceLevel: 1, fog: 0.2, intensity: 1.8 } },
+    { name: "Gêmeo", values: { color: "#3847ff", beamPosition: 0.5, surfaceLevel: 1, fog: 0.2 } },
+    { name: "Chão", values: { color: "#3847ff", beamPosition: 0.5, surfaceLevel: 0.98, fog: 0.2 } },
+    { name: "Brasa", values: { color: "#ff5a1f", beamPosition: 0.6, surfaceLevel: 1, fog: 0.5 } },
+    { name: "Geleira", values: { color: "#1fb6ff", beamPosition: 0.45, surfaceLevel: 1, fog: 0.2 } },
+    { name: "Quieto", values: { color: "#3847ff", beamPosition: 0.6, surfaceLevel: 1, intensity: 1.2, beamWidth: 1, fog: 0, dust: 0, streaks: 0.6, dots: 0, pulse: 1 } },
+  ],
+  groups: [
+    {
+      title: "Luz",
+      controls: [
+        { key: "color", label: "Cor", kind: "color", default: "#3847ff" },
+        { key: "beamPosition", label: "Posição do feixe", kind: "range", min: 0.2, max: 0.8, step: 0.01, default: 0.6 },
+        { key: "surfaceLevel", label: "Nível da superfície", kind: "range", min: 0.4, max: 1, step: 0.01, default: 1 },
+        { key: "intensity", label: "Intensidade", kind: "range", min: 0.3, max: 2, step: 0.05, default: 1.8 },
+        { key: "beamWidth", label: "Largura do feixe", kind: "range", min: 0.4, max: 3, step: 0.05, default: 1.5 },
+      ],
+    },
+    {
+      title: "Respingo",
+      controls: [
+        { key: "flare", label: "Reflexo", kind: "range", min: 0.5, max: 2, step: 0.05, default: 1.5 },
+        { key: "spread", label: "Espalhamento", kind: "range", min: 0.4, max: 2, step: 0.05, default: 1.5 },
+        { key: "spill", label: "Derramamento", kind: "range", min: 0, max: 2, step: 0.05, default: 1 },
+        { key: "streaks", label: "Riscos", kind: "range", min: 0, max: 2, step: 0.05, default: 1.5 },
+        { key: "dots", label: "Pontos", kind: "range", min: 0, max: 2, step: 0.05, default: 1 },
+        { key: "pulse", label: "Pulso", kind: "range", min: 0, max: 2, step: 0.05, default: 1.5 },
+      ],
+    },
+    {
+      title: "Atmosfera",
+      controls: [
+        { key: "fog", label: "Névoa", kind: "range", min: 0, max: 2, step: 0.05, default: 0.2 },
+        { key: "dust", label: "Poeira", kind: "range", min: 0, max: 2, step: 0.05, default: 1.6 },
+        { key: "speed", label: "Velocidade", kind: "range", min: 0, max: 3, step: 0.05, default: 1.5 },
+        { key: "seed", label: "Semente", kind: "range", min: 0, max: 20, step: 1, default: 3 },
+      ],
+    },
+    {
+      title: "Cursor",
+      controls: [
+        { key: "mouseInteraction", label: "Interação com o mouse", kind: "toggle", default: true },
+        { key: "revealRadius", label: "Raio da revelação", kind: "range", min: 80, max: 400, step: 10, default: 220 },
+        { key: "revealOpacity", label: "Opacidade da revelação", kind: "range", min: 0, max: 1, step: 0.05, default: 0.6 },
+      ],
+    },
+    {
+      title: "Geral",
+      controls: [
+        { key: "intro", label: "Introdução", kind: "toggle", default: true },
+        {
+          key: "theme",
+          label: "Tema",
+          kind: "select",
+          options: [
+            { value: "auto", label: "Automático" },
+            { value: "dark", label: "Escuro" },
+            { value: "light", label: "Claro" },
+          ],
+          default: "auto",
+        },
+      ],
+    },
+  ],
+  props: [
+    { name: "surfaceRef", type: "RefObject<HTMLElement>", default: "—", description: "Elemento onde o feixe pousa. A luz se espalha pela borda superior dele e transborda pelos cantos." },
+    { name: "beamPosition", type: "number", default: "0.6", description: "Posição horizontal do feixe, de 0 na esquerda a 1 na direita." },
+    { name: "surfaceLevel", type: "number", default: "1", description: "Onde o feixe pousa quando não há surfaceRef, de 0 no topo a 1 embaixo." },
+    { name: "color", type: "string", default: '"#3847ff"', description: "Cor da luz. Os outros tons derivam dela." },
+    { name: "intensity", type: "number", default: "1.8", description: "Brilho geral da luz." },
+    { name: "beamWidth", type: "number", default: "1.5", description: "Espessura do feixe e do halo dele." },
+    { name: "flare", type: "number", default: "1.5", description: "Tamanho do respingo onde o feixe encontra a superfície." },
+    { name: "spread", type: "number", default: "1.5", description: "Quanto a luz viaja ao longo da superfície." },
+    { name: "spill", type: "number", default: "1", description: "Quanta luz transborda pelos cantos da superfície." },
+    { name: "fog", type: "number", default: "0.2", description: "Fumaça iluminada pelo feixe. 0 desliga." },
+    { name: "dust", type: "number", default: "1.6", description: "Poeira cintilante que flui com a luz." },
+    { name: "streaks", type: "number", default: "1.5", description: "Brilho das linhas finas que correm pelo respingo." },
+    { name: "dots", type: "number", default: "1", description: "Intensidade da textura de pontos no brilho." },
+    { name: "pulse", type: "number", default: "1.5", description: "Quanto o respingo respira com o tempo." },
+    { name: "speed", type: "number", default: "1.5", description: "Velocidade da animação. 0 mantém a luz parada." },
+    { name: "seed", type: "number", default: "3", description: "Muda o formato da fumaça." },
+    { name: "mouseInteraction", type: "boolean", default: "true", description: "A luz, a fumaça e a poeira acendem perto do cursor." },
+    { name: "revealImage", type: "string", default: "—", description: "Imagem revelada pela luz ao redor do cursor, como uma captura da sua interface." },
+    { name: "revealRadius", type: "number", default: "220", description: "Raio da revelação ao redor do cursor, em pixels." },
+    { name: "revealOpacity", type: "number", default: "0.6", description: "Intensidade da imagem revelada. 0 esconde." },
+    { name: "intro", type: "boolean", default: "true", description: "O feixe cai e a luz corre pela superfície ao montar." },
+    { name: "theme", type: '"dark" | "light"', default: '"dark"', description: "Use light em páginas de fundo claro." },
+    { name: "paused", type: "boolean", default: "false", description: "Congela a animação." },
+    { name: "dpr", type: "number", default: "auto", description: "Proporção máxima de pixels do aparelho, limitada a 2." },
+    { name: "children", type: "ReactNode", default: "—", description: "Conteúdo desenhado por cima do fundo." },
+  ],
+};

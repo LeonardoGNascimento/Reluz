@@ -1,0 +1,113 @@
+import type { ComponentMeta } from "@/lib/meta";
+
+export const gradientAsciiMeta: ComponentMeta = {
+  slug: "gradient-ascii",
+  name: "Degradê ASCII",
+  exportName: "GradientAscii",
+  category: "Fundos",
+  description:
+    "Um degradê desenhado em caracteres ASCII que fluem, embaralham sob o cursor e ondulam no clique. Canvas 2D, sem dependências, com quatro formas de luz.",
+  preview: "fill",
+  replay: true,
+  usage: { className: "h-svh w-full", children: "<h1>Seu conteúdo aqui</h1>" },
+  notes: [
+    "Pausa fora da tela e, com prefers-reduced-motion, desenha um único quadro parado.",
+    "lightMode em \"auto\" segue a classe dark do <html>: lavagem clara no tema claro, luz sobre fundo escuro no escuro.",
+    "colors aceita lista ou texto separado por vírgula; as cores do meio viram a faixa de brilho.",
+  ],
+  presets: [
+    { name: "Azul", values: { colors: "#1e3fd8, #f6f8ff, #a5d8ff, #38bdf8" } },
+    { name: "Brasa", values: { colors: "#c2410c, #fff7ed, #fed7aa, #fb923c" } },
+    { name: "Musgo", values: { colors: "#166534, #f7fee7, #d9f99d, #4ade80" } },
+    { name: "Violeta", values: { colors: "#5b21b6, #faf5ff, #e9d5ff, #a78bfa" } },
+  ],
+  groups: [
+    {
+      title: "Forma",
+      controls: [
+        {
+          key: "shape",
+          label: "Forma",
+          kind: "select",
+          options: [
+            { value: "horizon", label: "horizon" },
+            { value: "pinch", label: "pinch" },
+            { value: "rise", label: "rise" },
+            { value: "eclipse", label: "eclipse" },
+          ],
+          default: "horizon",
+        },
+        { key: "colors", label: "Cores", kind: "text", default: "#1e3fd8, #f6f8ff, #a5d8ff, #38bdf8" },
+        { key: "scale", label: "Escala", kind: "range", min: 0.4, max: 2.5, step: 0.05, default: 1 },
+        { key: "softness", label: "Maciez", kind: "range", min: 0, max: 1, step: 0.01, default: 0.5 },
+        { key: "variation", label: "Variação", kind: "range", min: 0, max: 20, step: 1, default: 0 },
+      ],
+    },
+    {
+      title: "Caracteres",
+      controls: [
+        { key: "characters", label: "Caracteres", kind: "text", default: " =+xX0S8#@" },
+        { key: "cellSize", label: "Tamanho da célula", kind: "range", min: 8, max: 40, step: 1, default: 18 },
+        { key: "density", label: "Densidade", kind: "range", min: 0, max: 1, step: 0.01, default: 0.8 },
+        { key: "glyphOpacity", label: "Opacidade dos glifos", kind: "range", min: 0, max: 1, step: 0.01, default: 0.85 },
+        { key: "gradientOpacity", label: "Opacidade do gradiente", kind: "range", min: 0, max: 1, step: 0.01, default: 0.9 },
+        { key: "glow", label: "Brilho", kind: "range", min: 0, max: 1.5, step: 0.01, default: 0.2 },
+        { key: "depthOfField", label: "Profundidade de campo", kind: "range", min: 0, max: 1, step: 0.01, default: 0 },
+        { key: "flicker", label: "Cintilação", kind: "range", min: 0, max: 1, step: 0.01, default: 0.2 },
+      ],
+    },
+    {
+      title: "Movimento",
+      controls: [
+        { key: "flow", label: "Fluxo", kind: "range", min: 0, max: 2, step: 0.01, default: 0.5 },
+        { key: "speed", label: "Velocidade", kind: "range", min: 0, max: 3, step: 0.05, default: 1 },
+        { key: "grain", label: "Granulado", kind: "range", min: 0, max: 0.4, step: 0.01, default: 0.08 },
+        { key: "intro", label: "Introdução", kind: "toggle", default: true },
+      ],
+    },
+    {
+      title: "Interação",
+      controls: [
+        { key: "mouseInteraction", label: "Interação com o mouse", kind: "toggle", default: true },
+        { key: "scrambleRadius", label: "Raio do embaralhamento", kind: "range", min: 0, max: 0.5, step: 0.01, default: 0.1 },
+        {
+          key: "clickEffect",
+          label: "Efeito ao clicar",
+          kind: "select",
+          options: [
+            { value: "wave", label: "wave" },
+            { value: "burst", label: "burst" },
+            { value: "none", label: "none" },
+          ],
+          default: "wave",
+        },
+      ],
+    },
+  ],
+  props: [
+    { name: "colors", type: "string[] | string", default: '["#1e3fd8", "#f6f8ff", "#a5d8ff", "#38bdf8"]', description: "De duas a oito cores: a primeira é a mais distante da luz, a última a ponta clara; as do meio formam a faixa de brilho." },
+    { name: "shape", type: "'horizon' | 'pinch' | 'rise' | 'eclipse'", default: "'horizon'", description: "Horizon brilha sobre uma curva, pinch é uma faixa espremida no meio, rise sobe de baixo e eclipse circunda um disco escuro." },
+    { name: "characters", type: "string", default: "' =+xX0S8#@'", description: "Caracteres do mais fraco ao mais brilhante." },
+    { name: "cellSize", type: "number", default: "18", description: "Altura de cada célula de caractere, em px." },
+    { name: "density", type: "number", default: "0.8", description: "Parcela de células com caractere, de 0 a 1. As áreas mais claras enchem primeiro." },
+    { name: "glyphOpacity", type: "number", default: "0.85", description: "Quanto os caracteres se destacam do degradê." },
+    { name: "gradientOpacity", type: "number", default: "0.9", description: "Opacidade do degradê. Em 0 só os caracteres ficam." },
+    { name: "glow", type: "number", default: "0.2", description: "Brilho suave ao redor dos caracteres, de 0 a 1,5." },
+    { name: "depthOfField", type: "number", default: "0", description: "Parcela de caracteres desenhados fora de foco, de 0 a 1." },
+    { name: "flicker", type: "number", default: "0.2", description: "Frequência com que os caracteres trocam de brilho, de 0 a 1." },
+    { name: "softness", type: "number", default: "0.5", description: "Suavidade das bordas da forma, de 0 a 1." },
+    { name: "scale", type: "number", default: "1", description: "Tamanho da forma, de 0,4 a 2,5." },
+    { name: "flow", type: "number", default: "0.5", description: "Quanto a luz oscila ao derivar, de 0 a 2." },
+    { name: "speed", type: "number", default: "1", description: "Velocidade da deriva. 0 deixa a forma parada." },
+    { name: "grain", type: "number", default: "0.08", description: "Intensidade do granulado de filme, de 0 a 0,4." },
+    { name: "variation", type: "number", default: "0", description: "Escolhe outra deriva e outro padrão de caracteres." },
+    { name: "mouseInteraction", type: "boolean", default: "true", description: "Embaralha os caracteres sob o cursor; eles se acomodam logo depois." },
+    { name: "scrambleRadius", type: "number", default: "0.1", description: "Tamanho da área embaralhada, relativo à altura do contêiner." },
+    { name: "clickEffect", type: "'wave' | 'burst' | 'none'", default: "'wave'", description: "Wave envia um anel de caracteres embaralhados a partir do clique; burst embaralha uma área sob ele." },
+    { name: "intro", type: "boolean", default: "true", description: "A luz nasce da fonte enquanto os caracteres são decodificados." },
+    { name: "lightMode", type: "boolean | 'auto'", default: "'auto'", description: "Degradê como lavagem em fundo claro, com caracteres um tom mais escuros. 'auto' segue a classe dark do html." },
+    { name: "fontFamily", type: "string", default: "Geist Mono, ui-monospace…", description: "Fonte dos caracteres. Use uma monoespaçada para manter a grade uniforme." },
+    { name: "dpr", type: "number", default: "2", description: "Limite da densidade de pixels." },
+    { name: "children", type: "ReactNode", default: "—", description: "Conteúdo desenhado por cima do fundo." },
+  ],
+};

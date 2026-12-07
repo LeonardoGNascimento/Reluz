@@ -1,0 +1,102 @@
+import type { ComponentMeta } from "@/lib/meta";
+
+export const wavesMeta: ComponentMeta = {
+  slug: "waves",
+  name: "Ondas",
+  exportName: "Waves",
+  category: "Fundos",
+  description:
+    "Linhas verticais em grade que ondulam e se juntam em dobras. O ponteiro arrasta as linhas como um dedo na água e o clique as afasta numa ondulação.",
+  preview: "fill",
+  replay: true,
+  usage: { className: "h-svh w-full" },
+  notes: [
+    "As linhas voltam ao lugar numa mola: bounce controla o quanto balançam e returnDuration o tempo de retorno.",
+    "Pausa fora da tela e, com prefers-reduced-motion, mostra um quadro parado sem interação.",
+    "lightMode desenha as linhas como tinta (fundo claro); desligado, as linhas somam luz sobre fundo escuro.",
+  ],
+  presets: [
+    { name: "Tinta", values: { lineColor: "#18181b", backgroundColor: "#f6f5f2", lightMode: true } },
+    { name: "Luz", values: { lineColor: "#ffffff", backgroundColor: "#0c0d0f", lightMode: false } },
+    { name: "Brasa", values: { lineColor: "#f2c879", accentColor: "#e2572b", backgroundColor: "#120806", lightMode: false } },
+  ],
+  groups: [
+    {
+      title: "Cores",
+      controls: [
+        { key: "lineColor", label: "Cor da linha", kind: "color", default: "#18181b" },
+        { key: "accentColor", label: "Cor de destaque", kind: "color", default: "#18181b" },
+        { key: "backgroundColor", label: "Fundo", kind: "color", default: "#f6f5f2" },
+        { key: "lightMode", label: "Modo de luz", kind: "toggle", default: true },
+        { key: "opacity", label: "Opacidade", kind: "range", min: 0, max: 1, step: 0.05, default: 1 },
+      ],
+    },
+    {
+      title: "Linhas",
+      controls: [
+        {
+          key: "lineStyle",
+          label: "Estilo da linha",
+          kind: "select",
+          options: [
+            { value: "solid", label: "Contínua" },
+            { value: "dashed", label: "Tracejada" },
+          ],
+          default: "solid",
+        },
+        { key: "spacing", label: "Espaçamento", kind: "range", min: 4, max: 40, step: 1, default: 10 },
+        { key: "lineWidth", label: "Largura da linha", kind: "range", min: 0.5, max: 4, step: 0.5, default: 1 },
+        { key: "rotation", label: "Rotação", kind: "range", min: 0, max: 180, step: 1, default: 0 },
+        { key: "fade", label: "Esmaecer", kind: "range", min: 0, max: 1, step: 0.05, default: 0 },
+      ],
+    },
+    {
+      title: "Ondas",
+      controls: [
+        { key: "amplitude", label: "Amplitude", kind: "range", min: 0, max: 100, step: 1, default: 32 },
+        { key: "scale", label: "Escala", kind: "range", min: 0.3, max: 3, step: 0.05, default: 1 },
+        { key: "twist", label: "Torção", kind: "range", min: 0, max: 3, step: 0.05, default: 1 },
+        { key: "speed", label: "Velocidade", kind: "range", min: 0, max: 4, step: 0.05, default: 1 },
+        { key: "variation", label: "Variação", kind: "range", min: 0, max: 8, step: 1, default: 0 },
+        { key: "intro", label: "Introdução", kind: "toggle", default: true },
+      ],
+    },
+    {
+      title: "Ponteiro",
+      controls: [
+        { key: "mouseInteraction", label: "Interação com o mouse", kind: "toggle", default: true },
+        { key: "mouseRadius", label: "Raio do mouse", kind: "range", min: 40, max: 400, step: 5, default: 175 },
+        { key: "mouseStrength", label: "Intensidade do mouse", kind: "range", min: 0, max: 3, step: 0.05, default: 1 },
+        { key: "bounce", label: "Quique", kind: "range", min: 0, max: 1, step: 0.05, default: 0.5 },
+        { key: "returnDuration", label: "Duração do retorno", kind: "range", min: 0.3, max: 4, step: 0.1, default: 1.4 },
+        { key: "clickRipple", label: "Ondulação ao clicar", kind: "toggle", default: true },
+      ],
+    },
+  ],
+  props: [
+    { name: "lineColor", type: "string", default: '"#ffffff"', description: "Cor das linhas." },
+    { name: "accentColor", type: "string", default: "lineColor", description: "Cor que as linhas assumem onde o ponteiro ou um clique as empurra." },
+    { name: "backgroundColor", type: "string", default: '"transparent"', description: "Fundo atrás das linhas." },
+    { name: "lineStyle", type: "'solid' | 'dashed'", default: '"solid"', description: "Linhas contínuas ou traços que correm ao longo delas." },
+    { name: "spacing", type: "number", default: "10", description: "Espaço entre as linhas, em px." },
+    { name: "lineWidth", type: "number", default: "1", description: "Largura das linhas, em px." },
+    { name: "rotation", type: "number", default: "0", description: "Gira as linhas, em graus. 90 as deixa deitadas." },
+    { name: "amplitude", type: "number", default: "32", description: "Quanto as linhas balançam, em px." },
+    { name: "scale", type: "number", default: "1", description: "Tamanho do padrão de ondas. Valor maior, ondas mais largas e calmas." },
+    { name: "twist", type: "number", default: "1", description: "Quanto as ondas torcem as linhas, reunindo-as em dobras." },
+    { name: "speed", type: "number", default: "1", description: "Velocidade com que as ondas fluem. 0 as mantém paradas." },
+    { name: "variation", type: "number", default: "0", description: "Escolhe um padrão de onda diferente." },
+    { name: "mouseInteraction", type: "boolean", default: "true", description: "Mover o ponteiro arrasta as linhas junto." },
+    { name: "mouseRadius", type: "number", default: "175", description: "Raio ao redor do ponteiro que arrasta as linhas, em px." },
+    { name: "mouseStrength", type: "number", default: "1", description: "Força do arrasto do ponteiro." },
+    { name: "bounce", type: "number", default: "0.5", description: "Quanto as linhas ultrapassam e balançam ao se acomodar, de 0 a 1." },
+    { name: "returnDuration", type: "number", default: "1.4", description: "Tempo aproximado, em segundos, para as linhas voltarem ao lugar." },
+    { name: "clickRipple", type: "boolean", default: "true", description: "Clicar afasta as linhas numa ondulação suave." },
+    { name: "intro", type: "boolean", default: "true", description: "Abre as linhas a partir do centro e faz as ondas crescerem na montagem." },
+    { name: "fade", type: "number", default: "0", description: "Esmaece as bordas, de 0 a 1." },
+    { name: "opacity", type: "number", default: "1", description: "Opacidade do efeito inteiro." },
+    { name: "lightMode", type: "boolean", default: "false", description: "Desenha as linhas como tinta, para fundos claros. Desligado, as linhas somam luz." },
+    { name: "paused", type: "boolean", default: "false", description: "Congela as ondas." },
+    { name: "dpr", type: "number", default: "auto", description: "Densidade máxima de pixels, limitada a 2." },
+  ],
+};

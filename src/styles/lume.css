@@ -1,0 +1,57 @@
+/*
+ * lume.css — tokens do kit base da lume (componentes "B": input, select, dialog…).
+ * A CLI instala este arquivo uma vez; importe-o no CSS global depois do Tailwind:
+ *   @import "tailwindcss";
+ *   @import "./lume.css";
+ * Tema escuro: classe `.dark` em um ancestral (ou no <html>).
+ */
+:root {
+  --lume-bg: #ffffff;          /* superfície dos controles (input, popover, dialog) */
+  --lume-fg: #18181b;          /* texto principal */
+  --lume-muted: #71717a;       /* texto secundário, placeholder */
+  --lume-subtle: #f4f4f5;      /* fundos neutros (hover, trilho, badge neutro) */
+  --lume-border: #e4e4e7;      /* bordas */
+  --lume-ring: #18181b;        /* anel de foco */
+  --lume-accent: #18181b;      /* ação principal (botão primário, check, slider) */
+  --lume-accent-fg: #fafafa;   /* texto sobre accent */
+  --lume-danger: #dc2626;
+  --lume-success: #16a34a;
+  --lume-warning: #d97706;
+  --lume-overlay: rgb(9 9 11 / 0.45);
+  --lume-radius: 10px;         /* raio base; controles usam o base, cards o base + 4px */
+  --lume-shadow: 0 1px 2px rgb(0 0 0 / 0.05);
+  --lume-shadow-lg: 0 12px 32px -8px rgb(0 0 0 / 0.18), 0 2px 6px rgb(0 0 0 / 0.06);
+}
+.dark {
+  --lume-bg: #111113;
+  --lume-fg: #ececee;
+  --lume-muted: #9a9aa3;
+  --lume-subtle: #1c1c1f;
+  --lume-border: #2a2a2e;
+  --lume-ring: #ececee;
+  --lume-accent: #ececee;
+  --lume-accent-fg: #111113;
+  --lume-danger: #f87171;
+  --lume-success: #4ade80;
+  --lume-warning: #fbbf24;
+  --lume-overlay: rgb(0 0 0 / 0.6);
+  --lume-shadow: 0 1px 2px rgb(0 0 0 / 0.3);
+  --lume-shadow-lg: 0 12px 32px -8px rgb(0 0 0 / 0.6), 0 2px 6px rgb(0 0 0 / 0.3);
+}
+@theme inline {
+  --color-lume-bg: var(--lume-bg);
+  --color-lume-fg: var(--lume-fg);
+  --color-lume-muted: var(--lume-muted);
+  --color-lume-subtle: var(--lume-subtle);
+  --color-lume-border: var(--lume-border);
+  --color-lume-ring: var(--lume-ring);
+  --color-lume-accent: var(--lume-accent);
+  --color-lume-accent-fg: var(--lume-accent-fg);
+  --color-lume-danger: var(--lume-danger);
+  --color-lume-success: var(--lume-success);
+  --color-lume-warning: var(--lume-warning);
+  --color-lume-overlay: var(--lume-overlay);
+  --radius-lume: var(--lume-radius);
+  --shadow-lume: var(--lume-shadow);
+  --shadow-lume-lg: var(--lume-shadow-lg);
+}

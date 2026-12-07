@@ -1,0 +1,121 @@
+@import "tailwindcss";
+@import "../styles/lume.css";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg: #fbfbfa;
+  --fg: #18181b;
+  --muted: #6b6b73;
+  --faint: #a1a1aa;
+  --border: #e7e6e3;
+  --panel: #ffffff;
+  --subtle: #f3f2ef;
+  --ring: #18181b;
+}
+
+.dark {
+  --bg: #0b0b0c;
+  --fg: #ececee;
+  --muted: #9a9aa3;
+  --faint: #5c5c64;
+  --border: #222225;
+  --panel: #111113;
+  --subtle: #18181a;
+  --ring: #ececee;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --color-border: var(--border);
+  --color-panel: var(--panel);
+  --color-subtle: var(--subtle);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+html {
+  color-scheme: light;
+}
+html.dark {
+  color-scheme: dark;
+}
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans), system-ui, sans-serif;
+}
+
+/* shiki: tema claro é o padrão, escuro troca pelas variáveis */
+.shiki {
+  background: transparent !important;
+}
+.dark .shiki,
+.dark .shiki span {
+  color: var(--shiki-dark) !important;
+}
+
+/* slider */
+input[type="range"].lume-range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 20px;
+  background: transparent;
+  cursor: pointer;
+}
+input[type="range"].lume-range::-webkit-slider-runnable-track {
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(to right, var(--fg) var(--fill), var(--border) var(--fill));
+}
+input[type="range"].lume-range::-moz-range-track {
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(to right, var(--fg) var(--fill), var(--border) var(--fill));
+}
+input[type="range"].lume-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 12px;
+  height: 12px;
+  margin-top: -5px;
+  border-radius: 999px;
+  background: var(--panel);
+  border: 1.5px solid var(--fg);
+}
+input[type="range"].lume-range::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border-radius: 999px;
+  background: var(--panel);
+  border: 1.5px solid var(--fg);
+}
+input[type="range"].lume-range:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+input[type="color"].lume-swatch {
+  -webkit-appearance: none;
+  appearance: none;
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+}
+input[type="color"].lume-swatch::-webkit-color-swatch-wrapper {
+  padding: 0;
+}
+input[type="color"].lume-swatch::-webkit-color-swatch {
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+input[type="color"].lume-swatch::-moz-color-swatch {
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}

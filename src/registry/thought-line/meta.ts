@@ -1,0 +1,78 @@
+import type { ComponentMeta } from "@/lib/meta";
+
+export const thoughtLineMeta: ComponentMeta = {
+  slug: "thought-line",
+  name: "Linha de pensamento",
+  exportName: "ThoughtLine",
+  category: "IA",
+  description:
+    "Uma linha que mostra o que o agente está pensando: o glifo respira, o texto ganha uma faixa de brilho e um timer corre. Ao terminar, a frase troca no lugar por \"Pensou por 6.0s\" e o rastro de passos se dobra.",
+  preview: "center",
+  replay: true,
+  usage: {},
+  notes: [
+    "Controle por working: true inicia um novo relógio; false acomoda a linha e congela o tempo. Use onSettle para receber os segundos.",
+    "Passe steps conforme o agente avança: o último é o atual, os anteriores ganham marca. A linha vira o botão que abre e fecha o rastro.",
+    "Com movimento reduzido não há respiração nem brilho, só a troca de frase. Para um tempo vindo do servidor, passe elapsed: o relógio interno não roda.",
+  ],
+  presets: [],
+  groups: [
+    {
+      title: "Estado",
+      controls: [
+        { key: "working", label: "Em andamento", kind: "toggle", default: true },
+        { key: "label", label: "Rótulo", kind: "text", default: "Pensando…" },
+        { key: "doneLabel", label: "Rótulo de concluído", kind: "text", default: "" },
+        {
+          key: "glyph",
+          label: "Glifo",
+          kind: "select",
+          options: [
+            { value: "sparkle", label: "Brilho" },
+            { value: "dot", label: "Ponto" },
+            { value: "none", label: "Nenhum" },
+          ],
+          default: "sparkle",
+        },
+      ],
+    },
+    {
+      title: "Movimento",
+      controls: [
+        { key: "fontSize", label: "Tamanho da fonte", kind: "range", min: 12, max: 32, step: 1, default: 16 },
+        { key: "breathPeriod", label: "Período da respiração", kind: "range", min: 0.6, max: 4, step: 0.1, default: 1.6 },
+        { key: "breathDepth", label: "Profundidade da respiração", kind: "range", min: 0, max: 0.9, step: 0.05, default: 0.45 },
+        { key: "shimmer", label: "Cintilação", kind: "toggle", default: true },
+        { key: "shimmerDuration", label: "Velocidade da cintilação", kind: "range", min: 0.6, max: 4, step: 0.1, default: 1.8 },
+        { key: "settleDuration", label: "Acomodação", kind: "range", min: 100, max: 1200, step: 10, default: 350 },
+        { key: "settleBlur", label: "Desfoque na acomodação", kind: "range", min: 0, max: 8, step: 0.5, default: 2 },
+        { key: "showTimer", label: "Mostrar timer", kind: "toggle", default: true },
+        { key: "collapsible", label: "Recolhível", kind: "toggle", default: true },
+      ],
+    },
+  ],
+  props: [
+    { name: "label", type: "string", default: '"Pensando…"', description: "A linha em andamento. Ela é o texto falado." },
+    { name: "doneLabel", type: "string", default: '""', description: 'A linha acomodada. Vazio dá "Pensou por", ou "Pensamento concluído" sem o timer.' },
+    { name: "renderLabel", type: "(text, working) => ReactNode", default: "—", description: "Envolve qualquer uma das strings, para um lustro ou um link. Somente conteúdo inline." },
+    { name: "glyph", type: "'sparkle' | 'dot' | 'none' | ReactNode", default: "'sparkle'", description: "A marca que respira e esmaece ao acomodar." },
+    { name: "steps", type: "string[]", default: "[]", description: "O rastro sob a linha. O último passo é o atual, os anteriores ganham marca." },
+    { name: "collapsible", type: "boolean", default: "true", description: "A linha vira um alternador para o rastro, com um chevron." },
+    { name: "collapseOnSettle", type: "boolean", default: "true", description: "Dobra o rastro quando a linha se acomoda." },
+    { name: "color", type: "string", default: '"currentColor"', description: "A tinta da linha e do rastro." },
+    { name: "glyphColor", type: "string", default: '""', description: "Só o glifo. Vazio segue a tinta." },
+    { name: "fontSize", type: "number", default: "16", description: "Tamanho da fonte em px. Tudo escala em em." },
+    { name: "breathPeriod", type: "number", default: "1.6", description: "Uma respiração, para cima e para baixo, em segundos." },
+    { name: "breathDepth", type: "number", default: "0.45", description: "Quanto o glifo esmaece no vale. 0 é sem respiração." },
+    { name: "shimmer", type: "boolean", default: "true", description: "Uma faixa de tinta varre o rótulo em andamento." },
+    { name: "shimmerDuration", type: "number", default: "1.8", description: "Uma varredura, em segundos." },
+    { name: "settleDuration", type: "number", default: "350", description: "O acorde de acomodação em ms: fusão cruzada, escurecer, deslizar, dobrar." },
+    { name: "settleBlur", type: "number", default: "2", description: "Desfoque na junção da fusão, em px." },
+    { name: "working", type: "boolean", default: "true", description: "Em andamento ou acomodado. True de novo inicia um novo relógio." },
+    { name: "settleAfter", type: "number", default: "0", description: "Segundos após os quais a linha se acomoda sozinha. 0 espera por working." },
+    { name: "elapsed", type: "number", default: "undefined", description: "Segundos controlados. O relógio interno nunca roda." },
+    { name: "showTimer", type: "boolean", default: "true", description: "O relógio ao vivo que congela na frase." },
+    { name: "onSettle", type: "(seconds: number) => void", default: "—", description: "Uma vez por acomodação, com o tempo congelado." },
+    { name: "className", type: "string", default: "—", description: "Classes do contêiner." },
+  ],
+};
