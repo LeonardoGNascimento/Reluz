@@ -44,9 +44,8 @@ export function SidebarView({ groups, active }: { groups: NavGroup[]; active: st
           placeholder="Buscar"
           aria-label="Filtrar componentes"
           autoComplete="off"
-          className="h-8 w-full rounded-md border border-border bg-transparent pr-9 pl-8 text-[13px] text-fg outline-none transition-colors placeholder:text-faint focus:border-accent focus:shadow-[0_0_0_1px_var(--accent)] [&::-webkit-search-cancel-button]:hidden"
+          className="h-8 w-full rounded-md border border-border bg-transparent pr-3 pl-8 text-[13px] text-fg outline-none transition-colors placeholder:text-faint focus:border-accent focus:shadow-[0_0_0_1px_var(--accent)] [&::-webkit-search-cancel-button]:hidden"
         />
-        <kbd className="pointer-events-none absolute top-1/2 right-2 -translate-y-1/2 font-mono text-[11px] text-faint">⌘K</kbd>
       </div>
 
       <ul className="mb-5 text-[13px]">

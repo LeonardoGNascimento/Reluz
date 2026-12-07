@@ -312,7 +312,9 @@ export function Mascot({
         const dx = pointer.current.x - cx;
         const dy = pointer.current.y - cy;
         const dist = Math.hypot(dx, dy) || 1;
-        const k = Math.min(1, dist / 160);
+        // 160 é em px de layout; a distância vem em tela (o rect encolhe dentro de um ancestral com transform)
+        const sc = root.offsetWidth ? rect.width / root.offsetWidth : 1;
+        const k = Math.min(1, dist / (160 * sc));
         tx = (dx / dist) * k;
         ty = (dy / dist) * k;
       }

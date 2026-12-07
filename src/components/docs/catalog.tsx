@@ -5,33 +5,56 @@ import { useEffect, useRef, useState } from "react";
 import { CATEGORIES, defaults, hrefOf } from "@/lib/meta";
 import { propsFor, registry } from "@/registry";
 import { metas } from "@/registry/metas";
-import { consumeFocus, matches, setQuery, useQuery } from "./search-store";
+import { matches, setQuery, useQuery } from "./search-store";
 import { InstallLine, Terminal } from "./terminal";
 
 const FEATURED = "laser-flow";
 
+/** Tamanho do palco da página do componente (desktop). A prévia do catálogo renderiza nesse tamanho
+ *  e reduz por escala: cada componente aparece igual à sua página, sem depender do tamanho da caixa. */
+const STAGE_W = 800;
+const STAGE_H = 640;
+
 /** Prévia viva de UM componente por vez: no máximo um contexto WebGL na página. */
 function Stage({ slug }: { slug: string }) {
+  const box = useRef<HTMLDivElement>(null);
+  const [scale, setScale] = useState(0);
+  useEffect(() => {
+    const el = box.current;
+    if (!el) return;
+    const ro = new ResizeObserver(() => setScale(el.clientWidth / STAGE_W));
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
   const meta = metas.find((m) => m.slug === slug);
   const entry = registry[slug];
   if (!meta || !entry) return null;
   const { Component } = entry;
   const props = propsFor(slug, defaults(meta));
   return (
-    <div className="relative aspect-[4/5] overflow-hidden rounded-[10px] border border-border bg-stage">
-      {meta.preview === "fill" ? (
-        <div className="absolute inset-0">
-          <Component key={slug} {...props} className="h-full w-full" />
-        </div>
-      ) : (
-        <>
-          <div aria-hidden className="pointer-events-none absolute inset-0" style={{ background: "radial-gradient(70% 60% at 50% 108%, var(--stage-glow), transparent 70%)" }} />
-          <div className="absolute inset-0 grid place-items-center overflow-hidden p-4">
-            <div className="max-h-full max-w-full origin-center">
-              <Component key={slug} {...props} />
+    <div
+      ref={box}
+      className="relative overflow-hidden rounded-[10px] border border-border bg-stage"
+      style={{ aspectRatio: `${STAGE_W} / ${STAGE_H}` }}
+    >
+      {scale > 0 && (
+        <div
+          className="absolute left-0 top-0 origin-top-left"
+          style={{ width: STAGE_W, height: STAGE_H, transform: `scale(${scale})` }}
+        >
+          {meta.preview === "fill" ? (
+            <div className="absolute inset-0">
+              <Component key={slug} {...props} className="h-full w-full" />
             </div>
-          </div>
-        </>
+          ) : (
+            <>
+              <div aria-hidden className="pointer-events-none absolute inset-0" style={{ background: "radial-gradient(70% 60% at 50% 108%, var(--stage-glow), transparent 70%)" }} />
+              <div className="absolute inset-0 grid place-items-center overflow-hidden p-6">
+                <Component key={slug} {...props} />
+              </div>
+            </>
+          )}
+        </div>
       )}
     </div>
   );
@@ -42,10 +65,6 @@ export function Catalog() {
   const input = useRef<HTMLInputElement>(null);
   const [hover, setHover] = useState(FEATURED);
   const [live, setLive] = useState(FEATURED);
-
-  useEffect(() => {
-    if (consumeFocus()) input.current?.focus();
-  }, []);
 
   // monta a prévia só depois que o cursor para: passar rápido pela lista não cria contextos
   useEffect(() => {
@@ -77,9 +96,8 @@ export function Catalog() {
             placeholder="Buscar por nome ou slug"
             aria-label="Buscar componentes"
             autoComplete="off"
-            className="h-11 w-full rounded-[10px] border border-border bg-transparent pr-12 pl-10 text-[15px] text-fg outline-none transition-colors placeholder:text-faint focus:border-accent focus:shadow-[0_0_0_1px_var(--accent)] [&::-webkit-search-cancel-button]:hidden"
+            className="h-11 w-full rounded-[10px] border border-border bg-transparent pr-3 pl-10 text-[15px] text-fg outline-none transition-colors placeholder:text-faint focus:border-accent focus:shadow-[0_0_0_1px_var(--accent)] [&::-webkit-search-cancel-button]:hidden"
           />
-          <kbd className="pointer-events-none absolute top-1/2 right-3 hidden -translate-y-1/2 font-mono text-[11px] text-faint sm:block">⌘K</kbd>
         </div>
 
         <div className="mt-12">

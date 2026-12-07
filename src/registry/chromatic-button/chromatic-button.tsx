@@ -427,14 +427,16 @@ export const ChromaticButton = forwardRef<HTMLButtonElement, ChromaticButtonProp
       const el = btnRef.current;
       if (!el) return;
       const r = el.getBoundingClientRect();
+      // escala do ancestral com transform: o rect vem encolhido, o deslocamento é em unidades de layout
+      const k = el.offsetWidth ? r.width / el.offsetWidth : 1;
       const nx = ((e.clientX - r.left) / r.width - 0.5) * 2;
       const ny = ((e.clientY - r.top) / r.height - 0.5) * 2;
       pointer.current = [nx * (r.width / Math.min(r.width, r.height)), -ny];
       if (live.current.hoverEffect === "spotlight" && !live.current.disabled) {
         const ex = e.clientX - (r.left + r.width / 2);
         const ey = e.clientY - (r.top + r.height / 2);
-        px.set(ex * 0.22);
-        py.set(ey * 0.28);
+        px.set((ex / k) * 0.22);
+        py.set((ey / k) * 0.28);
         sx.set(1 + Math.min(Math.abs(nx), 1) * 0.07);
         sy.set(1 - Math.min(Math.abs(nx), 1) * 0.04 + Math.min(Math.abs(ny), 1) * 0.02);
       }

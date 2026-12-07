@@ -8,7 +8,7 @@ import { RadioGroup, RadioGroupItem } from "@/registry/radio-group/radio-group";
 import { Select } from "@/registry/select/select";
 import { Switch } from "@/registry/switch/switch";
 import { Textarea } from "@/registry/textarea/textarea";
-import { AMBER, H2, Lead, wrap } from "./shared";
+import { H2, Lead, wrap } from "./shared";
 
 const KIT = [
   { slug: "input", label: "Campo de texto" },
@@ -113,7 +113,7 @@ export function Basics() {
       </Lead>
 
       <div className="mt-12 grid gap-x-12 gap-y-10 md:mt-16 grid-cols-[minmax(0,1fr)] md:grid-cols-12">
-        <form onSubmit={submit} noValidate className="rounded-[10px] border border-white/[0.09] bg-[#09090c] p-5 md:col-span-7 md:p-8">
+        <form onSubmit={submit} noValidate className="rounded-[10px] border border-[color:var(--lp-line)] bg-[var(--lp-term)] p-5 md:col-span-7 md:p-8">
           <div className="grid gap-6">
             <div className="grid gap-6 sm:grid-cols-2">
               <Field label="Nome do projeto" htmlFor={`${uid}-name`} error={error}>
@@ -170,42 +170,42 @@ export function Basics() {
 
         <div className="md:col-span-5">
           <div className="md:sticky md:top-24">
-            <div className="overflow-hidden rounded-[10px] border border-white/[0.09] bg-[#09090c]">
-              <div className="flex items-center justify-between border-b border-white/[0.06] px-4 py-2.5 font-mono text-[12px] text-[#85817a]">
+            <div className="overflow-hidden rounded-[10px] border border-[color:var(--lp-line)] bg-[var(--lp-term)]">
+              <div className="flex items-center justify-between border-b border-[color:var(--lp-line-soft)] px-4 py-2.5 font-mono text-[12px] text-faint">
                 <span>~/{name.trim().replace(/\s+/g, "-") || "meu-app"}</span>
                 <button
                   type="button"
                   onClick={copy}
                   disabled={!out}
-                  className="rounded px-1.5 py-0.5 text-[#9b978e] transition-colors hover:text-[#f2eee6] focus-visible:outline focus-visible:outline-1 focus-visible:outline-[#ffd7a0] disabled:opacity-40"
+                  className="rounded px-1.5 py-0.5 text-muted transition-colors hover:text-fg focus-visible:outline focus-visible:outline-1 focus-visible:outline-accent disabled:opacity-40"
                 >
                   {copied ? "copiado" : "copiar"}
                 </button>
               </div>
-              <pre aria-live="polite" className="min-h-[150px] overflow-x-auto whitespace-pre-wrap break-words px-4 py-4 font-mono text-[13px] leading-7 text-[#f2eee6] md:px-5 md:text-[14px]">
+              <pre aria-live="polite" className="min-h-[150px] overflow-x-auto whitespace-pre-wrap break-words px-4 py-4 font-mono text-[13px] leading-7 text-fg md:px-5 md:text-[14px]">
                 {out ? (
                   out.split("\n").map((l, i) => (
-                    <span key={i} className="block" style={{ color: l.startsWith("#") ? "#85817a" : undefined }}>
-                      {l.startsWith("#") ? l : <><span className="text-[#85817a]">$ </span>{l.replace(/reluz-ui add (.*)$/, "reluz-ui add ")}{l.includes("reluz-ui add") && <span style={{ color: AMBER }}>{l.replace(/^.*reluz-ui add /, "")}</span>}</>}
+                    <span key={i} className={`block ${l.startsWith("#") ? "text-faint" : ""}`}>
+                      {l.startsWith("#") ? l : <><span className="text-faint">$ </span>{l.replace(/reluz-ui add (.*)$/, "reluz-ui add ")}{l.includes("reluz-ui add") && <span className="text-accent">{l.replace(/^.*reluz-ui add /, "")}</span>}</>}
                     </span>
                   ))
                 ) : (
-                  <span className="text-[#85817a]">Preencha e gere o comando.</span>
+                  <span className="text-faint">Preencha e gere o comando.</span>
                 )}
               </pre>
-              <div className="border-t border-white/[0.06] px-4 pb-5 pt-4 md:px-5">
-                <p className="font-mono text-[12px] text-[#85817a]">entram em src/components/reluz/</p>
-                <ul className="mt-3 grid gap-x-4 gap-y-1 font-mono text-[13px] leading-6 text-[#9b978e]">
+              <div className="border-t border-[color:var(--lp-line-soft)] px-4 pb-5 pt-4 md:px-5">
+                <p className="font-mono text-[12px] text-faint">entram em src/components/reluz/</p>
+                <ul className="mt-3 grid gap-x-4 gap-y-1 font-mono text-[13px] leading-6 text-muted">
                   {KIT.filter((k) => picked.has(k.slug)).map((k) => (
                     <li key={k.slug} className="truncate">
-                      <span style={{ color: AMBER }}>+</span> {k.slug}.tsx
+                      <span className="text-accent">+</span> {k.slug}.tsx
                     </li>
                   ))}
-                  {picked.size === 0 && <li className="text-[#85817a]">nenhum arquivo</li>}
+                  {picked.size === 0 && <li className="text-faint">nenhum arquivo</li>}
                 </ul>
               </div>
             </div>
-            <p className="mt-4 max-w-[38ch] text-[14px] leading-relaxed text-[#9b978e]">
+            <p className="mt-4 max-w-[38ch] text-[14px] leading-relaxed text-muted">
               Tudo aqui funciona com o teclado: Tab para andar, setas no select e no grupo de opções, espaço para marcar.
             </p>
           </div>

@@ -264,7 +264,7 @@ function coverTime(plan: Plan, duration: number, x: number, y: number, variant: 
 /* ------------------------------------------------ motor da troca ------------------------------------------------ */
 
 const STYLE_ID = "reluz-theme-swap-style";
-type SwapEvent = { source: HTMLElement | null; scope: HTMLElement; plan: Plan; duration: number; variant: ThemeSwapVariant; start: number; rect: DOMRect };
+type SwapEvent = { source: HTMLElement | null; scope: HTMLElement; plan: Plan; duration: number; variant: ThemeSwapVariant; start: number; rect: DOMRect; k: number };
 const listeners = new Set<(e: SwapEvent) => void>();
 
 function applyDefault(target: HTMLElement, theme: ThemeName) {
@@ -330,12 +330,16 @@ async function swapScoped(
     return;
   }
   const rect = scope.getBoundingClientRect();
+  // escala de um ancestral com transform: o rect vem em tela, o plano e o clone são em unidades de layout
+  const k = scope.offsetWidth ? rect.width / scope.offsetWidth : 1;
+  const lw = rect.width / k;
+  const lh = rect.height / k;
   const cs = getComputedStyle(scope);
   const restorePos = cs.position === "static";
   if (restorePos) scope.style.position = "relative";
   const bl = parseFloat(cs.borderLeftWidth) || 0;
   const bt = parseFloat(cs.borderTopWidth) || 0;
-  const plan = buildPlan(variant, { w: rect.width, h: rect.height, ox: origin.x - rect.left, oy: origin.y - rect.top });
+  const plan = buildPlan(variant, { w: lw, h: lh, ox: (origin.x - rect.left) / k, oy: (origin.y - rect.top) / k });
   const clone = scope.cloneNode(true) as HTMLElement;
   clone.querySelectorAll("[id]").forEach((n) => n.removeAttribute("id"));
   clone.querySelectorAll("[data-reluz-swap-overlay]").forEach((n) => n.remove());
@@ -351,8 +355,8 @@ async function swapScoped(
     top: `${-bt}px`,
     right: "auto",
     bottom: "auto",
-    width: `${rect.width}px`,
-    height: `${rect.height}px`,
+    width: `${lw}px`,
+    height: `${lh}px`,
     margin: "0",
     borderColor: "transparent",
     pointerEvents: "none",
@@ -366,11 +370,11 @@ async function swapScoped(
     shade = document.createElement("div");
     shade.setAttribute("data-reluz-swap-overlay", "");
     shade.setAttribute("aria-hidden", "true");
-    Object.assign(shade.style, { position: "absolute", left: `${-bl}px`, top: `${-bt}px`, width: `${rect.width}px`, height: `${rect.height}px`, background: "#000", opacity: "0", pointerEvents: "none", zIndex: "899", borderRadius: cs.borderRadius });
+    Object.assign(shade.style, { position: "absolute", left: `${-bl}px`, top: `${-bt}px`, width: `${lw}px`, height: `${lh}px`, background: "#000", opacity: "0", pointerEvents: "none", zIndex: "899", borderRadius: cs.borderRadius });
     scope.appendChild(shade);
   }
   scope.appendChild(clone);
-  const ev: SwapEvent = { source, scope, plan, duration, variant, start: performance.now(), rect };
+  const ev: SwapEvent = { source, scope, plan, duration, variant, start: performance.now(), rect, k };
   listeners.forEach((l) => l(ev));
   const frames = plan.shapes.map((s) => (plan.stepped ? { clipPath: clipOf(s), easing: "steps(1, end)" } : { clipPath: clipOf(s) }));
   const anim = clone.animate(frames, { duration, easing: plan.stepped ? "linear" : plan.easing, fill: "forwards" });
@@ -724,8 +728,8 @@ export function ThemeSwap({ variant = "circle", theme, onThemeChange, apply, dur
       const el = btnRef.current;
       if (!el || e.source === el || e.scope !== resolveScope(scope)) return;
       const r = el.getBoundingClientRect();
-      const x = r.left + r.width / 2 - e.rect.left;
-      const y = r.top + r.height / 2 - e.rect.top;
+      const x = (r.left + r.width / 2 - e.rect.left) / e.k;
+      const y = (r.top + r.height / 2 - e.rect.top) / e.k;
       busy.current = true;
       const when = coverTime(e.plan, e.duration, x, y, e.variant);
       const id = window.setTimeout(() => {
@@ -791,8 +795,11 @@ export function ThemeSwap({ variant = "circle", theme, onThemeChange, apply, dur
     // modo escopo: o botão continua mostrando o tema antigo até a revelação alcançá-lo
     lastCurrent.current = next;
     const rectS = sc.getBoundingClientRect();
-    const plan = buildPlan(variant, { w: rectS.width, h: rectS.height, ox: origin.x - rectS.left, oy: origin.y - rectS.top });
-    const when = reduced() ? 0 : coverTime(plan, ms, origin.x - rectS.left, origin.y - rectS.top, variant);
+    const ks = sc.offsetWidth ? rectS.width / sc.offsetWidth : 1; // escala de um ancestral com transform
+    const ox = (origin.x - rectS.left) / ks;
+    const oy = (origin.y - rectS.top) / ks;
+    const plan = buildPlan(variant, { w: rectS.width / ks, h: rectS.height / ks, ox, oy });
+    const when = reduced() ? 0 : coverTime(plan, ms, ox, oy, variant);
     el?.style.setProperty("position", "relative");
     const id = window.setTimeout(() => {
       show(next);

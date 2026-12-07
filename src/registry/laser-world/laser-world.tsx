@@ -302,9 +302,9 @@ export function LaserWorld({
 
     const resize = () => {
       dpr = Math.min(window.devicePixelRatio || 1, maxDpr);
-      const r = wrap.getBoundingClientRect();
-      w = Math.max(1, r.width);
-      h = Math.max(1, r.height);
+      // tamanho de layout: o rect encolhe dentro de um ancestral com transform
+      w = Math.max(1, wrap.clientWidth);
+      h = Math.max(1, wrap.clientHeight);
       canvas.width = Math.max(1, Math.round(w * dpr));
       canvas.height = Math.max(1, Math.round(h * dpr));
       gl.viewport(0, 0, canvas.width, canvas.height);
@@ -367,8 +367,10 @@ export function LaserWorld({
 
     const onMove = (e: PointerEvent) => {
       const r = canvas.getBoundingClientRect();
-      mouse.tx = e.clientX - r.left;
-      mouse.ty = e.clientY - r.top;
+      const sx = canvas.offsetWidth ? r.width / canvas.offsetWidth : 1;
+      const sy = canvas.offsetHeight ? r.height / canvas.offsetHeight : 1;
+      mouse.tx = (e.clientX - r.left) / sx;
+      mouse.ty = (e.clientY - r.top) / sy;
       if (!mouse.tf) {
         mouse.x = mouse.tx;
         mouse.y = mouse.ty;

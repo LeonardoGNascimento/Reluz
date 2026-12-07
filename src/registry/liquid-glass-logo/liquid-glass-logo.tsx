@@ -422,7 +422,9 @@ export function LiquidGlassLogo({
 
     const resize = () => {
       dpr = Math.min(window.devicePixelRatio || 1, maxDprRef.current);
-      const { width, height: hh } = wrap.getBoundingClientRect();
+      // tamanho de layout: o rect encolhe dentro de um ancestral com transform
+      const width = wrap.clientWidth;
+      const hh = wrap.clientHeight;
       canvas.width = Math.max(1, Math.round(width * dpr));
       canvas.height = Math.max(1, Math.round(hh * dpr));
       gl.viewport(0, 0, canvas.width, canvas.height);

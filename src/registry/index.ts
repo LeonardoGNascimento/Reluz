@@ -76,7 +76,6 @@ import { Demo as BrandLogoDemo } from "./brand-logo/demo";
 
 import { Demo as RefractedTextDemo } from "./refracted-text/demo";
 import { LiquidGlassLogo } from "./liquid-glass-logo/liquid-glass-logo";
-import { LiquidGlassOrb } from "./liquid-glass-orb/liquid-glass-orb";
 import { ElectricLogo } from "./electric-logo/electric-logo";
 import { Demo as IslandDemo } from "./island/demo";
 import { Demo as SwipeToastDemo } from "./swipe-toast/demo";
@@ -139,7 +138,6 @@ export const registry: Record<string, Entry> = {
   "electro-wave": { Component: ElectroWave as AnyComponent },
   "logo-wall": { Component: LogoWall as AnyComponent },
   "liquid-glass-logo": { Component: LiquidGlassLogo as AnyComponent },
-  "liquid-glass-orb": { Component: LiquidGlassOrb as AnyComponent },
   "tool-ring": { Component: ToolRing as AnyComponent },
   island: { Component: IslandDemo as AnyComponent },
   "swipe-toast": { Component: SwipeToastDemo as AnyComponent },

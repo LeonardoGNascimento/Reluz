@@ -61,7 +61,6 @@ import { toolRingMeta } from "./tool-ring/meta";
 
 import { refractedTextMeta } from "./refracted-text/meta";
 import { liquidGlassLogoMeta } from "./liquid-glass-logo/meta";
-import { liquidGlassOrbMeta } from "./liquid-glass-orb/meta";
 import { electricLogoMeta } from "./electric-logo/meta";
 import { islandMeta } from "./island/meta";
 import { mascotMeta } from "./mascot/meta";
@@ -117,7 +116,6 @@ export const metas: ComponentMeta[] = [
   logoWallMeta,
   toolRingMeta,
   liquidGlassLogoMeta,
-  liquidGlassOrbMeta,
   electricLogoMeta,
   islandMeta,
   logoSwirlMeta,

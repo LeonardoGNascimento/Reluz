@@ -81,10 +81,10 @@ function useAurora(
     }));
 
     const resize = () => {
-      const r = host.getBoundingClientRect();
+      // tamanho de layout: o rect encolhe dentro de um ancestral com transform
       dpr = Math.min(window.devicePixelRatio || 1, 2);
-      w = Math.max(1, Math.round(r.width));
-      h = Math.max(1, Math.round(r.height));
+      w = Math.max(1, Math.round(host.clientWidth));
+      h = Math.max(1, Math.round(host.clientHeight));
       canvas.width = Math.round(w * dpr);
       canvas.height = Math.round(h * dpr);
     };

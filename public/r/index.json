@@ -392,17 +392,6 @@
       "tokens": false
     },
     {
-      "name": "liquid-glass-orb",
-      "type": "registry:ui",
-      "title": "Orbe de vidro líquido",
-      "description": "Orbe de vidro líquido em WebGL para interfaces de IA. Em repouso o vidro escoa e refrata as cores; cada estado do agente (ouvindo, pensando, pesquisando, falando, sucesso, erro) vira um baixo-relevo ou um padrão no próprio vidro.",
-      "categories": [
-        "IA"
-      ],
-      "dependencies": [],
-      "tokens": false
-    },
-    {
       "name": "logo-orbit",
       "type": "registry:ui",
       "title": "Órbita de logos",
@@ -454,14 +443,14 @@
       "name": "magnify-dock",
       "type": "registry:ui",
       "title": "Dock com lupa",
-      "description": "Barra de atalhos em que os ícones crescem conforme o cursor se aproxima: o mais próximo fica maior, os vizinhos acompanham e o dock se alarga com eles. Cada ícone mostra uma dica com o nome.",
+      "description": "Barra de atalhos em que os ícones crescem conforme o cursor se aproxima: o mais próximo fica maior, os vizinhos acompanham e o dock se alarga com eles. Ícones de linha sobre uma barra discreta, com dica em pílula e o item atual em destaque.",
       "categories": [
         "Navegação"
       ],
       "dependencies": [
         "motion"
       ],
-      "tokens": false
+      "tokens": true
     },
     {
       "name": "mascot",
@@ -478,12 +467,14 @@
       "name": "memo-buddy",
       "type": "registry:ui",
       "title": "Mascote de memo",
-      "description": "Nota de voz virando texto ao vivo: o mascote de vidro ouve, os olhos acompanham a conversa, um fio pontilhado se desenha e o memo pousa e se escreve linha a linha.",
+      "description": "Uma nota de voz virando memo de texto, com um caderninho de capa dura como mascote: a fita marcadora balança no ritmo do áudio, ele pensa, abre a capa, as barras do áudio viram as linhas da página e a ação vira um carimbo no canto.",
       "categories": [
         "IA"
       ],
-      "dependencies": [],
-      "tokens": false
+      "dependencies": [
+        "motion"
+      ],
+      "tokens": true
     },
     {
       "name": "metal-segmented",

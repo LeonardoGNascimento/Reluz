@@ -1,86 +1,83 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { animate, motion, useMotionValue, useTransform } from "motion/react";
 
 export type MemoBuddyProps = {
   /** Quem falou, na nota de voz. */
   speaker?: string;
   /** Duração da nota de voz. */
   duration?: string;
-  /** Rótulo pequeno do card do memo. */
+  /** Rótulo pequeno no topo da página do memo. */
   label?: string;
-  /** Texto do botão azul do card. */
+  /** Texto do carimbo no canto da página. */
   action?: string;
   /** Título do memo. */
   title?: string;
   /** Repete a sequência em loop. Com false, ela roda uma vez e fica no quadro final. */
   loop?: boolean;
+  /** Cor de destaque (fita, carimbo, ponto de gravação). Padrão: o accent do kit. */
+  accent?: string;
   className?: string;
   style?: CSSProperties;
 };
 
-const W = 482;
-const H = 500;
-const LOOP_MS = 12500;
+type Phase = "idle" | "listen" | "think" | "open" | "write" | "stamp" | "happy" | "close";
+type BarMode = "hidden" | "wave" | "calm" | "line";
 
-const BARS = [12, 20, 11, 27, 16, 31, 13, 23, 33, 17, 26, 11, 29, 18, 22, 12, 9];
+// palco fixo; o conjunto inteiro escala com a largura do pai
+const W = 480;
+const H = 380;
+const LOOP_MS = 12000;
 
-const SPARKLE = "M12 1c.6 5.8 5.2 10.4 11 11-5.8.6-10.4 5.2-11 11-.6-5.8-5.2-10.4-11-11 5.8-.6 10.4-5.2 11-11Z";
+// caderno: lombada em X (fechado X0, aberto X1), topo em TOP
+const BW = 170;
+const BH = 230;
+const X0 = 100;
+const X1 = 240;
+const TOP = 80;
 
-/** Contorno do corpo: superelipse de expoente 2,45 (quadrado bem arredondado). */
-function squircle(): string {
-  const n = 2.45;
-  const pts: string[] = [];
-  for (let i = 0; i < 100; i++) {
-    const a = (i / 100) * Math.PI * 2;
-    const c = Math.cos(a);
-    const s = Math.sin(a);
-    const x = 50 + 50 * Math.sign(c) * Math.abs(c) ** (2 / n);
-    const y = 50 + 50 * Math.sign(s) * Math.abs(s) ** (2 / n);
-    pts.push(`${x.toFixed(2)}% ${y.toFixed(2)}%`);
-  }
-  return `polygon(${pts.join(",")})`;
+// barras de áudio (fechado) e linhas do texto (aberto)
+const BARS = 7;
+const BAR_X = 306;
+const BAR_CY = 165;
+const BAR_STEP = 12;
+const PROFILE = [10, 18, 26, 34, 26, 18, 10];
+const LINE_X = X1 + 18;
+const LINE_Y = 166;
+const LINE_STEP = 14.5;
+const LINE_W = [136, 126, 136, 108, 132, 118, 68];
+
+const FG = "var(--reluz-fg, #18181b)";
+const MUTED = "var(--reluz-muted, #71717a)";
+const SUBTLE = "var(--reluz-subtle, #f4f4f5)";
+const BORDER = "var(--reluz-border, #e4e4e7)";
+const BG = "var(--reluz-bg, #ffffff)";
+
+const EYE_L = 70;
+const EYE_R = 114;
+const EYE_Y = 100;
+
+const MOUTH: Record<Phase, string> = {
+  idle: "M84 128 Q92 132 100 128",
+  listen: "M86 128 Q92 136 98 128",
+  think: "M85 130 Q92 129 99 130",
+  open: "M84 128 Q92 132 100 128",
+  write: "M84 128 Q92 132 100 128",
+  stamp: "M84 128 Q92 132 100 128",
+  happy: "M80 125 Q92 141 104 125",
+  close: "M80 125 Q92 141 104 125",
+};
+
+const SPRING = { type: "spring", stiffness: 240, damping: 22 } as const;
+const SOFT = { type: "spring", stiffness: 120, damping: 17 } as const;
+
+function barHeight(i: number, tick: number): number {
+  const t = tick * 0.13;
+  const env = 0.55 + 0.45 * Math.sin(t * 1.1 + 0.4);
+  const amp = 0.35 + 0.65 * Math.abs(Math.sin(t * 2.3 + i * 1.7) * Math.cos(t * 0.9 + i * 0.6));
+  return 6 + 30 * amp * env * (PROFILE[i] / 34);
 }
-
-const CSS = `
-.lmb{position:absolute;left:0;top:0;width:${W}px;height:${H}px;transform-origin:0 0;color:#0e1328;font-family:inherit}
-.lmb-halo{position:absolute;left:51px;top:58px;width:380px;height:381px;border-radius:50%;pointer-events:none;mix-blend-mode:screen;
-  background:radial-gradient(closest-side,rgb(60 105 255/.42),rgb(50 90 255/.16) 45%,rgb(40 70 255/.04) 75%,rgb(40 70 255/0))}
-.lmb-float{position:absolute;left:163px;top:173px;width:156px;height:151px;animation:lmb-float 5s ease-in-out infinite}
-@keyframes lmb-float{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-5px) rotate(-1.2deg)}}
-.lmb-glow{position:absolute;inset:6px;background:#2f6bff;filter:blur(18px);opacity:.75;transform:translateY(6px);mix-blend-mode:screen}
-.lmb-body{position:absolute;inset:0;border:0;padding:0;cursor:default;
-  background:
-    radial-gradient(70% 24% at 60% 0%,rgb(170 178 255/.85),rgb(160 170 255/.3) 45%,rgb(156 166 255/0) 80%),
-    radial-gradient(16% 52% at 100% 52%,rgb(120 128 255/.4),rgb(120 128 255/0)),
-    radial-gradient(28% 15% at 34% 21%,rgb(255 255 255/.6),rgb(255 255 255/0)),
-    radial-gradient(30% 29% at 28% 40%,rgb(246 255 255/1) 0%,rgb(150 242 255/.92) 24%,rgb(80 205 255/0) 100%),
-    radial-gradient(62% 64% at 27% 40%,rgb(52 195 255/.95) 0%,rgb(46 145 255/.62) 45%,rgb(40 100 255/0) 86%),
-    radial-gradient(78% 78% at 90% 96%,#1422c2 0%,rgb(20 34 194/0) 72%),
-    linear-gradient(155deg,#2e6dff 0%,#2348f5 45%,#1c34e2 100%)}
-.lmb-rim{position:absolute;inset:0;border-radius:42%;pointer-events:none;mix-blend-mode:screen;
-  box-shadow:inset 0 5px 7px -3px rgb(178 186 255/.85),inset -5px 0 9px -4px rgb(146 154 255/.6),inset 0 -4px 10px -6px rgb(100 120 255/.35)}
-.lmb-body::after{content:"";position:absolute;inset:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.45' numOctaves='1' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 2.6 -1.45'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");background-size:140px;opacity:.32;mix-blend-mode:screen}
-.lmb-eyes{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;will-change:transform}
-.lmb-eye{position:absolute;top:45px;width:15px;height:24px;border-radius:50%;background:#fff;box-shadow:0 0 6px rgb(255 255 255/.5);transition:transform .08s ease}
-.lmb-spark{position:absolute;color:#4b6cf2;animation:lmb-tw 2.8s ease-in-out infinite}
-@keyframes lmb-tw{0%,100%{transform:scale(.5);opacity:.35}50%{transform:scale(1);opacity:.9}}
-.lmb-card{position:absolute;border-radius:13px;background:linear-gradient(180deg,#fcfcfe,#f5f6fa);
-  box-shadow:inset 0 0 0 1px rgb(255 255 255/.9),0 0 0 1px rgb(20 30 80/.04),0 14px 28px -12px rgb(40 60 200/.28),0 3px 8px -4px rgb(20 30 90/.14);
-  transition:opacity .6s ease,transform .8s cubic-bezier(.2,.9,.25,1),filter .6s ease}
-.lmb-mono{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-weight:400;color:#7a7f92}
-.lmb-bar{width:3px;border-radius:2px;background:linear-gradient(180deg,#2038f2,#2bc9ff 50%,#2038f2);animation:lmb-wave 1s ease-in-out infinite alternate}
-@keyframes lmb-wave{from{transform:scaleY(.6)}to{transform:scaleY(1)}}
-.lmb-wire{fill:none;stroke:#3b9df2;stroke-width:1.8;stroke-linecap:round;stroke-dasharray:0 4.2}
-.lmb-row{display:flex;align-items:center;gap:6px;height:12px}
-.lmb-row i{width:3.5px;height:3.5px;border-radius:50%;background:#2a45f0;flex:none}
-.lmb-row b{height:5px;border-radius:3px;background:#e0e1e8;transform-origin:0 50%}
-.lmb-caret{width:2px;height:12px;border-radius:1px;background:#1f2ae6;animation:lmb-caret 1s steps(1) infinite}
-@keyframes lmb-caret{50%{opacity:0}}
-@media (prefers-reduced-motion:reduce){.lmb *{animation:none!important}}
-`;
-
-type Look = { x: number; y: number };
 
 export function MemoBuddy({
   speaker = "Você",
@@ -89,24 +86,27 @@ export function MemoBuddy({
   action = "Nota",
   title = "Plano do offsite em Lisboa",
   loop = true,
+  accent = "var(--reluz-accent, currentColor)",
   className,
   style,
 }: MemoBuddyProps) {
   const wrapRef = useRef<HTMLDivElement>(null);
-  const eyesRef = useRef<HTMLDivElement>(null);
-  const lookRef = useRef<Look>({ x: 0, y: 0 });
   const [scale, setScale] = useState(1);
-  const [off, setOff] = useState(0);
   const [mounted, setMounted] = useState(false);
   const [inView, setInView] = useState(true);
   const [reduced, setReduced] = useState(false);
-  
-  // etapa da sequência: 0 repouso, 1 nota de voz, 2 fio 1, 3 fio 2, 4 memo, 5 título, 6-8 linhas
-  const [stepState, setStep] = useState(0);
+  const [phaseState, setPhase] = useState<Phase>("idle");
+  const [tick, setTick] = useState(0);
   const [blink, setBlink] = useState(false);
+  const [labelN, setLabelN] = useState(0);
+  const [titleN, setTitleN] = useState(0);
 
-  const step = reduced ? 8 : stepState;
-  const clip = useMemo(() => squircle(), []);
+  const phase: Phase = reduced ? "happy" : phaseState;
+
+  // abertura da capa: 0 fechado, 1 aberto (mola); tudo que gira ou desliza deriva dele
+  const p = useMotionValue(0);
+  const coverX = useTransform(p, (v) => 1 - 2 * v);
+  const spineX = useTransform(p, (v) => X0 + (X1 - X0) * v);
 
   useEffect(() => {
     const m = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -120,243 +120,321 @@ export function MemoBuddy({
     const el = wrapRef.current;
     if (!el) return;
     const ro = new ResizeObserver(() => {
-      const w = el.clientWidth;
-      const h = el.clientHeight;
-      setScale(Math.min(1, w / W, h > 0 ? h / H : Infinity));
-      setOff(Math.max(0, (w - W * Math.min(1, w / W, h > 0 ? h / H : Infinity)) / 2));
+      setScale(Math.min(1, el.clientWidth / W));
+      setMounted(true);
     });
     ro.observe(el);
     const io = new IntersectionObserver(([e]) => setInView(e.isIntersecting));
     io.observe(el);
-    const raf = requestAnimationFrame(() => setMounted(true));
     return () => {
       ro.disconnect();
       io.disconnect();
-      cancelAnimationFrame(raf);
     };
   }, []);
 
   // roteiro
   useEffect(() => {
-    if (!mounted || !inView) return;
-    if (reduced) {
-      return;
-    }
+    if (!mounted || !inView || reduced) return;
     const timers: ReturnType<typeof setTimeout>[] = [];
+    const intervals: ReturnType<typeof setInterval>[] = [];
     const at = (ms: number, fn: () => void) => timers.push(setTimeout(fn, ms));
+    const typeIn = (set: (n: number) => void, text: string, ms: number, step: number) => {
+      at(ms, () => {
+        let n = 0;
+        const id = setInterval(() => {
+          n += 1;
+          set(n);
+          if (n >= text.length) clearInterval(id);
+        }, step);
+        intervals.push(id);
+      });
+    };
     const play = () => {
-      setStep(0);
-      setBlink(false);
-      lookRef.current = { x: 0, y: 0 };
-      at(150, () => {
-        setStep(1);
-        lookRef.current = { x: -6, y: 0 };
-      });
-      at(950, () => setStep(2));
-      at(1350, () => (lookRef.current = { x: -12, y: -6 }));
-      at(3050, () => {
-        setStep(3);
-        lookRef.current = { x: 10, y: 2 };
-      });
-      at(3350, () => setStep(4));
-      at(4050, () => setStep(5));
-      at(4250, () => setBlink(true));
-      at(4400, () => setBlink(false));
-      at(4600, () => setStep(6));
-      at(5000, () => setStep(7));
-      at(5400, () => setStep(8));
+      setPhase("idle");
+      setLabelN(0);
+      setTitleN(0);
+      at(300, () => setPhase("listen"));
+      at(3700, () => setPhase("think"));
+      at(5400, () => setPhase("open"));
+      at(6500, () => setPhase("write"));
+      typeIn(setLabelN, label, 6750, 45);
+      typeIn(setTitleN, title, 7350, 36);
+      at(8650, () => setPhase("stamp"));
+      at(9100, () => setPhase("happy"));
       if (loop) {
-        at(11600, () => {
-          setStep(0);
-          lookRef.current = { x: -6, y: 0 };
-        });
+        at(10700, () => setPhase("close"));
         at(LOOP_MS, play);
       }
     };
     play();
-    return () => timers.forEach(clearTimeout);
-  }, [mounted, inView, reduced, loop]);
-
-  // olhos: seguem o alvo com suavização exponencial
-  useEffect(() => {
-    if (!mounted || !inView) return;
-    const cur = { x: reduced ? 10 : 0, y: reduced ? 2 : 0 };
-    let last = performance.now();
-    let raf = 0;
-    const tick = (now: number) => {
-      const dt = Math.min(0.05, (now - last) / 1000);
-      last = now;
-      const k = 1 - Math.exp(-6 * dt);
-      const t = reduced ? { x: 10, y: 2 } : lookRef.current;
-      cur.x += (t.x - cur.x) * k;
-      cur.y += (t.y - cur.y) * k;
-      if (eyesRef.current) eyesRef.current.style.transform = `translate(${cur.x.toFixed(2)}px, ${cur.y.toFixed(2)}px)`;
-      raf = requestAnimationFrame(tick);
+    return () => {
+      timers.forEach(clearTimeout);
+      intervals.forEach(clearInterval);
     };
-    raf = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf);
+  }, [mounted, inView, reduced, loop, label, title]);
+
+  // capa
+  const openTarget = phase === "open" || phase === "write" || phase === "stamp" || phase === "happy" ? 1 : 0;
+  useEffect(() => {
+    if (reduced) {
+      p.set(openTarget);
+      return;
+    }
+    const c = animate(p, openTarget, { type: "spring", stiffness: 62, damping: 13, mass: 1 });
+    return () => c.stop();
+  }, [openTarget, reduced, p]);
+
+  // pulso do áudio (só enquanto ouve)
+  useEffect(() => {
+    if (!mounted || !inView || reduced || phase !== "listen") return;
+    const id = setInterval(() => setTick((t) => t + 1), 130);
+    return () => clearInterval(id);
+  }, [mounted, inView, reduced, phase]);
+
+  // piscadas
+  useEffect(() => {
+    if (!mounted || !inView || reduced) return;
+    let t1: ReturnType<typeof setTimeout>;
+    let t2: ReturnType<typeof setTimeout>;
+    const next = () => {
+      t1 = setTimeout(() => {
+        setBlink(true);
+        t2 = setTimeout(() => {
+          setBlink(false);
+          next();
+        }, 130);
+      }, 1900 + Math.random() * 2200);
+    };
+    next();
+    return () => {
+      clearTimeout(t1);
+      clearTimeout(t2);
+    };
   }, [mounted, inView, reduced]);
 
-  const voiceOn = step >= 1;
-  const memoOn = step >= 4;
-  const titleOn = step >= 5;
+  const inst = reduced ? { duration: 0 } : undefined;
+  const listening = phase === "listen";
+  const thinking = phase === "think";
+  const happy = phase === "happy" || phase === "close";
+  const barMode: BarMode =
+    phase === "listen"
+      ? "wave"
+      : phase === "think" || phase === "open"
+        ? "calm"
+        : phase === "write" || phase === "stamp" || phase === "happy"
+          ? "line"
+          : "hidden";
+  const textOn = phase === "write" || phase === "stamp" || phase === "happy";
+  const stampOn = phase === "stamp" || phase === "happy";
+  const tagOn = listening || thinking;
 
-  const rowStyle = (on: boolean): CSSProperties => ({
-    opacity: on ? 1 : 0,
-    transition: on ? "opacity .35s ease" : "none",
-  });
-  const barStyle = (on: boolean, w: number, long?: boolean): CSSProperties => ({
-    width: w,
-    transform: on ? "scaleX(1)" : "scaleX(0)",
-    transition: on ? `transform ${long ? "2800ms cubic-bezier(.3,.1,.3,1)" : ".55s cubic-bezier(.2,.9,.25,1)"}` : "none",
-    ...(long ? { height: 6, background: "linear-gradient(90deg,#1f35f0,#2ac8f5)" } : null),
-  });
-  const wireStyle = (on: boolean, ms: number): CSSProperties => ({
-    clipPath: on ? "inset(0 0 0%)" : "inset(0 0 100%)",
-    transition: on ? `clip-path ${ms}ms` : "none",
-  });
+  const env = 0.55 + 0.45 * Math.sin(tick * 0.13 * 1.1 + 0.4);
+  const sway = listening ? (tick % 2 ? 1 : -1) * (3 + 7 * env) : 0;
+  const tilt = thinking ? -4 : 0;
+
+  const eyeLook = listening ? { x: 6, y: -2 } : phase === "open" || phase === "write" || phase === "stamp" ? { x: 5, y: 3 } : { x: 0, y: 0 };
+  const eyeRy = blink && !thinking && !happy ? 1.2 : listening ? 10 : thinking ? 3.6 : 9;
+  const eyeRx = thinking ? 3.6 : 6.5;
+
+  const typed = (text: string, n: number) => (reduced ? text.length : n);
+  const typedNodes = (text: string, n: number) => (
+    <>
+      <span>{text.slice(0, typed(text, n))}</span>
+      <span style={{ opacity: 0 }}>{text.slice(typed(text, n))}</span>
+    </>
+  );
 
   return (
     <div
       ref={wrapRef}
       className={className}
-      style={{
-        position: "relative",
-        height: "100%",
-        maxHeight: H,
-        maxWidth: "100%",
-        aspectRatio: `${W} / ${H}`,
-        ...style,
-      }}
+      style={{ position: "relative", width: "100%", maxWidth: W, aspectRatio: `${W} / ${H}`, color: FG, ...style }}
       role="img"
-      aria-label={`${speaker} gravou uma nota de voz de ${duration}; o mascote a transcreve em um memo: ${title}`}
+      aria-label={`${speaker} gravou uma nota de voz de ${duration}; o caderninho a ouve e a transcreve no memo "${title}" (${label}), carimbado como ${action}`}
     >
-      <style>{CSS}</style>
-      <div className="lmb" style={{ left: off, transform: `scale(${scale})`, opacity: mounted ? 1 : 0, transition: "opacity .6s" }} aria-hidden="true">
-        <div className="lmb-halo" />
-        <svg width={W} height={H} style={{ position: "absolute", inset: 0, overflow: "visible", pointerEvents: "none" }}>
-          <path d="M141 158C143 177 151 192 167 204" className="lmb-wire" style={wireStyle(step >= 2, 700)} />
-          <path d="M300 304C312 312 318 322 320 336" className="lmb-wire" style={wireStyle(step >= 3, 500)} />
-        </svg>
-        {[
-          [10, 336, 184, 0],
-          [5, 354.5, 214.5, 0.8],
-          [5, 146.5, 301.5, 1.5],
-        ].map(([s, l, t, d], i) => (
-          <svg key={i} className="lmb-spark" width={s} height={s} viewBox="0 0 24 24" style={{ left: l, top: t, animationDelay: `${d}s` }}>
-            <path d={SPARKLE} fill="currentColor" />
-          </svg>
-        ))}
-        <div className="lmb-float">
-          <div style={{ position: "absolute", inset: 0 }}>
-            <div className="lmb-glow" style={{ clipPath: clip }} />
-            <div className="lmb-body" style={{ clipPath: clip }}>
-              <span className="lmb-rim" />
-            </div>
-            <div className="lmb-eyes" ref={eyesRef}>
-              <span className="lmb-eye" style={{ left: 65, transform: blink ? "scaleY(.1)" : "none" }} />
-              <span className="lmb-eye" style={{ left: 95, transform: blink ? "scaleY(.1)" : "none" }} />
-            </div>
-          </div>
-        </div>
+      <div
+        aria-hidden="true"
+        style={{
+          position: "absolute",
+          left: 0,
+          top: 0,
+          width: W,
+          height: H,
+          transform: `scale(${scale})`,
+          transformOrigin: "0 0",
+          opacity: mounted ? 1 : 0,
+          transition: "opacity .5s",
+          fontFamily: "inherit",
+        }}
+      >
+        <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} style={{ position: "absolute", inset: 0, overflow: "visible" }} fill="none">
+          <path d={`M54 ${TOP + BH + 12}H${W - 54}`} stroke={BORDER} strokeWidth="1.5" strokeLinecap="round" />
 
-        <div
-          className="lmb-card"
-          style={{
-            left: 61,
-            top: 71,
-            width: 117,
-            height: 84,
-            padding: "12px 0 0 13px",
-            opacity: voiceOn ? 1 : 0,
-            transform: voiceOn ? "rotate(3deg)" : "rotate(3deg) translateY(8px) scale(.94)",
-            filter: voiceOn ? "none" : "blur(3px)",
-          }}
-        >
-          <div style={{ display: "flex", alignItems: "center", gap: 7 }}>
-            <span style={{ width: 20, height: 20, borderRadius: "50%", background: "linear-gradient(160deg,#2a5bff,#1a28e4)", display: "grid", placeItems: "center", flex: "0 0 auto" }}>
-              <svg width="8" height="10" viewBox="0 0 9 11">
-                <rect x="2.5" y="0" width="4" height="7" rx="2" fill="#fff" />
-                <path d="M1 5.2a3.5 3.5 0 0 0 7 0M4.5 8.8V10.5" stroke="#fff" strokeWidth="1.1" fill="none" strokeLinecap="round" />
-              </svg>
-            </span>
-            <span className="lmb-mono" style={{ fontSize: 10, letterSpacing: "0.02em", whiteSpace: "nowrap" }}>
-              {speaker} · {duration}
-            </span>
-          </div>
-          <div style={{ display: "flex", alignItems: "center", gap: 1.5, height: 34, marginTop: 4, marginLeft: 3 }}>
-            {BARS.map((h, i) => (
-              <span
-                key={i}
-                className="lmb-bar"
-                style={{
-                  height: h,
-                  animationDelay: `-${(173 * i) % 1000}ms`,
-                  animationDuration: `${620 + 5 * Math.floor(i / 5) + 97 * (i % 5)}ms`,
-                }}
-              />
-            ))}
-          </div>
-        </div>
-
-        <div
-          className="lmb-card"
-          style={{
-            left: 214,
-            top: 302,
-            width: 204,
-            height: 112,
-            borderRadius: 17,
-            padding: "16px 16px 0 18px",
-            zIndex: 3,
-            opacity: memoOn ? 1 : 0,
-            transform: memoOn ? "rotate(5.5deg)" : "rotate(5.5deg) translateY(18px) scale(.95)",
-            filter: memoOn ? "none" : "blur(6px)",
-          }}
-        >
-          <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
-            <span className="lmb-mono" style={{ fontSize: 9.5, letterSpacing: "0.07em", textTransform: "uppercase", opacity: titleOn ? 1 : 0.6, transition: "opacity .4s" }}>
-              {label}
-            </span>
-            <span style={{ display: "inline-flex", alignItems: "center", gap: 4, height: 21, padding: "0 9px 0 8px", borderRadius: 999, background: "linear-gradient(#2a3cff,#1a26e6)", color: "#fff", fontSize: 11, fontWeight: 500, lineHeight: 1, boxShadow: "0 3px 8px -3px rgb(31 51 242/.6)" }}>
-              <svg width="8" height="8" viewBox="0 0 24 24">
-                <path d={SPARKLE} fill="currentColor" />
-              </svg>
-              {action}
-            </span>
-          </div>
-          <p
-            style={{
-              margin: "9px 0 7px",
-              fontSize: 13.5,
-              fontWeight: 700,
-              lineHeight: 1.2,
-              letterSpacing: "-0.02em",
-              color: "#0e1328",
-              whiteSpace: "nowrap",
-              opacity: titleOn ? 1 : 0,
-              transform: titleOn ? "none" : "translateY(4px)",
-              transition: titleOn ? "opacity .5s, transform .6s cubic-bezier(.2,.9,.25,1)" : "none",
-            }}
+          {/* caderno: respira, inclina e abre na lombada */}
+          <motion.g
+            style={{ originX: 0.5, originY: 1 }}
+            animate={reduced ? { scale: 1 } : { scale: [1, 1.015, 1] }}
+            transition={reduced ? inst : { duration: 3.4, repeat: Infinity, ease: "easeInOut" }}
           >
-            {title}
-          </p>
-          <div style={{ display: "grid" }}>
-            <div className="lmb-row" style={rowStyle(step >= 6)}>
-              <i />
-              <b style={barStyle(step >= 6, 148)} />
-            </div>
-            <div className="lmb-row" style={rowStyle(step >= 7)}>
-              <i />
-              <b style={barStyle(step >= 7, 127)} />
-            </div>
-            <div className="lmb-row" style={rowStyle(step >= 8)}>
-              <i />
-              <b style={barStyle(step >= 8, 81, true)} />
-              <span className="lmb-caret" style={{ marginLeft: 4 }} />
-            </div>
+            <motion.g style={{ originX: 0.5, originY: 1 }} animate={{ rotate: tilt }} transition={inst ?? SOFT}>
+              <g transform={`translate(0 ${TOP})`}>
+                <motion.g style={{ x: spineX }}>
+                  {/* páginas: espiam na borda do caderno fechado e viram a página da direita */}
+                  <rect x="4" y="5" width={BW} height={BH - 3} rx="8" fill={BG} stroke={FG} strokeWidth="2" />
+                  <path d={`M${BW + 1} 14V${BH - 6}`} stroke={FG} strokeWidth="1.2" opacity="0.5" strokeLinecap="round" />
+                  <path d={`M${BW - 4} ${BH + 2}H10`} stroke={FG} strokeWidth="1.2" opacity="0.5" strokeLinecap="round" />
+
+                  {/* fita marcadora: balança no ritmo do áudio */}
+                  <motion.g style={{ originX: 0.5, originY: 1 }} animate={{ rotate: sway }} transition={inst ?? { type: "spring", stiffness: 260, damping: 11 }}>
+                    <path d="M118 8V-26L124 -20L130 -26V8Z" fill={accent} />
+                  </motion.g>
+
+                  {/* capa: gira em torno da lombada */}
+                  <motion.g style={{ scaleX: coverX, originX: 0, originY: 0 }}>
+                    <rect x="1" y="1" width={BW - 2} height={BH - 2} rx="9" fill={SUBTLE} stroke={FG} strokeWidth="2" />
+                    <path d={`M17 8V${BH - 8}`} stroke={FG} strokeWidth="1.4" strokeDasharray="5 6" strokeLinecap="round" opacity="0.55" />
+                    <path d={`M146 1V${BH - 1}`} stroke={FG} strokeWidth="1.6" opacity="0.7" />
+
+                    {/* rosto */}
+                    <motion.g animate={thinking ? { x: [-6, 6, -6], y: -5 } : eyeLook} transition={thinking ? { duration: 1.7, repeat: Infinity, ease: "easeInOut" } : (inst ?? SPRING)}>
+                      <motion.ellipse cx={EYE_L} cy={EYE_Y} fill={FG} animate={{ rx: eyeRx, ry: eyeRy, opacity: happy ? 0 : 1 }} transition={inst ?? { type: "spring", stiffness: 420, damping: 26 }} />
+                      <motion.ellipse cx={EYE_R} cy={EYE_Y} fill={FG} animate={{ rx: eyeRx, ry: eyeRy, opacity: happy ? 0 : 1 }} transition={inst ?? { type: "spring", stiffness: 420, damping: 26 }} />
+                      <motion.path
+                        d={`M${EYE_L - 7.5} ${EYE_Y + 3}Q${EYE_L} ${EYE_Y - 9} ${EYE_L + 7.5} ${EYE_Y + 3}`}
+                        stroke={FG}
+                        strokeWidth="2.6"
+                        strokeLinecap="round"
+                        animate={{ opacity: happy ? 1 : 0 }}
+                        transition={inst ?? { duration: 0.2 }}
+                      />
+                      <motion.path
+                        d={`M${EYE_R - 7.5} ${EYE_Y + 3}Q${EYE_R} ${EYE_Y - 9} ${EYE_R + 7.5} ${EYE_Y + 3}`}
+                        stroke={FG}
+                        strokeWidth="2.6"
+                        strokeLinecap="round"
+                        animate={{ opacity: happy ? 1 : 0 }}
+                        transition={inst ?? { duration: 0.2 }}
+                      />
+                    </motion.g>
+                    <motion.path d={MOUTH.idle} stroke={FG} strokeWidth="2.4" strokeLinecap="round" animate={{ d: MOUTH[phase] }} transition={inst ?? SPRING} />
+
+                    {/* etiqueta da capa */}
+                    <rect x="52" y="172" width="80" height="34" rx="6" fill={BG} stroke={BORDER} strokeWidth="1.5" />
+                    <path d="M62 184H108M62 194H90" stroke={MUTED} strokeWidth="2" strokeLinecap="round" opacity="0.7" />
+                  </motion.g>
+                </motion.g>
+              </g>
+            </motion.g>
+          </motion.g>
+          {/* barras do áudio que viram as linhas do texto */}
+          {Array.from({ length: BARS }, (_, i) => {
+            const h = barHeight(i, tick);
+            const target =
+              barMode === "line"
+                ? { x: LINE_X, y: LINE_Y + i * LINE_STEP, width: LINE_W[i], height: 3, opacity: 0.3 }
+                : barMode === "wave"
+                  ? { x: BAR_X + i * BAR_STEP, y: BAR_CY - h / 2, width: 4, height: h, opacity: 1 }
+                  : barMode === "calm"
+                    ? { x: BAR_X + i * BAR_STEP, y: BAR_CY - 2.5, width: 4, height: 5, opacity: 0.9 }
+                    : { x: BAR_X + i * BAR_STEP, y: BAR_CY, width: 4, height: 0, opacity: 0 };
+            const trans =
+              inst ??
+              (barMode === "line"
+                ? { type: "spring" as const, stiffness: 120, damping: 17, delay: i * 0.07 }
+                : barMode === "wave"
+                  ? { type: "spring" as const, stiffness: 420, damping: 24 }
+                  : { type: "spring" as const, stiffness: 150, damping: 18, delay: barMode === "hidden" ? (BARS - i) * 0.03 : 0 });
+            return (
+              <motion.rect
+                key={i}
+                rx="1.5"
+                fill={FG}
+                initial={{ x: BAR_X + i * BAR_STEP, y: BAR_CY, width: 4, height: 0, opacity: 0 }}
+                animate={target}
+                transition={trans}
+              />
+            );
+          })}
+
+        </svg>
+
+        {/* etiqueta de quem falou */}
+        <motion.div
+          initial={{ opacity: 0, y: 6 }}
+          animate={{ opacity: tagOn ? 1 : 0, y: tagOn ? 0 : 6 }}
+          transition={inst ?? SPRING}
+          style={{
+            position: "absolute",
+            left: BAR_X - 2,
+            top: BAR_CY + 34,
+            display: "inline-flex",
+            alignItems: "center",
+            gap: 7,
+            height: 24,
+            padding: "0 11px 0 9px",
+            borderRadius: 999,
+            border: `1.5px solid ${BORDER}`,
+            background: BG,
+            fontSize: 12,
+            lineHeight: 1,
+            color: MUTED,
+            whiteSpace: "nowrap",
+          }}
+        >
+          <motion.span
+            style={{ width: 7, height: 7, borderRadius: "50%", background: accent, flex: "none" }}
+            animate={listening && !reduced ? { scale: [1, 0.55, 1] } : { scale: 1 }}
+            transition={listening && !reduced ? { duration: 1.1, repeat: Infinity, ease: "easeInOut" } : { duration: 0.2 }}
+          />
+          <span>
+            {speaker} · {duration}
+          </span>
+        </motion.div>
+
+        {/* texto da página: se escreve linha a linha */}
+        <div
+          style={{
+            position: "absolute",
+            left: LINE_X,
+            top: TOP + 20,
+            width: 136,
+            opacity: textOn || reduced ? 1 : 0,
+            transition: textOn || reduced ? "none" : "opacity .35s",
+          }}
+        >
+          <div style={{ fontSize: 11.5, lineHeight: "16px", color: MUTED }}>
+            {typedNodes(label, labelN)}
+          </div>
+          <div style={{ marginTop: 4, fontSize: 14, lineHeight: "18px", fontWeight: 650, letterSpacing: "-0.01em", color: FG, minHeight: 36 }}>
+            {typedNodes(title, titleN)}
           </div>
         </div>
+
+        {/* carimbo da ação */}
+        <motion.div
+          initial={{ opacity: 0, scale: 1.8, rotate: -14 }}
+          animate={stampOn || reduced ? { opacity: 1, scale: 1, rotate: -5 } : { opacity: 0, scale: 1.8, rotate: -14 }}
+          transition={inst ?? { type: "spring", stiffness: 420, damping: 15 }}
+          style={{
+            position: "absolute",
+            left: X1 + BW - 22 - 76,
+            top: TOP + BH - 38,
+            minWidth: 76,
+            textAlign: "center",
+            padding: "4px 10px",
+            borderRadius: 6,
+            border: `1.5px solid ${accent}`,
+            boxShadow: `inset 0 0 0 2.5px ${BG}, inset 0 0 0 3.5px ${accent}`,
+            color: accent,
+            fontSize: 12.5,
+            fontWeight: 650,
+            letterSpacing: "0.01em",
+            lineHeight: "16px",
+            whiteSpace: "nowrap",
+          }}
+        >
+          {action}
+        </motion.div>
       </div>
     </div>
   );

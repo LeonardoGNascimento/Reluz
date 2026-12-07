@@ -136,10 +136,10 @@ export function VoiceOrb({
     };
 
     const resize = () => {
-      const r = canvas.getBoundingClientRect();
+      // tamanho de layout: o rect encolhe dentro de um ancestral com transform
       dpr = Math.min(window.devicePixelRatio || 1, props.current.maxDpr);
-      w = r.width;
-      h = r.height;
+      w = canvas.clientWidth;
+      h = canvas.clientHeight;
       canvas.width = Math.max(1, Math.round(w * dpr));
       canvas.height = Math.max(1, Math.round(h * dpr));
       draw();

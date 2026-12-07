@@ -365,7 +365,13 @@ function createEngine(root: HTMLElement, overlay: HTMLElement, O: { current: Opt
     };
   };
 
-  const rect = () => root.getBoundingClientRect();
+  // left/top em tela; width/height em layout; k = escala de um ancestral com transform (o rect encolhe).
+  // As posições dos cursores são em px de layout, então tudo que vem de rects de tela é dividido por k.
+  const rect = () => {
+    const b = root.getBoundingClientRect();
+    const k = root.offsetWidth ? b.width / root.offsetWidth : 1;
+    return { left: b.left, top: b.top, width: b.width / k, height: b.height / k, k };
+  };
 
   const defaultStart = (i: number): PointerPoint => ({ x: `${[16, 50, 88][i % 3]}%`, y: `${[72, 45, 80][i % 3]}%` });
 
@@ -396,20 +402,20 @@ function createEngine(root: HTMLElement, overlay: HTMLElement, O: { current: Opt
       }
       fx = clamp(fx, 0.12, 0.88);
       fy = clamp(fy, 0.15, 0.85);
-      return { pt: { x: b.left - r.left + b.width * fx, y: b.top - r.top + b.height * fy }, el };
+      return { pt: { x: (b.left - r.left + b.width * fx) / r.k, y: (b.top - r.top + b.height * fy) / r.k }, el };
     }
     if ("target" in t) {
       const el = asEl(t.target);
       if (!el) return null;
       const b = el.getBoundingClientRect();
-      return { pt: { x: b.left - r.left + b.width * (t.x ?? 0.5), y: b.top - r.top + b.height * (t.y ?? 0.5) }, el };
+      return { pt: { x: (b.left - r.left + b.width * (t.x ?? 0.5)) / r.k, y: (b.top - r.top + b.height * (t.y ?? 0.5)) / r.k }, el };
     }
     return { pt: { x: toPx(t.x, r.width), y: toPx(t.y, r.height) }, el: null };
   };
 
   const hitAt = (v: Vec, fallback: Element | null): Element | null => {
     const r = rect();
-    const e = document.elementFromPoint(r.left + v.x, r.top + v.y);
+    const e = document.elementFromPoint(r.left + v.x * r.k, r.top + v.y * r.k);
     if (e && root.contains(e) && !overlay.contains(e) && e !== root) return e;
     return fallback;
   };
@@ -620,10 +626,10 @@ function createEngine(root: HTMLElement, overlay: HTMLElement, O: { current: Opt
         return;
       }
       h.style.display = "";
-      h.style.left = `${q.left - r.left}px`;
-      h.style.top = `${q.top - r.top}px`;
-      h.style.width = `${q.width}px`;
-      h.style.height = `${q.height}px`;
+      h.style.left = `${(q.left - r.left) / r.k}px`;
+      h.style.top = `${(q.top - r.top) / r.k}px`;
+      h.style.width = `${q.width / r.k}px`;
+      h.style.height = `${q.height / r.k}px`;
     });
   };
 
@@ -634,7 +640,7 @@ function createEngine(root: HTMLElement, overlay: HTMLElement, O: { current: Opt
     if (!range) return null;
     const q = range.getClientRects()[0] ?? range.getBoundingClientRect();
     const r = rect();
-    return { x: (side === "left" ? q.left : q.right) - r.left, y: q.top - r.top + q.height / 2 };
+    return { x: ((side === "left" ? q.left : q.right) - r.left) / r.k, y: (q.top - r.top + q.height / 2) / r.k };
   };
 
   /* ---------- passos ---------- */
@@ -706,7 +712,8 @@ function createEngine(root: HTMLElement, overlay: HTMLElement, O: { current: Opt
         if (!el) return;
         const b = el.getBoundingClientRect();
         const r = rect();
-        const inside = c.pos.x >= b.left - r.left && c.pos.x <= b.right - r.left && c.pos.y >= b.top - r.top && c.pos.y <= b.bottom - r.top;
+        const inside =
+          c.pos.x >= (b.left - r.left) / r.k && c.pos.x <= (b.right - r.left) / r.k && c.pos.y >= (b.top - r.top) / r.k && c.pos.y <= (b.bottom - r.top) / r.k;
         if (!inside) {
           const t = resolve(el, true);
           if (t) await glide(c, t.pt);
@@ -779,7 +786,7 @@ function createEngine(root: HTMLElement, overlay: HTMLElement, O: { current: Opt
             const r = rect();
             root.querySelectorAll(step.items).forEach((it) => {
               const q = it.getBoundingClientRect();
-              const hit = q.left < r.left + x + w && q.right > r.left + x && q.top < r.top + y + h && q.bottom > r.top + y;
+              const hit = q.left < r.left + (x + w) * r.k && q.right > r.left + x * r.k && q.top < r.top + (y + h) * r.k && q.bottom > r.top + y * r.k;
               if (hit) {
                 it.setAttribute("data-cursor-selected", "");
                 c.marks.add(it);

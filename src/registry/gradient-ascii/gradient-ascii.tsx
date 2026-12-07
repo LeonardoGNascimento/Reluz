@@ -348,9 +348,9 @@ export function GradientAscii({
 
     const layout = () => {
       const p = props.current;
-      const rect = wrap.getBoundingClientRect();
-      W = Math.max(1, rect.width);
-      H = Math.max(1, rect.height);
+      // tamanho de layout: o rect encolhe dentro de um ancestral com transform
+      W = Math.max(1, wrap.clientWidth);
+      H = Math.max(1, wrap.clientHeight);
       ratio = Math.min(window.devicePixelRatio || 1, p.dpr ?? 2);
       canvas.width = Math.round(W * ratio);
       canvas.height = Math.round(H * ratio);
@@ -602,8 +602,10 @@ export function GradientAscii({
 
     const local = (e: PointerEvent) => {
       const r = wrap.getBoundingClientRect();
-      pointer.x = e.clientX - r.left;
-      pointer.y = e.clientY - r.top;
+      const sx = wrap.offsetWidth ? r.width / wrap.offsetWidth : 1;
+      const sy = wrap.offsetHeight ? r.height / wrap.offsetHeight : 1;
+      pointer.x = (e.clientX - r.left) / sx;
+      pointer.y = (e.clientY - r.top) / sy;
     };
     const onMove = (e: PointerEvent) => {
       local(e);

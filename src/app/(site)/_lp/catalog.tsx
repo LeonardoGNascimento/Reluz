@@ -15,17 +15,17 @@ export function Catalog() {
 
       <div className="mt-12 md:mt-16">
         {groups.map(({ cat, items }) => (
-          <div key={cat.slug} className="grid gap-x-10 gap-y-2 border-t border-white/[0.09] py-5 md:grid-cols-12 md:py-6">
+          <div key={cat.slug} className="grid gap-x-10 gap-y-2 border-t border-[color:var(--lp-line)] py-5 md:grid-cols-12 md:py-6">
             <div className="flex items-baseline gap-3 md:col-span-3">
-              <h3 className="text-[15px] font-medium text-[#f2eee6]">{cat.name}</h3>
-              <span className="font-mono text-[12px] text-[#85817a]">{items.length}</span>
+              <h3 className="text-[15px] font-medium text-fg">{cat.name}</h3>
+              <span className="font-mono text-[12px] text-faint">{items.length}</span>
             </div>
-            <ul className="flex flex-wrap gap-x-5 gap-y-1 text-[16px] leading-snug text-[#9b978e] md:col-span-9 md:text-[17px]">
+            <ul className="flex flex-wrap gap-x-5 gap-y-1 text-[16px] leading-snug text-muted md:col-span-9 md:text-[17px]">
               {items.map((m) => (
                 <li key={m.slug}>
                   <Link
                     href={hrefOf(m)}
-                    className="transition-colors hover:text-[#ffd7a0] focus-visible:text-[#ffd7a0] focus-visible:outline-none focus-visible:underline"
+                    className="transition-colors hover:text-accent focus-visible:text-accent focus-visible:outline-none focus-visible:underline"
                   >
                     {m.name}
                   </Link>
@@ -34,7 +34,7 @@ export function Catalog() {
             </ul>
           </div>
         ))}
-        <div className="border-t border-white/[0.09]" />
+        <div className="border-t border-[color:var(--lp-line)]" />
       </div>
     </section>
   );

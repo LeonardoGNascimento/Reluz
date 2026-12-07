@@ -508,8 +508,10 @@ export function MetalSwitch({
       const r = t.getBoundingClientRect();
       const cx = r.left + r.width / 2;
       const cyy = r.top + r.height / 2;
-      const nx = clamp((e.clientX - cx) / 70, -1.2, 1.2);
-      const ny = clamp((e.clientY - cyy) / 40, -1.2, 1.2);
+      // 70 e 40 são px de layout; o rect encolhe dentro de um ancestral com transform
+      const k = t.offsetWidth ? r.width / t.offsetWidth : 1;
+      const nx = clamp((e.clientX - cx) / (70 * k), -1.2, 1.2);
+      const ny = clamp((e.clientY - cyy) / (40 * k), -1.2, 1.2);
       hover.current.light = [nx * 0.9, -ny * 0.9 + 0.1];
       hover.current.tilt = [nx * 0.5, ny * 0.5];
     }

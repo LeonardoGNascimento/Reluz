@@ -217,7 +217,9 @@ export function LightBeams({
 
     const resize = () => {
       const dpr = Math.min(window.devicePixelRatio || 1, maxDpr);
-      const { width, height } = wrap.getBoundingClientRect();
+      // tamanho de layout: o rect encolhe dentro de um ancestral com transform
+      const width = wrap.clientWidth;
+      const height = wrap.clientHeight;
       canvas.width = Math.max(1, Math.round(width * dpr));
       canvas.height = Math.max(1, Math.round(height * dpr));
       gl.viewport(0, 0, canvas.width, canvas.height);

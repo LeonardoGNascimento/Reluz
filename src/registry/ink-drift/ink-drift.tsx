@@ -182,7 +182,9 @@ export function InkDrift({
 
     const resize = () => {
       dpr = Math.min(window.devicePixelRatio || 1, maxDpr);
-      const { width, height } = wrap.getBoundingClientRect();
+      // tamanho de layout: o rect encolhe dentro de um ancestral com transform
+      const width = wrap.clientWidth;
+      const height = wrap.clientHeight;
       canvas.width = Math.max(1, Math.round(width * dpr));
       canvas.height = Math.max(1, Math.round(height * dpr));
       gl.viewport(0, 0, canvas.width, canvas.height);
@@ -238,8 +240,10 @@ export function InkDrift({
 
     const onMove = (e: PointerEvent) => {
       const r = canvas.getBoundingClientRect();
-      mouse.tx = (e.clientX - r.left) * dpr;
-      mouse.ty = (r.height - (e.clientY - r.top)) * dpr;
+      const sx = canvas.offsetWidth ? r.width / canvas.offsetWidth : 1;
+      const sy = canvas.offsetHeight ? r.height / canvas.offsetHeight : 1;
+      mouse.tx = ((e.clientX - r.left) / sx) * dpr;
+      mouse.ty = (canvas.offsetHeight - (e.clientY - r.top) / sy) * dpr;
       mouse.tforce = 1;
     };
     const onLeave = () => {

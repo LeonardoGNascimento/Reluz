@@ -469,9 +469,9 @@ export function ElectricLogo({
     };
 
     const resize = () => {
-      const r = root.getBoundingClientRect();
-      w = Math.max(1, Math.round(r.width));
-      h = Math.max(1, Math.round(r.height));
+      // tamanho de layout: o rect encolhe dentro de um ancestral com transform
+      w = Math.max(1, Math.round(root.clientWidth));
+      h = Math.max(1, Math.round(root.clientHeight));
       dpr = Math.min(window.devicePixelRatio || 1, 2);
       canvas.width = Math.round(w * dpr);
       canvas.height = Math.round(h * dpr);
@@ -503,7 +503,9 @@ export function ElectricLogo({
 
     const local = (e: PointerEvent) => {
       const r = root.getBoundingClientRect();
-      return { x: e.clientX - r.left, y: e.clientY - r.top };
+      const sx = root.offsetWidth ? r.width / root.offsetWidth : 1;
+      const sy = root.offsetHeight ? r.height / root.offsetHeight : 1;
+      return { x: (e.clientX - r.left) / sx, y: (e.clientY - r.top) / sy };
     };
     const onMove = (e: PointerEvent) => {
       if (!propsRef.current.interactive) return;

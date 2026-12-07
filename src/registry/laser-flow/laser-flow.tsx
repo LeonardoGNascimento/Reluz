@@ -433,9 +433,9 @@ export function LaserFlow({
     const resize = () => {
       const cap = Math.min(props.current.paused ? 2 : 2, dpr ?? 2);
       ratio = Math.min(window.devicePixelRatio || 1, cap);
-      const r = wrap.getBoundingClientRect();
-      width = Math.max(1, r.width);
-      height = Math.max(1, r.height);
+      // tamanho de layout: o rect encolhe dentro de um ancestral com transform
+      width = Math.max(1, wrap.clientWidth);
+      height = Math.max(1, wrap.clientHeight);
       canvas.width = Math.max(1, Math.round(width * ratio));
       canvas.height = Math.max(1, Math.round(height * ratio));
       gl.viewport(0, 0, canvas.width, canvas.height);
@@ -444,15 +444,17 @@ export function LaserFlow({
     const draw = () => {
       const p = props.current;
       const wr = wrap.getBoundingClientRect();
+      const sx = wrap.offsetWidth ? wr.width / wrap.offsetWidth : 1;
+      const sy = wrap.offsetHeight ? wr.height / wrap.offsetHeight : 1;
       let left = -1e5;
       let right = 1e5;
       let top = height * p.surfaceLevel;
       const el = p.surfaceRef?.current;
       if (el) {
         const r = el.getBoundingClientRect();
-        left = r.left - wr.left;
-        right = r.right - wr.left;
-        top = r.top - wr.top;
+        left = (r.left - wr.left) / sx;
+        right = (r.right - wr.left) / sx;
+        top = (r.top - wr.top) / sy;
         if (frame % 20 === 0) {
           const cs = getComputedStyle(el);
           radius = Math.min(parseFloat(cs.borderTopLeftRadius) || 0, (right - left) / 2, 60);
@@ -534,8 +536,10 @@ export function LaserFlow({
 
     const onMove = (e: PointerEvent) => {
       const r = wrap.getBoundingClientRect();
-      mouse.tx = e.clientX - r.left;
-      mouse.ty = e.clientY - r.top;
+      const sx = wrap.offsetWidth ? r.width / wrap.offsetWidth : 1;
+      const sy = wrap.offsetHeight ? r.height / wrap.offsetHeight : 1;
+      mouse.tx = (e.clientX - r.left) / sx;
+      mouse.ty = (e.clientY - r.top) / sy;
       if (mouse.f < 0.01) {
         mouse.x = mouse.tx;
         mouse.y = mouse.ty;

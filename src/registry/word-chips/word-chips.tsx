@@ -234,11 +234,12 @@ function Chip({ slot, index, onClick }: { slot: WordChipSlot[]; index: number; o
     const word = wordRef.current;
     const letters = lettersRef.current;
     if (!word || !letters) return;
-    const fit = () => {
-      word.style.width = `${Math.ceil(letters.getBoundingClientRect().width)}px`;
+    // contentRect vem em tamanho de layout: o getBoundingClientRect encolhe dentro de um ancestral com transform
+    const fit = (w: number) => {
+      word.style.width = `${Math.ceil(w)}px`;
     };
-    fit();
-    const ro = new ResizeObserver(fit);
+    fit(letters.offsetWidth);
+    const ro = new ResizeObserver(([e]) => fit(e.contentRect.width));
     ro.observe(letters);
     return () => ro.disconnect();
   }, [cur.word]);

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Fraunces, Geist, Geist_Mono } from "next/font/google";
+import { CommandPalette } from "@/components/docs/command-palette";
 import { Header } from "@/components/docs/header";
 import "./globals.css";
 
@@ -27,6 +28,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="min-h-svh">
         <Header />
         {children}
+        <CommandPalette />
         {/* Mandolate: pedido de Pix no canto da tela (widget próprio do autor). */}
         {/* Tag simples com defer (e não next/script lazyOnload): o widget lê a config por document.currentScript, e o
             lazyOnload espera o navegador ficar ocioso, o que nunca acontece com os fundos em WebGL rodando. */}

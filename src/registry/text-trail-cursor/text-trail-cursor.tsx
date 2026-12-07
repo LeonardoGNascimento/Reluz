@@ -154,8 +154,9 @@ export function TextTrailCursor({
         sim.ty = pe.clientY;
       } else {
         const r = root.getBoundingClientRect();
-        sim.tx = pe.clientX - r.left;
-        sim.ty = pe.clientY - r.top;
+        // coordenada de layout: divide pela escala de um ancestral com transform
+        sim.tx = (pe.clientX - r.left) / (root.offsetWidth ? r.width / root.offsetWidth : 1);
+        sim.ty = (pe.clientY - r.top) / (root.offsetHeight ? r.height / root.offsetHeight : 1);
       }
       if (!sim.shown) {
         // primeira entrada: a cadeia aparece já no cursor, sem voar de um canto

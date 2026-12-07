@@ -211,19 +211,21 @@ export function DomeGallery({
       if (overlay && frameRef.current && mainRef.current) {
         const frameR = frameRef.current.getBoundingClientRect();
         const mainR = mainRef.current.getBoundingClientRect();
+        // escala do ancestral com transform: os rects vêm encolhidos, left/top/width/height são de layout
+        const ls = mainRef.current.offsetWidth ? mainR.width / mainRef.current.offsetWidth : 1;
         if (openedImageWidth && openedImageHeight) {
           const tmp = document.createElement("div");
           tmp.style.cssText = `position:absolute;width:${openedImageWidth};height:${openedImageHeight};visibility:hidden;`;
           document.body.appendChild(tmp);
           const tr = tmp.getBoundingClientRect();
           document.body.removeChild(tmp);
-          overlay.style.left = `${frameR.left - mainR.left + (frameR.width - tr.width) / 2}px`;
-          overlay.style.top = `${frameR.top - mainR.top + (frameR.height - tr.height) / 2}px`;
+          overlay.style.left = `${(frameR.left - mainR.left) / ls + (frameR.width / ls - tr.width) / 2}px`;
+          overlay.style.top = `${(frameR.top - mainR.top) / ls + (frameR.height / ls - tr.height) / 2}px`;
         } else {
-          overlay.style.left = `${frameR.left - mainR.left}px`;
-          overlay.style.top = `${frameR.top - mainR.top}px`;
-          overlay.style.width = `${frameR.width}px`;
-          overlay.style.height = `${frameR.height}px`;
+          overlay.style.left = `${(frameR.left - mainR.left) / ls}px`;
+          overlay.style.top = `${(frameR.top - mainR.top) / ls}px`;
+          overlay.style.width = `${frameR.width / ls}px`;
+          overlay.style.height = `${frameR.height / ls}px`;
         }
       }
     });
@@ -351,9 +353,10 @@ export function DomeGallery({
     }
     const cur = overlay.getBoundingClientRect();
     const rr = root.getBoundingClientRect();
+    const ls = root.offsetWidth ? rr.width / root.offsetWidth : 1; // escala de um ancestral com transform
     const anim = document.createElement("div");
     anim.className = "dg-closing";
-    anim.style.cssText = `position:absolute;left:${cur.left - rr.left}px;top:${cur.top - rr.top}px;width:${cur.width}px;height:${cur.height}px;z-index:9999;border-radius:var(--enlarge-radius,32px);overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.35);transition:all ${ms}ms ease-out;pointer-events:none;margin:0;transform:none;`;
+    anim.style.cssText = `position:absolute;left:${(cur.left - rr.left) / ls}px;top:${(cur.top - rr.top) / ls}px;width:${cur.width / ls}px;height:${cur.height / ls}px;z-index:9999;border-radius:var(--enlarge-radius,32px);overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.35);transition:all ${ms}ms ease-out;pointer-events:none;margin:0;transform:none;`;
     const img = overlay.querySelector("img");
     if (img) {
       const c = img.cloneNode() as HTMLImageElement;
@@ -364,10 +367,10 @@ export function DomeGallery({
     root.appendChild(anim);
     void anim.getBoundingClientRect();
     requestAnimationFrame(() => {
-      anim.style.left = `${orig.left - rr.left}px`;
-      anim.style.top = `${orig.top - rr.top}px`;
-      anim.style.width = `${orig.width}px`;
-      anim.style.height = `${orig.height}px`;
+      anim.style.left = `${(orig.left - rr.left) / ls}px`;
+      anim.style.top = `${(orig.top - rr.top) / ls}px`;
+      anim.style.width = `${orig.width / ls}px`;
+      anim.style.height = `${orig.height / ls}px`;
       anim.style.opacity = "0";
     });
     const cleanup = () => {
@@ -448,6 +451,7 @@ export function DomeGallery({
       const tileR = refDiv.getBoundingClientRect();
       const mainR = main.getBoundingClientRect();
       const frameR = frame.getBoundingClientRect();
+      const ls = main.offsetWidth ? mainR.width / main.offsetWidth : 1; // escala de um ancestral com transform
       if (tileR.width <= 0 || tileR.height <= 0) {
         openingRef.current = false;
         focusedElRef.current = null;
@@ -460,10 +464,10 @@ export function DomeGallery({
       const overlay = document.createElement("div");
       overlay.className = "dg-enlarge";
       overlay.style.position = "absolute";
-      overlay.style.left = `${frameR.left - mainR.left}px`;
-      overlay.style.top = `${frameR.top - mainR.top}px`;
-      overlay.style.width = `${frameR.width}px`;
-      overlay.style.height = `${frameR.height}px`;
+      overlay.style.left = `${(frameR.left - mainR.left) / ls}px`;
+      overlay.style.top = `${(frameR.top - mainR.top) / ls}px`;
+      overlay.style.width = `${frameR.width / ls}px`;
+      overlay.style.height = `${frameR.height / ls}px`;
       overlay.style.opacity = "0";
       overlay.style.zIndex = "30";
       overlay.style.willChange = "transform, opacity";
@@ -476,7 +480,7 @@ export function DomeGallery({
       viewer.appendChild(overlay);
       const sx0 = tileR.width / frameR.width;
       const sy0 = tileR.height / frameR.height;
-      overlay.style.transform = `translate(${tileR.left - frameR.left}px, ${tileR.top - frameR.top}px) scale(${isFinite(sx0) && sx0 > 0 ? sx0 : 1}, ${isFinite(sy0) && sy0 > 0 ? sy0 : 1})`;
+      overlay.style.transform = `translate(${(tileR.left - frameR.left) / ls}px, ${(tileR.top - frameR.top) / ls}px) scale(${isFinite(sx0) && sx0 > 0 ? sx0 : 1}, ${isFinite(sy0) && sy0 > 0 ? sy0 : 1})`;
 
       setTimeout(() => {
         if (!overlay.parentElement) return;
@@ -491,17 +495,17 @@ export function DomeGallery({
           overlay.removeEventListener("transitionend", onFirstEnd);
           const prevTransition = overlay.style.transition;
           overlay.style.transition = "none";
-          const w = openedImageWidth || `${frameR.width}px`;
-          const h = openedImageHeight || `${frameR.height}px`;
+          const w = openedImageWidth || `${frameR.width / ls}px`;
+          const h = openedImageHeight || `${frameR.height / ls}px`;
           overlay.style.width = w;
           overlay.style.height = h;
           const nr = overlay.getBoundingClientRect();
-          overlay.style.width = `${frameR.width}px`;
-          overlay.style.height = `${frameR.height}px`;
+          overlay.style.width = `${frameR.width / ls}px`;
+          overlay.style.height = `${frameR.height / ls}px`;
           void overlay.offsetWidth;
           overlay.style.transition = `left ${ms}ms ease, top ${ms}ms ease, width ${ms}ms ease, height ${ms}ms ease`;
-          const left = frameR.left - mainR.left + (frameR.width - nr.width) / 2;
-          const top = frameR.top - mainR.top + (frameR.height - nr.height) / 2;
+          const left = (frameR.left - mainR.left) / ls + (frameR.width - nr.width) / 2 / ls;
+          const top = (frameR.top - mainR.top) / ls + (frameR.height - nr.height) / 2 / ls;
           requestAnimationFrame(() => {
             overlay.style.left = `${left}px`;
             overlay.style.top = `${top}px`;
@@ -513,11 +517,11 @@ export function DomeGallery({
         if (ms === 0) {
           // sem transição não há transitionend: aplica o tamanho final direto
           overlay.style.transition = "none";
-          overlay.style.width = openedImageWidth || `${frameR.width}px`;
-          overlay.style.height = openedImageHeight || `${frameR.height}px`;
+          overlay.style.width = openedImageWidth || `${frameR.width / ls}px`;
+          overlay.style.height = openedImageHeight || `${frameR.height / ls}px`;
           const nr = overlay.getBoundingClientRect();
-          overlay.style.left = `${frameR.left - mainR.left + (frameR.width - nr.width) / 2}px`;
-          overlay.style.top = `${frameR.top - mainR.top + (frameR.height - nr.height) / 2}px`;
+          overlay.style.left = `${(frameR.left - mainR.left) / ls + (frameR.width - nr.width) / 2 / ls}px`;
+          overlay.style.top = `${(frameR.top - mainR.top) / ls + (frameR.height - nr.height) / 2 / ls}px`;
         } else overlay.addEventListener("transitionend", onFirstEnd);
       }
     },

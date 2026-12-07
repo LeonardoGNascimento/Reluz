@@ -122,8 +122,8 @@ export function DotGlobe({
     let inkKey = "";
 
     const resize = () => {
-      const r = canvas.getBoundingClientRect();
-      w = Math.max(1, Math.round(r.width));
+      // tamanho de layout: o rect encolhe dentro de um ancestral com transform
+      w = Math.max(1, Math.round(canvas.clientWidth));
       dpr = Math.min(window.devicePixelRatio || 1, 2);
       canvas.width = Math.round(w * dpr);
       canvas.height = Math.round(w * dpr);

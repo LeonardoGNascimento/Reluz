@@ -74,9 +74,11 @@ export function MagneticButton({
       const el = zone.current;
       if (!el || e.pointerType === "touch") return;
       const r = el.getBoundingClientRect();
-      const dx = e.clientX - (r.left + r.width / 2);
-      const dy = e.clientY - (r.top + r.height / 2);
-      const inside = Math.hypot(dx, dy) <= radius + Math.max(r.width, r.height) / 2;
+      // distâncias em unidades de layout: o rect encolhe dentro de um ancestral com transform
+      const k = el.offsetWidth ? r.width / el.offsetWidth : 1;
+      const dx = (e.clientX - (r.left + r.width / 2)) / k;
+      const dy = (e.clientY - (r.top + r.height / 2)) / k;
+      const inside = Math.hypot(dx, dy) <= radius + Math.max(el.offsetWidth, el.offsetHeight) / 2;
       mx.set(inside ? dx * strength : 0);
       my.set(inside ? dy * strength : 0);
     };

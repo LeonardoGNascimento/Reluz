@@ -346,9 +346,9 @@ function createEngine(canvas: HTMLCanvasElement, wrap: HTMLElement): Engine {
 
   const resize = () => {
     dpr = Math.min(window.devicePixelRatio || 1, 2);
-    const r = wrap.getBoundingClientRect();
-    W = r.width;
-    H = r.height;
+    // tamanho de layout: o rect encolhe dentro de um ancestral com transform
+    W = wrap.clientWidth;
+    H = wrap.clientHeight;
     canvas.width = Math.max(1, Math.round(W * dpr));
     canvas.height = Math.max(1, Math.round(H * dpr));
   };

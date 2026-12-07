@@ -1056,7 +1056,10 @@ export function FlyingButton({
     // ---- ponteiro ----
     const local = (e: PointerEvent<HTMLElement>) => {
       const r = root.getBoundingClientRect();
-      return { x: e.clientX - r.left, y: e.clientY - r.top };
+      // coordenada de layout: divide pela escala de um ancestral com transform
+      const sx = root.offsetWidth ? r.width / root.offsetWidth : 1;
+      const sy = root.offsetHeight ? r.height / root.offsetHeight : 1;
+      return { x: (e.clientX - r.left) / sx, y: (e.clientY - r.top) / sy };
     };
     const onBody = (x: number, y: number) => Math.abs(x - (st.x + st.ox)) <= g.bw / 2 && Math.abs(y - (st.y + st.oy)) <= g.bh / 2;
     const hitFly = () => onBody(st.curX, st.curY);

@@ -213,9 +213,9 @@ export function ClothBanner({
 
     const resize = () => {
       dpr = Math.min(window.devicePixelRatio || 1, maxDpr);
-      const r = wrap.getBoundingClientRect();
-      W = Math.max(1, r.width);
-      H = Math.max(1, r.height);
+      // tamanho de layout: o rect encolhe dentro de um ancestral com transform
+      W = Math.max(1, wrap.clientWidth);
+      H = Math.max(1, wrap.clientHeight);
       canvas.width = Math.round(W * dpr);
       canvas.height = Math.round(H * dpr);
       build();
@@ -483,7 +483,9 @@ export function ClothBanner({
 
     const toLocal = (e: PointerEvent) => {
       const r = canvas.getBoundingClientRect();
-      return { x: e.clientX - r.left, y: e.clientY - r.top };
+      const sx = canvas.offsetWidth ? r.width / canvas.offsetWidth : 1;
+      const sy = canvas.offsetHeight ? r.height / canvas.offsetHeight : 1;
+      return { x: (e.clientX - r.left) / sx, y: (e.clientY - r.top) / sy };
     };
     const onDown = (e: PointerEvent) => {
       if (!props.current.interactive) return;

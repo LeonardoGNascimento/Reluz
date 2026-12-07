@@ -120,9 +120,9 @@ export function DotField({
 
     const build = () => {
       dpr = Math.min(window.devicePixelRatio || 1, maxDpr);
-      const rect = wrap.getBoundingClientRect();
-      w = rect.width;
-      h = rect.height;
+      // tamanho de layout: o rect encolhe dentro de um ancestral com transform
+      w = wrap.clientWidth;
+      h = wrap.clientHeight;
       canvas.width = Math.max(1, Math.round(w * dpr));
       canvas.height = Math.max(1, Math.round(h * dpr));
       const g = Math.max(6, gap);
@@ -234,7 +234,9 @@ export function DotField({
 
       for (let l = 0; l < LEVELS; l++) buckets[l].length = 0;
       for (let k = 0; k < n; k++) {
-        const lv = Math.min(LEVELS - 1, Math.round(Math.min(en[k], 1) * (LEVELS - 1)));
+        // en[k] pode vir NaN/undefined num quadro em que a grade foi refeita (resize): cai no nível 0
+        const e = en[k];
+        const lv = e > 0 ? Math.min(LEVELS - 1, Math.round(Math.min(e, 1) * (LEVELS - 1))) : 0;
         buckets[lv].push(k);
       }
       const TAU = Math.PI * 2;
@@ -288,8 +290,10 @@ export function DotField({
 
     const local = (e: PointerEvent) => {
       const r = canvas.getBoundingClientRect();
-      pointer.x = e.clientX - r.left;
-      pointer.y = e.clientY - r.top;
+      const sx = canvas.offsetWidth ? r.width / canvas.offsetWidth : 1;
+      const sy = canvas.offsetHeight ? r.height / canvas.offsetHeight : 1;
+      pointer.x = (e.clientX - r.left) / sx;
+      pointer.y = (e.clientY - r.top) / sy;
     };
     const onMove = (e: PointerEvent) => {
       local(e);

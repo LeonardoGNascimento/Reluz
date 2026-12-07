@@ -197,9 +197,9 @@ export function Waves({
 
     const build = () => {
       dpr = Math.min(dprProp ?? window.devicePixelRatio ?? 1, 2);
-      const rect = wrap.getBoundingClientRect();
-      w = rect.width;
-      h = rect.height;
+      // tamanho de layout: o rect encolhe dentro de um ancestral com transform
+      w = wrap.clientWidth;
+      h = wrap.clientHeight;
       canvas.width = Math.max(1, Math.round(w * dpr));
       canvas.height = Math.max(1, Math.round(h * dpr));
       const rotated = Math.abs(Math.sin(rad)) > 1e-3;
@@ -411,10 +411,15 @@ export function Waves({
     // coordenadas do ponteiro no espaço das linhas (u, v), centrado
     const toLine = (clientX: number, clientY: number) => {
       const rect = wrap.getBoundingClientRect();
-      const px = clientX - rect.left - rect.width / 2;
-      const py = clientY - rect.top - rect.height / 2;
+      // converte de tela para layout: o rect encolhe dentro de um ancestral com transform
+      const sx = wrap.offsetWidth ? rect.width / wrap.offsetWidth : 1;
+      const sy = wrap.offsetHeight ? rect.height / wrap.offsetHeight : 1;
+      const hw = rect.width / sx / 2;
+      const hh = rect.height / sy / 2;
+      const px = (clientX - rect.left) / sx - hw;
+      const py = (clientY - rect.top) / sy - hh;
       return {
-        inside: px >= -rect.width / 2 && px <= rect.width / 2 && py >= -rect.height / 2 && py <= rect.height / 2,
+        inside: px >= -hw && px <= hw && py >= -hh && py <= hh,
         u: px * cos + py * sin,
         v: -px * sin + py * cos,
       };
