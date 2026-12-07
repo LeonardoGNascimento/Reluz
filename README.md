@@ -2,6 +2,11 @@
 
 Componentes React com movimento. Cada componente é um arquivo que um comando copia para o seu projeto; depois disso, o código é seu.
 
+```bash
+npx lumeui add ink-drift
+npx lumeui list
+```
+
 - **Site e catálogo:** prévia ao vivo, controles, código e tabela de props de cada componente.
 - **Stack:** Next.js 16, React 19, Tailwind CSS 4 e Motion. Os efeitos em WebGL e canvas não usam dependências extras.
 - **Acessível:** teclado, ARIA e `prefers-reduced-motion` em cada componente.
@@ -12,6 +17,12 @@ Componentes React com movimento. Cada componente é um arquivo que um comando co
 npm install
 npm run dev
 ```
+
+## Registro e CLI
+
+- `npm run registry` gera `public/r/<slug>.json` (formato de registro do shadcn) e `public/r/index.json` a partir de `src/registry`. Roda sozinho antes do build.
+- A CLI fica em `packages/cli` e é publicada no npm como `lumeui`. Por padrão ela lê o registro direto do GitHub (`public/r` deste repositório); `LUMEUI_REGISTRY` ou `--registry` apontam para outro.
+- Com a CLI do shadcn: `npx shadcn@latest add https://raw.githubusercontent.com/LeonardoGNascimento/Lume/main/public/r/ink-drift.json`.
 
 ## Estrutura
 

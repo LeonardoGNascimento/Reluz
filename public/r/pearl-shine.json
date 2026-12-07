@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "pearl-shine",
+  "type": "registry:ui",
+  "title": "Brilho perolado",
+  "description": "Um brilho perolado atravessa o texto devagar, em laço. É só um gradiente recortado no texto e animado em CSS, sem JavaScript.",
+  "categories": [
+    "Texto"
+  ],
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/pearl-shine/pearl-shine.tsx",
+      "type": "registry:ui",
+      "target": "components/lume/pearl-shine.tsx",
+      "content": "\"use client\";\n\nimport type { CSSProperties, ElementType, ReactNode } from \"react\";\n\nexport type PearlShineProps = {\n  /** Texto que recebe o brilho. */\n  children?: ReactNode;\n  /** Tag do elemento. */\n  as?: ElementType;\n  /** Cor base do texto. */\n  color?: string;\n  /** Cor do brilho. Padrão: a cor do texto herdada (escura no tema claro, clara no escuro). */\n  shine?: string;\n  /** Segundos por passada. */\n  speed?: number;\n  /** Largura do brilho, em %. */\n  width?: number;\n  /** Para de brilhar. */\n  disabled?: boolean;\n  /** Classes do elemento. O padrão define tamanho, peso e tracking; passe as suas para trocar. */\n  className?: string;\n  style?: CSSProperties;\n};\n\nconst CSS = `@keyframes lume-pearl-shine{from{background-position:100% 0}to{background-position:-50% 0}}\n@media (prefers-reduced-motion:reduce){.lume-pearl-shine{animation:none!important;background-position:100% 0!important}}`;\n\n/**\n * Um brilho perolado atravessa o texto devagar. Só um gradiente recortado\n * no texto e animado em CSS, sem JS.\n */\nexport function PearlShine({\n  children = \"Pedir à equipe\",\n  as: Tag = \"span\",\n  color = \"#86868b\",\n  shine = \"currentColor\",\n  speed = 3.2,\n  width = 22,\n  disabled = false,\n  className = \"text-[clamp(2.25rem,9vw,4.95rem)] font-semibold tracking-[-0.065em] text-center text-balance\",\n  style,\n}: PearlShineProps) {\n  const a = 50 - width;\n  const b = 50 + width;\n  const merged: CSSProperties = {\n    display: \"inline-block\",\n    backgroundImage: `linear-gradient(105deg, ${color} ${a}%, ${shine} 50%, ${color} ${b}%)`,\n    backgroundSize: \"250% 100%\",\n    backgroundPosition: \"100% 0\",\n    WebkitBackgroundClip: \"text\",\n    backgroundClip: \"text\",\n    WebkitTextFillColor: \"transparent\",\n    animation: disabled\n      ? \"none\"\n      : `lume-pearl-shine ${speed}s cubic-bezier(0.45, 0, 0.25, 1) infinite`,\n    ...style,\n  };\n  return (\n    <Tag className={`lume-pearl-shine ${className}`} style={merged}>\n      {children}\n      <style>{CSS}</style>\n    </Tag>\n  );\n}\n"
+    }
+  ]
+}

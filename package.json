@@ -6,7 +6,9 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "registry": "node scripts/build-registry.mjs",
+    "prebuild": "node scripts/build-registry.mjs"
   },
   "dependencies": {
     "motion": "^15.0.0",

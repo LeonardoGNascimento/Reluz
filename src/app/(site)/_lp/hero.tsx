@@ -53,7 +53,7 @@ export function Hero({ exports }: { exports: Record<string, string> }) {
 
   const copy = async () => {
     try {
-      await navigator.clipboard.writeText(`npx lume add ${slug}`);
+      await navigator.clipboard.writeText(`npx lumeui add ${slug}`);
     } catch {}
     setCopied(true);
     setTimeout(() => setCopied(false), 1600);
@@ -114,7 +114,7 @@ export function Hero({ exports }: { exports: Record<string, string> }) {
                 type="button"
                 onClick={copy}
                 className="rounded px-1.5 py-0.5 text-[#9b978e] transition-colors hover:text-[#f2eee6] focus-visible:outline focus-visible:outline-1 focus-visible:outline-[#ffd7a0]"
-                aria-label={`Copiar npx lume add ${slug}`}
+                aria-label={`Copiar npx lumeui add ${slug}`}
               >
                 {copied ? "copiado" : "copiar"}
               </button>
@@ -122,7 +122,7 @@ export function Hero({ exports }: { exports: Record<string, string> }) {
             <div className="px-4 pb-4 pt-3 font-mono text-[14px] leading-7 md:px-5 md:pb-6 md:pt-4 md:text-[16px]">
               <p className="truncate text-[#f2eee6]">
                 <span className="text-[#85817a]">$ </span>
-                npx lume add <span style={{ color: AMBER }}>{text}</span>
+                npx lumeui add <span style={{ color: AMBER }}>{text}</span>
                 <span aria-hidden className="ml-px inline-block h-[1.1em] w-[7px] translate-y-[3px] bg-[#f2eee6]/80 motion-safe:animate-pulse" />
               </p>
               <p className="min-h-7 truncate text-[13px] text-[#9b978e] transition-opacity duration-300 md:text-[14px]" style={{ opacity: done ? 1 : 0.4 }} aria-live="polite">

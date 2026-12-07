@@ -26,7 +26,7 @@ export async function Flow() {
       </Lead>
 
       <div className="mt-12 md:mt-16">
-        <CopyCommand command={`npx lume add ${SLUG}`} />
+        <CopyCommand command={`npx lumeui add ${SLUG}`} />
       </div>
 
       <div className="mt-6 grid gap-x-12 gap-y-10 grid-cols-[minmax(0,1fr)] md:grid-cols-12 md:items-stretch">

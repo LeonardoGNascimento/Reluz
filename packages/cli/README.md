@@ -1,0 +1,20 @@
+# lumeui
+
+CLI da [lume](https://github.com/LeonardoGNascimento/Lume): copia componentes React com movimento para o seu projeto. Cada componente é um arquivo; depois de copiado, o código é seu.
+
+```bash
+npx lumeui add ink-drift          # um componente
+npx lumeui add button input select # vários
+npx lumeui list                   # o que existe
+```
+
+- Grava em `src/components/lume/` (ou `components/lume/` sem `src/`); mude com `--dir`.
+- Instala as dependências que faltarem (ex.: `motion`) com o gerenciador do projeto (npm, pnpm, yarn ou bun); pule com `--no-install`.
+- Os componentes do kit base trazem `styles/lume.css` (tokens de tema) e importam esse arquivo no seu CSS global.
+- Não sobrescreve arquivos existentes sem `--overwrite`.
+
+Requer Node 18.17+, React 18+ e Tailwind CSS 4.
+
+Também funciona com a CLI do shadcn: `npx shadcn@latest add https://raw.githubusercontent.com/LeonardoGNascimento/Lume/main/public/r/ink-drift.json`.
+
+Licença Apache 2.0.

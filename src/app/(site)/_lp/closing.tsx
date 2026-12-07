@@ -66,7 +66,7 @@ export function Closing() {
           >
             <div className="border-b border-white/[0.06] px-4 py-2.5 font-mono text-[12px] text-[#85817a]">~/seu-projeto</div>
             <div className="px-4 pb-6 pt-4 font-mono text-[14px] leading-7 md:px-5 md:text-[16px]">
-              <CopyCommand command="npx lume add " bare />
+              <CopyCommand command="npx lumeui add " bare />
               <p className="mt-2 truncate text-[13px] text-[#85817a] md:text-[14px]">escolha o componente em /componentes</p>
             </div>
           </div>

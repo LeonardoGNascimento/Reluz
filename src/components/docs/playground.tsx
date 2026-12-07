@@ -61,7 +61,7 @@ export function Playground({ meta, source, sourceHtml }: Props) {
   const { Component } = registry[meta.slug];
   const [run, setRun] = useState(0);
   const code = usage(meta, values);
-  const install = `npx lume add ${meta.slug}`;
+  const install = `npx lumeui add ${meta.slug}`;
 
   return (
     <>

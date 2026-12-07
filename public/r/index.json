@@ -1,0 +1,930 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "lume",
+  "homepage": "https://github.com/LeonardoGNascimento/Lume",
+  "items": [
+    {
+      "name": "tokens",
+      "type": "registry:style",
+      "title": "Tokens da lume",
+      "description": "Cores, raio e sombras do kit base para tema claro e escuro. Importe depois do Tailwind no CSS global."
+    },
+    {
+      "name": "agent-network",
+      "type": "registry:ui",
+      "title": "Rede de agentes",
+      "description": "Uma rede de agentes que cresce: chegam com um pulinho, se ligam por linhas pontilhadas, trocam mensagens e falam em balões.",
+      "categories": [
+        "IA"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "tokens": false
+    },
+    {
+      "name": "agent-plan",
+      "type": "registry:ui",
+      "title": "Plano do agente",
+      "description": "O plano do agente, passo a passo: cada tarefa abre com os arquivos que tocou, o progresso anda sozinho e o passo atual brilha.",
+      "categories": [
+        "Chat"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "tokens": false
+    },
+    {
+      "name": "alert-island",
+      "type": "registry:ui",
+      "title": "Ilha de alerta",
+      "description": "A ilha do topo do celular contando um alerta: a pílula se divide como gota, a ponta vira o avatar e volta acesa, abre com a mensagem, pede a ação, trabalha, confirma e se desfaz de novo.",
+      "categories": [
+        "Micro-interações"
+      ],
+      "dependencies": [],
+      "tokens": false
+    },
+    {
+      "name": "brand-logo",
+      "type": "registry:ui",
+      "title": "Logo de marca",
+      "description": "Logo em SVG por nome, em mono (herda a cor do texto) ou nas cores da marca, num tamanho único. Vem com 37 marcas fictícias; o seu logo entra por children.",
+      "categories": [
+        "Logos"
+      ],
+      "dependencies": [],
+      "tokens": false
+    },
+    {
+      "name": "button",
+      "type": "registry:ui",
+      "title": "Botão",
+      "description": "Botão básico do kit, com seis variantes, três alturas e um modo quadrado para ícone. Pode virar link com as=\"a\", mostra spinner sem mudar de largura e afunda de leve ao ser pressionado.",
+      "categories": [
+        "Botões"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "tokens": true
+    },
+    {
+      "name": "call-pill",
+      "type": "registry:ui",
+      "title": "Pílula de chamada",
+      "description": "Uma chamada numa pílula: tocando, atende ou recusa; em chamada, conta o tempo e mostra a voz do outro lado; desligada, mostra a duração e recolhe.",
+      "categories": [
+        "Chat"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "tokens": false
+    },
+    {
+      "name": "chat-bubble",
+      "type": "registry:ui",
+      "title": "Balão de conversa",
+      "description": "Balão de 18px com o canto de quem fala em 6px. Entra subindo de leve a partir do canto de origem, com uma linha pequena de meta embaixo.",
+      "categories": [
+        "Chat"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "tokens": false
+    },
+    {
+      "name": "checkbox",
+      "type": "registry:ui",
+      "title": "Caixa de seleção",
+      "description": "Caixa de seleção sobre um <input type=\"checkbox\"> de verdade, com label clicável, descrição opcional e estado indeterminado. O check e o traço são desenhados com pathLength quando o estado muda.",
+      "categories": [
+        "Formulários"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "tokens": true
+    },
+    {
+      "name": "chromatic-button",
+      "type": "registry:ui",
+      "title": "Botão cromático",
+      "description": "Botão tátil de silhueta macia cuja superfície é um campo de cor que flui, com reflexos cromáticos projetados numa esfera: o miolo é liso, a borda ganha franjas de matiz e um crescente de sombra que passeia.",
+      "categories": [
+        "Botões"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "tokens": false
+    },
+    {
+      "name": "circular-text",
+      "type": "registry:ui",
+      "title": "Texto circular",
+      "description": "Texto em anel que gira sem parar e reage ao ponteiro: acelera, freia, para ou sai do lugar. Dá para arrastar e arremessar, inclinar em 3D e colocar um conteúdo no centro.",
+      "categories": [
+        "Texto"
+      ],
+      "dependencies": [],
+      "tokens": false
+    },
+    {
+      "name": "cloth-banner",
+      "type": "registry:ui",
+      "title": "Faixa",
+      "description": "Faixa de tecido pendurada num bastão, com texto bordado e costura. Balança com o vento e dá para pegar e puxar: é uma simulação de pano de verdade.",
+      "categories": [
+        "Física"
+      ],
+      "dependencies": [],
+      "tokens": false
+    },
+    {
+      "name": "dome-gallery",
+      "type": "registry:ui",
+      "title": "Galeria em Cúpula",
+      "description": "Imagens distribuídas numa cúpula 3D que você gira arrastando, com inércia ao soltar. Um clique abre a imagem em destaque, que volta ao seu lugar ao fechar.",
+      "categories": [
+        "Mídia"
+      ],
+      "dependencies": [],
+      "tokens": false
+    },
+    {
+      "name": "dot-field",
+      "type": "registry:ui",
+      "title": "Grade de pontos",
+      "description": "Grade de pontos em canvas que reage ao ponteiro: os pontos crescem, acendem e são empurrados com mola. O clique solta uma onda circular que atravessa a grade.",
+      "categories": [
+        "Fundos"
+      ],
+      "dependencies": [],
+      "tokens": false
+    },
+    {
+      "name": "dot-globe",
+      "type": "registry:ui",
+      "title": "Globo de pontos",
+      "description": "Globo de pontos em canvas: gira devagar, arrasta com inércia e as conexões sobem em arco de uma cidade a outra.",
+      "categories": [
+        "Mídia"
+      ],
+      "dependencies": [],
+      "tokens": false
+    },
+    {
+      "name": "electric-logo",
+      "type": "registry:ui",
+      "title": "Logo elétrico",
+      "description": "Um logo contornado por eletricidade viva: fios que estalam, arcos que saltam da borda e o cursor que carrega a corrente. Funciona com qualquer imagem, traçada pelo alpha.",
+      "categories": [
+        "Logos"
+      ],
+      "dependencies": [],
+      "tokens": false
+    },
+    {
+      "name": "electro-wave",
+      "type": "registry:ui",
+      "title": "Onda elétrica",
+      "description": "Uma palavra ligada numa rede de fios: pulsos chegam nos contatos da pílula, a carga contorna a borda e cada letra pula e acende quando a onda passa.",
+      "categories": [
+        "Texto"
+      ],
+      "dependencies": [],
+      "tokens": false
+    },
+    {
+      "name": "encrypted-card",
+      "type": "registry:ui",
+      "title": "Cartão cifrado",
+      "description": "Cartão que embaralha uma matriz de caracteres ao redor do ponteiro. Ao passar o mouse, um degradê circular revela o texto cifrado, que se renova a cada movimento.",
+      "categories": [
+        "Cards"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "tokens": false
+    },
+    {
+      "name": "flying-button",
+      "type": "registry:ui",
+      "title": "Botão voador",
+      "description": "Um botão que decola: os propulsores acendem, soltam fumaça e ele flutua até descer e pousar. O cursor sobe junto, dá para arrastar o botão no ar e, com a rampa, um clique leva ele pela parede e pelo teto.",
+      "categories": [
+        "Botões"
+      ],
+      "dependencies": [],
+      "tokens": false
+    },
+    {
+      "name": "glare-card",
+      "type": "registry:ui",
+      "title": "Reflexo",
+      "description": "Card que inclina em 3D seguindo o ponteiro, com um reflexo de luz que acompanha o dedo ou o mouse. Camadas internas flutuam em profundidades diferentes.",
+      "categories": [
+        "Cards"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "tokens": false
+    },
+    {
+      "name": "gooey-search",
+      "type": "registry:ui",
+      "title": "Busca líquida",
+      "description": "Botão de busca líquido: ao clicar, o círculo escorre, vira um campo e se funde com a pílula de resultados. A lupa vira uma flor de quatro laços e o texto de espera rola sozinho.",
+      "categories": [
+        "Botões"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "tokens": false
+    },
+    {
+      "name": "gooey-tabs",
+      "type": "registry:ui",
+      "title": "Abas de Pasta",
+      "description": "Abas de pasta de arquivos: a aba ativa é parte do corpo da pasta e, ao trocar, escorrega até a nova posição se esticando como gota. A lista de arquivos entra com fade e deslocamento em sequência.",
+      "categories": [
+        "Cards"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "tokens": false
+    },
+    {
+      "name": "gradient-ascii",
+      "type": "registry:ui",
+      "title": "Degradê ASCII",
+      "description": "Um degradê desenhado em caracteres ASCII que fluem, embaralham sob o cursor e ondulam no clique. Canvas 2D, sem dependências, com quatro formas de luz.",
+      "categories": [
+        "Fundos"
+      ],
+      "dependencies": [],
+      "tokens": false
+    },
+    {
+      "name": "groove-button",
+      "type": "registry:ui",
+      "title": "Botão de trilho",
+      "description": "Pílula de metal com um trilho cavado e um botão azul aceso: no hover o botão corre até o fim com mola, puxando um preenchimento branco que revela o segundo texto, e o ponto vira seta.",
+      "categories": [
+        "Botões"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "tokens": false
+    },
+    {
+      "name": "hold-button",
+      "type": "registry:ui",
+      "title": "Segurar para confirmar",
+      "description": "Botão para ações destrutivas: só confirma depois de segurado pelo tempo definido. Um preenchimento varre o botão e, se soltar antes, volta com mola.",
+      "categories": [
+        "Botões"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "tokens": false
+    },
+    {
+      "name": "ink-drift",
+      "type": "registry:ui",
+      "title": "Ink Drift",
+      "description": "Tinta que se dobra devagar sobre si mesma. Fundo em WebGL, sem dependências, que segue o ponteiro e para quando sai da tela.",
+      "categories": [
+        "Fundos"
+      ],
+      "dependencies": [],
+      "tokens": false
+    },
+    {
+      "name": "input",
+      "type": "registry:ui",
+      "title": "Campo de texto",
+      "description": "Campo de texto nativo com tamanhos, adornos nas duas pontas, botão de limpar e de mostrar a senha. O foco e o erro mudam borda e anel com transição suave.",
+      "categories": [
+        "Formulários"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "tokens": true
+    },
+    {
+      "name": "island",
+      "type": "registry:ui",
+      "title": "Ilha",
+      "description": "Uma folha preta presa no topo: compacta enquanto algo trabalha, abre no lugar numa mola para mostrar o que precisa de você.",
+      "categories": [
+        "IA"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "tokens": false
+    },
+    {
+      "name": "laser-flow",
+      "type": "registry:ui",
+      "title": "Laser Flow",
+      "description": "Um feixe de laser cai numa superfície e se espalha por ela, com névoa, poeira e faíscas no impacto. Fundo em WebGL que pousa em qualquer elemento da página e transborda pelos cantos dele.",
+      "categories": [
+        "Fundos"
+      ],
+      "dependencies": [],
+      "tokens": false
+    },
+    {
+      "name": "laser-world",
+      "type": "registry:ui",
+      "title": "Laser World",
+      "description": "Um feixe de luz cai no topo de um planeta e corre pela curva do horizonte, enquanto uma grade fina de pontos some de cima para baixo na superfície. Planeta preto no escuro, branco no claro.",
+      "categories": [
+        "Fundos"
+      ],
+      "dependencies": [],
+      "tokens": false
+    },
+    {
+      "name": "lattice-loader",
+      "type": "registry:ui",
+      "title": "Indicador em grade",
+      "description": "Indicador de que o agente está pensando: uma grade de pontos com padrões que correm e o tempo ao lado. Ao terminar, a grade vira uma marcação ou uma cruz e o cronômetro para.",
+      "categories": [
+        "IA"
+      ],
+      "dependencies": [],
+      "tokens": false
+    },
+    {
+      "name": "light-beams",
+      "type": "registry:ui",
+      "title": "Feixes",
+      "description": "Feixes de luz que descem do topo como refletores atravessando névoa. Fundo em WebGL com poeira suspensa; os feixes se cruzam devagar e inclinam em direção ao ponteiro.",
+      "categories": [
+        "Fundos"
+      ],
+      "dependencies": [],
+      "tokens": false
+    },
+    {
+      "name": "liquid-glass-logo",
+      "type": "registry:ui",
+      "title": "Liquid Glass Logo",
+      "description": "Uma gota vira uma placa de vidro que refrata o logo, depois a lente e as ondas somem e fica o logo sobre o fundo. WebGL puro, com a imagem vinda por prop.",
+      "categories": [
+        "Logos"
+      ],
+      "dependencies": [],
+      "tokens": false
+    },
+    {
+      "name": "liquid-glass-orb",
+      "type": "registry:ui",
+      "title": "Orbe de vidro líquido",
+      "description": "Orbe de vidro líquido em WebGL para interfaces de IA. Em repouso o vidro escoa e refrata as cores; cada estado do agente (ouvindo, pensando, pesquisando, falando, sucesso, erro) vira um baixo-relevo ou um padrão no próprio vidro.",
+      "categories": [
+        "IA"
+      ],
+      "dependencies": [],
+      "tokens": false
+    },
+    {
+      "name": "logo-orbit",
+      "type": "registry:ui",
+      "title": "Órbita de logos",
+      "description": "Logos girando em anéis inclinados em volta de um título, passando por cima e por baixo do texto. No hover os anéis freiam e o logo cresce e mostra o nome.",
+      "categories": [
+        "Logos"
+      ],
+      "dependencies": [],
+      "tokens": false
+    },
+    {
+      "name": "logo-swirl",
+      "type": "registry:ui",
+      "title": "Logo Swirl",
+      "description": "O ícone do app numa placa de material líquido. Ao trocar o material, uma luz em meia-tinta contorna a placa pelos dois lados e muda o material por onde passa. Funciona com qualquer logo.",
+      "categories": [
+        "Logos"
+      ],
+      "dependencies": [],
+      "tokens": false
+    },
+    {
+      "name": "logo-wall",
+      "type": "registry:ui",
+      "title": "Parede de logos",
+      "description": "Grade de logos em cinza com divisórias tracejadas. A cada intervalo, algumas células giram em 3D para outros logos, sem repetir os que estão à vista. No hover o logo ganha cor, sobe e mostra o nome.",
+      "categories": [
+        "Logos"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "tokens": false
+    },
+    {
+      "name": "magnetic-button",
+      "type": "registry:ui",
+      "title": "Magnético",
+      "description": "Botão que é puxado pelo ponteiro quando ele chega perto. O corpo e o rótulo seguem em ritmos diferentes, e ao pressionar ele encolhe e volta com mola.",
+      "categories": [
+        "Botões"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "tokens": false
+    },
+    {
+      "name": "magnify-dock",
+      "type": "registry:ui",
+      "title": "Dock com lupa",
+      "description": "Barra de atalhos em que os ícones crescem conforme o cursor se aproxima: o mais próximo fica maior, os vizinhos acompanham e o dock se alarga com eles. Cada ícone mostra uma dica com o nome.",
+      "categories": [
+        "Navegação"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "tokens": false
+    },
+    {
+      "name": "mascot",
+      "type": "registry:ui",
+      "title": "Mascote",
+      "description": "Mascotes de agente: oito formas que se deformam com mola, olhos que piscam e seguem o cursor, selo do modelo e órbitas em 3D quando o agente pensa.",
+      "categories": [
+        "IA"
+      ],
+      "dependencies": [],
+      "tokens": false
+    },
+    {
+      "name": "memo-buddy",
+      "type": "registry:ui",
+      "title": "Mascote de memo",
+      "description": "Nota de voz virando texto ao vivo: o mascote de vidro ouve, os olhos acompanham a conversa, um fio pontilhado se desenha e o memo pousa e se escreve linha a linha.",
+      "categories": [
+        "IA"
+      ],
+      "dependencies": [],
+      "tokens": false
+    },
+    {
+      "name": "metal-segmented",
+      "type": "registry:ui",
+      "title": "Segmentos de Metal",
+      "description": "Seletor em segmentos com o marcador em metal líquido: ele estica, afina e solta uma gotinha que volta a ser engolida. O metal é desenhado em WebGL, sem dependências.",
+      "categories": [
+        "Controles"
+      ],
+      "dependencies": [],
+      "tokens": false
+    },
+    {
+      "name": "metal-switch",
+      "type": "registry:ui",
+      "title": "Interruptor de metal",
+      "description": "Interruptor cujo pino é uma gota de metal líquido: a frente dispara, a cauda vem atrás, a gota estica pelo trilho, achata na parede e balança até assentar. Dá para clicar ou arrastar o pino.",
+      "categories": [
+        "Controles"
+      ],
+      "dependencies": [],
+      "tokens": false
+    },
+    {
+      "name": "odometer-otp",
+      "type": "registry:ui",
+      "title": "Código em contador",
+      "description": "Campo de código de verificação em blocos: cada dígito sobe para o lugar como num contador, uma onda de cor marca a conferência, errar devolve tudo para zero e acertar vira check.",
+      "categories": [
+        "Controles"
+      ],
+      "dependencies": [],
+      "tokens": false
+    },
+    {
+      "name": "orbit-rings",
+      "type": "registry:ui",
+      "title": "Anéis em órbita",
+      "description": "Mascotes ou fotos girando em anéis tracejados em volta de um centro, cada anel num sentido e numa velocidade. Os itens ficam sempre em pé e o giro para com o cursor em cima.",
+      "categories": [
+        "IA"
+      ],
+      "dependencies": [],
+      "tokens": false
+    },
+    {
+      "name": "orbiting-button",
+      "type": "registry:ui",
+      "title": "Botão orbitante",
+      "description": "Pílula escura com um orbe de vidro girando por dentro, com tinta colorida, poeira brilhante e uma flor que respira. No rótulo, a luz entra, para e varre o texto até o fim.",
+      "categories": [
+        "Botões"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "tokens": false
+    },
+    {
+      "name": "pearl-shine",
+      "type": "registry:ui",
+      "title": "Brilho perolado",
+      "description": "Um brilho perolado atravessa o texto devagar, em laço. É só um gradiente recortado no texto e animado em CSS, sem JavaScript.",
+      "categories": [
+        "Texto"
+      ],
+      "dependencies": [],
+      "tokens": false
+    },
+    {
+      "name": "pixel-trail",
+      "type": "registry:ui",
+      "title": "Rastro de Pixels",
+      "description": "Rastro de pixels atrás do cursor: as células acendem por onde ele passa e se apagam devagar. Canvas 2D puro, com goo, relevo e brilho opcionais.",
+      "categories": [
+        "Cursor"
+      ],
+      "dependencies": [],
+      "tokens": false
+    },
+    {
+      "name": "prism-button",
+      "type": "registry:ui",
+      "title": "Botão prisma",
+      "description": "Pílula escura com um + e o rótulo: no hover ela cresce e se enche de uma fita de luz que ondula, branco quente de um lado, ciano do outro e fios de arco-íris no meio, com o brilho vazando pelas bordas.",
+      "categories": [
+        "Botões"
+      ],
+      "dependencies": [],
+      "tokens": false
+    },
+    {
+      "name": "prompt-input",
+      "type": "registry:ui",
+      "title": "Caixa de prompt",
+      "description": "A caixa de prompt de um produto de agente: anexos, comandos com /, seletor de modelo com esforço e o botão que vira Parar enquanto o agente responde.",
+      "categories": [
+        "Chat"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "tokens": false
+    },
+    {
+      "name": "radio-group",
+      "type": "registry:ui",
+      "title": "Grupo de opções",
+      "description": "Escolha de uma opção entre várias, no padrão WAI-ARIA Radio Group: setas movem e selecionam, Tab entra na opção marcada. Opções em linha ou em cartões clicáveis, com o ponto interno entrando com mola.",
+      "categories": [
+        "Formulários"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "tokens": true
+    },
+    {
+      "name": "reasoning",
+      "type": "registry:ui",
+      "title": "Raciocínio do agente",
+      "description": "O pensamento do agente num cartão: abre sozinho enquanto ele pensa, com o texto chegando, o cursor piscando e o brilho varrendo o título, e recolhe em \"Pensou por 6s\" quando termina.",
+      "categories": [
+        "Chat"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "tokens": false
+    },
+    {
+      "name": "reasoning-trace",
+      "type": "registry:ui",
+      "title": "Raciocínio",
+      "description": "Bloco de \"a IA está pensando\" para chats: cabeçalho com brilho que varre o texto e cronômetro, passos que entram um a um e, ao terminar, recolhe para \"Pensou por N s\".",
+      "categories": [
+        "IA"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "tokens": false
+    },
+    {
+      "name": "refracted-text",
+      "type": "registry:ui",
+      "title": "Texto refratado",
+      "description": "Letras de vidro que sobem uma a uma até o lugar, com um feixe de luz refratado que varre a palavra e se entorta perto do cursor. WebGL2 puro, sem dependências.",
+      "categories": [
+        "Texto"
+      ],
+      "dependencies": [],
+      "tokens": false
+    },
+    {
+      "name": "rolling-number",
+      "type": "registry:ui",
+      "title": "Contador",
+      "description": "Odômetro: cada dígito é uma fita de 0 a 9 que rola com mola até o novo valor. Separadores e símbolos ficam parados.",
+      "categories": [
+        "Texto"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "tokens": false
+    },
+    {
+      "name": "scroll-expand",
+      "type": "registry:ui",
+      "title": "Quadro que Expande",
+      "description": "Um quadro de mídia com cantos arredondados que cresce até ocupar o palco inteiro conforme você rola. O título se afasta e o conteúdo entra por cima quando o quadro termina de abrir.",
+      "categories": [
+        "Seções"
+      ],
+      "dependencies": [],
+      "tokens": false
+    },
+    {
+      "name": "select",
+      "type": "registry:ui",
+      "title": "Seleção",
+      "description": "Lista de escolha customizada, no padrão Select-Only Combobox do WAI-ARIA: gatilho com valor e seta, lista flutuante que vira para cima quando não cabe, grupos com rótulo, opções desabilitadas e busca por digitação. Mesmas bordas, foco e medidas do Campo de texto.",
+      "categories": [
+        "Formulários"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "tokens": true
+    },
+    {
+      "name": "shape-shifter",
+      "type": "registry:ui",
+      "title": "Mascote mutante",
+      "description": "Um mascote que muda de forma (esfera, urso, estrela e blob), cada uma com seus olhos e sua paleta: a cor vira e o contorno salta numa mola. Clique para trocar na hora.",
+      "categories": [
+        "IA"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "tokens": false
+    },
+    {
+      "name": "showcase-pointer",
+      "type": "registry:ui",
+      "title": "Cursores em cena",
+      "description": "Cursores com nome e cor que se movem como colegas de equipe: passam o mouse, clicam, arrastam, selecionam e digitam sobre o seu conteúdo, cada um com o seu roteiro.",
+      "categories": [
+        "Cursor"
+      ],
+      "dependencies": [],
+      "tokens": false
+    },
+    {
+      "name": "slide-commit",
+      "type": "registry:ui",
+      "title": "Deslizar para confirmar",
+      "description": "Controle de arrastar para confirmar: a alça se desdobra pela trilha conforme você desliza, espera a resposta com um spinner e fecha em sucesso ou em erro. Se soltar antes do fim, volta com mola e bate na parede.",
+      "categories": [
+        "Botões"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "tokens": false
+    },
+    {
+      "name": "split-flap",
+      "type": "registry:ui",
+      "title": "Letreiro",
+      "description": "Painel de aeroporto com abas que viram. Cada letra gira por todos os caracteres do meio até chegar na certa, célula por célula.",
+      "categories": [
+        "Texto"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "tokens": false
+    },
+    {
+      "name": "swipe-toast",
+      "type": "registry:ui",
+      "title": "Aviso deslizante",
+      "description": "Aviso que sobe do canto, queima uma linha até se fechar sozinho e sai com um arraste para baixo, com mola quando o gesto é abandonado.",
+      "categories": [
+        "Micro-interações"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "tokens": false
+    },
+    {
+      "name": "switch",
+      "type": "registry:ui",
+      "title": "Interruptor",
+      "description": "Interruptor liga/desliga no padrão APG Switch: um <button role=\"switch\"> com aria-checked. O botão desliza com mola curta e estica de leve enquanto é pressionado; label, descrição e ícones são opcionais.",
+      "categories": [
+        "Formulários"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "tokens": true
+    },
+    {
+      "name": "terminal-session",
+      "type": "registry:ui",
+      "title": "Sessão de terminal",
+      "description": "Janela de terminal que digita um comando e revela, linha por linha, o que o agente fez: passos em cinza, itens concluídos com ✓ e uma pergunta final com cursor piscando.",
+      "categories": [
+        "IA"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "tokens": false
+    },
+    {
+      "name": "text-trail-cursor",
+      "type": "registry:ui",
+      "title": "Rastro de Texto",
+      "description": "Uma cadeia de caracteres presa ao cursor por molas: o primeiro elo vem rápido, os seguintes ficam para trás e a frase se curva atrás do movimento. Ao parar, ela se estica ao lado do ponteiro.",
+      "categories": [
+        "Cursor"
+      ],
+      "dependencies": [],
+      "tokens": false
+    },
+    {
+      "name": "textarea",
+      "type": "registry:ui",
+      "title": "Área de texto",
+      "description": "Área de texto nativa com altura automática opcional, contador de caracteres ligado a maxLength e estados de erro, desabilitado e somente leitura. Mesmas bordas, foco e medidas do Campo de texto.",
+      "categories": [
+        "Formulários"
+      ],
+      "dependencies": [],
+      "tokens": true
+    },
+    {
+      "name": "theme-swap",
+      "type": "registry:ui",
+      "title": "Troca de tema",
+      "description": "Botão de trocar tema em seis estilos, cada um com a sua revelação: círculo, líquido, eclipse, cortina, nanquim e pixel. O efeito pode cobrir a página inteira ou ficar dentro de um elemento.",
+      "categories": [
+        "Botões"
+      ],
+      "dependencies": [],
+      "tokens": false
+    },
+    {
+      "name": "thought-line",
+      "type": "registry:ui",
+      "title": "Linha de pensamento",
+      "description": "Uma linha que mostra o que o agente está pensando: o glifo respira, o texto ganha uma faixa de brilho e um timer corre. Ao terminar, a frase troca no lugar por \"Pensou por 6.0s\" e o rastro de passos se dobra.",
+      "categories": [
+        "IA"
+      ],
+      "dependencies": [],
+      "tokens": false
+    },
+    {
+      "name": "threads",
+      "type": "registry:ui",
+      "title": "Fios",
+      "description": "Fios finos que partem de um feixe, se soltam um a um e ondulam juntos, abrindo-se em leque. Fundo em WebGL com fundo transparente: os fios usam a cor do texto e podem se afastar do cursor.",
+      "categories": [
+        "Fundos"
+      ],
+      "dependencies": [],
+      "tokens": false
+    },
+    {
+      "name": "ticket-card",
+      "type": "registry:ui",
+      "title": "Ingresso",
+      "description": "Ingresso de evento com picote entre o corpo e o canhoto. Arraste o canhoto para destacar: antes do limite ele volta com mola, depois cai e o ingresso fica como usado.",
+      "categories": [
+        "Cards"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "tokens": false
+    },
+    {
+      "name": "tool-call",
+      "type": "registry:ui",
+      "title": "Chamada de ferramenta",
+      "description": "Cartão de uma chamada de ferramenta de agente com estado vivo: parâmetros, faixa de aprovação quando a ação é arriscada, rodando, resultado ou erro. Abre e fecha para mostrar entrada e saída.",
+      "categories": [
+        "Chat"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "tokens": false
+    },
+    {
+      "name": "tool-ring",
+      "type": "registry:ui",
+      "title": "Anel de Ferramentas",
+      "description": "Logos que chegam da câmera e formam um anel em volta do título conforme a rolagem, e voltam a passar pela câmera na saída. Cada logo vem de uma profundidade e entra com desfoque.",
+      "categories": [
+        "Logos"
+      ],
+      "dependencies": [],
+      "tokens": false
+    },
+    {
+      "name": "upload-pill",
+      "type": "registry:ui",
+      "title": "Pílula de envio",
+      "description": "Envia um arquivo numa pílula: ela incha quando o arquivo chega, vira um anel com a porcentagem e fecha num check verde. Dá para cancelar durante o envio.",
+      "categories": [
+        "Botões"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "tokens": false
+    },
+    {
+      "name": "voice-aurora",
+      "type": "registry:ui",
+      "title": "Aurora de voz",
+      "description": "Cartão de assistente de voz: a frase aparece palavra a palavra enquanto o pé do cartão acende numa aurora de colunas de luz. Acompanha a pílula de gravação e o campo de pergunta, com a mesma luz.",
+      "categories": [
+        "IA"
+      ],
+      "dependencies": [],
+      "tokens": false
+    },
+    {
+      "name": "voice-note",
+      "type": "registry:ui",
+      "title": "Nota de voz",
+      "description": "Uma nota de voz do começo ao fim: grava com a onda correndo, para e vira um áudio que toca com a cor varrendo as barras e se arrasta.",
+      "categories": [
+        "Chat"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "tokens": false
+    },
+    {
+      "name": "voice-orb",
+      "type": "registry:ui",
+      "title": "Orbe de voz",
+      "description": "Esfera de pontos em 3D que indica o estado de um assistente de voz: respira em repouso, reage ao áudio ao ouvir, vira anéis ao pensar e emite ondas ao falar.",
+      "categories": [
+        "IA"
+      ],
+      "dependencies": [],
+      "tokens": false
+    },
+    {
+      "name": "waves",
+      "type": "registry:ui",
+      "title": "Ondas",
+      "description": "Linhas verticais em grade que ondulam e se juntam em dobras. O ponteiro arrasta as linhas como um dedo na água e o clique as afasta numa ondulação.",
+      "categories": [
+        "Fundos"
+      ],
+      "dependencies": [],
+      "tokens": false
+    },
+    {
+      "name": "word-chips",
+      "type": "registry:ui",
+      "title": "Chips de palavra",
+      "description": "Frase com palavras trocáveis em chips com ícone: a palavra nova entra letra a letra saindo do cinza, o chip estica até ela e o ícone estoura e assenta.",
+      "categories": [
+        "Texto"
+      ],
+      "dependencies": [],
+      "tokens": false
+    }
+  ]
+}
