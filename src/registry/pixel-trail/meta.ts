@@ -12,6 +12,7 @@ export const pixelTrailMeta: ComponentMeta = {
   notes: [
     "O efeito vive dentro do próprio container: o cursor da página não é escondido e nada vaza para fora. Use scope=\"window\" para escutar a página inteira.",
     "Com color=\"currentColor\" (padrão) o pixel acompanha a cor do texto, então funciona nos temas claro e escuro. easingFunction, trailColor e imageSrc só por código.",
+    "A demonstração automática (demo) existe para o rastro não ficar vazio sem cursor: o padrão do componente é desligada, mas a prévia daqui a liga. Com movimento reduzido não há fantasma.",
     "Respeita prefers-reduced-motion (rastro curto, sem deriva, gravidade, cintilação nem explosão). O laço de animação só roda enquanto há rastro vivo.",
   ],
   presets: [
@@ -65,6 +66,7 @@ export const pixelTrailMeta: ComponentMeta = {
         { key: "gravity", label: "Gravidade", kind: "range", min: -1, max: 1, step: 0.05, default: 0 },
         { key: "sparkle", label: "Cintilar", kind: "range", min: 0, max: 1, step: 0.05, default: 0 },
         { key: "clickBurst", label: "Explosão ao clicar", kind: "toggle", default: false },
+        { key: "demo", label: "Demonstração automática", kind: "toggle", default: true },
       ],
     },
     {
@@ -93,6 +95,7 @@ export const pixelTrailMeta: ComponentMeta = {
     { name: "shine", type: "number", default: "0.6", description: "Relevo em cada pixel: junta, núcleo claro e realce no topo, de 0 a 1." },
     { name: "glow", type: "number", default: "0.4", description: "Brilho suave ao redor do rastro, de 0 a 1." },
     { name: "clickBurst", type: "boolean", default: "false", description: "Ao clicar, um anel de rastro se espalha a partir do cursor." },
+    { name: "demo", type: "boolean", default: "false", description: "Demonstração automática: um cursor fantasma desenha o rastro sozinho. Para quando o cursor de verdade entra e retoma 1,5 s depois que ele sai. Desligada com movimento reduzido." },
     { name: "imageSrc", type: "string", default: "undefined", description: "Imagem revelada pelo rastro: cada pixel assume a cor da imagem sob ele (mesma origem ou CORS liberado)." },
     { name: "scope", type: '"container" | "window"', default: '"container"', description: "Onde o ponteiro é escutado: só no container ou na página inteira." },
     { name: "dpr", type: "number", default: "auto", description: "Densidade máxima de pixels do canvas, limitada a 2." },

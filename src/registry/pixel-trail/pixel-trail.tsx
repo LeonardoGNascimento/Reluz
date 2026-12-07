@@ -39,6 +39,8 @@ export type PixelTrailProps = {
   clickBurst?: boolean;
   /** Imagem revelada pelo rastro: cada pixel assume a cor da imagem. */
   imageSrc?: string;
+  /** Demonstração automática: um cursor fantasma desenha o rastro sozinho até o cursor real entrar. */
+  demo?: boolean;
   /** Onde o ponteiro é escutado: só no container ou na página inteira. */
   scope?: "container" | "window";
   /** Limite de densidade de pixels (máx. 2). */
@@ -84,6 +86,7 @@ export function PixelTrail({
   glow = 0.4,
   clickBurst = false,
   imageSrc,
+  demo = false,
   scope = "container",
   dpr,
   className,
@@ -130,10 +133,28 @@ export function PixelTrail({
     let imgCells: Uint8ClampedArray | null = null;
     let img: HTMLImageElement | null = null;
 
+    // demonstração: cursor fantasma numa curva lissajous lenta
+    let userActive = false; // o cursor de verdade está em cima
+    let resumeAt = 0; // o fantasma só retoma depois deste instante
+    let ghostOn = false;
+    let ph = 0.8; // fase da curva
+    let gt = 0;
+    let lastUser: { x: number; y: number } | null = null;
+    let off = { x: 0, y: 0 }; // distância entre o ponto de saída do cursor e a curva
+    let offT = 0;
+    const RESUME_MS = 1500;
+
+    const curve = (p: number) => {
+      const nx = 0.62 * Math.sin(p * 0.71) + 0.38 * Math.sin(p * 1.37 + 1.2);
+      const ny = 0.62 * Math.sin(p * 0.93 + 2.1) + 0.38 * Math.sin(p * 0.53 + 0.7);
+      const mx = Math.max(cell * 2, W * 0.08), my = Math.max(cell * 2, H * 0.08);
+      return { x: W / 2 + nx * (W / 2 - mx), y: H / 2 + ny * (H / 2 - my) };
+    };
+
     const layout = () => {
-      const r = root.getBoundingClientRect();
-      W = Math.max(1, r.width);
-      H = Math.max(1, r.height);
+      // tamanho de layout (clientWidth), imune a transform: scale() nos ancestrais
+      W = Math.max(1, root.clientWidth);
+      H = Math.max(1, root.clientHeight);
       ratio = Math.min(2, dpr ?? window.devicePixelRatio ?? 1);
       for (const c of [gc, sc]) {
         c.width = Math.round(W * ratio);
@@ -173,7 +194,10 @@ export function PixelTrail({
 
     const local = (e: PointerEvent) => {
       const r = root.getBoundingClientRect();
-      return { x: e.clientX - r.left, y: e.clientY - r.top, inside: e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom };
+      // o retângulo é visual (escalado por transform); converte para o espaço de layout
+      const sx = root.offsetWidth ? r.width / root.offsetWidth : 1;
+      const sy = root.offsetHeight ? r.height / root.offsetHeight : 1;
+      return { x: (e.clientX - r.left) / sx, y: (e.clientY - r.top) / sy, inside: e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom };
     };
 
     const addStamp = (s: Stamp) => {
@@ -181,14 +205,33 @@ export function PixelTrail({
       if (stamps.length > MAX_STAMPS) stamps.splice(0, stamps.length - MAX_STAMPS);
     };
 
+    const userLeft = () => {
+      last = null;
+      if (userActive) {
+        userActive = false;
+        resumeAt = performance.now() + RESUME_MS;
+        kick();
+      }
+    };
+
     const onMove = (e: PointerEvent) => {
       if (!visible) return;
       const p = local(e);
       if (!p.inside) {
-        last = null;
+        userLeft();
         return;
       }
-      const now = performance.now();
+      if (!userActive) {
+        // o cursor de verdade assume: o fantasma para na hora
+        userActive = true;
+        ghostOn = false;
+        last = null;
+      }
+      lastUser = { x: p.x, y: p.y };
+      emit(p, performance.now());
+    };
+
+    const emit = (p: { x: number; y: number }, now: number) => {
       const c = cfg.current;
       if (!last || now - last.t > 120) {
         // primeiro ponto, ou retomou depois de parar: não liga com o ponto antigo
@@ -211,9 +254,7 @@ export function PixelTrail({
       kick();
     };
 
-    const onLeave = () => {
-      last = null;
-    };
+    const onLeave = () => userLeft();
 
     const onDown = (e: PointerEvent) => {
       const c = cfg.current;
@@ -234,6 +275,33 @@ export function PixelTrail({
       raf = 0;
       const c = cfg.current;
       const reduced = reduce.matches;
+
+      // cursor fantasma
+      const ghostWanted = demo && !reduced && visible && !userActive;
+      if (ghostWanted && now >= resumeAt) {
+        if (!ghostOn) {
+          ghostOn = true;
+          last = null;
+          force = 0;
+          gt = now;
+          offT = now;
+          // retoma de onde o cursor saiu: o desvio até a curva se desfaz aos poucos
+          if (lastUser) {
+            const g = curve(ph);
+            off = { x: lastUser.x - g.x, y: lastUser.y - g.y };
+          } else off = { x: 0, y: 0 };
+        }
+        const dt = Math.min(50, now - gt);
+        gt = now;
+        // ritmo orgânico: o fantasma acelera e desacelera
+        ph += dt * 0.001 * (1.15 + 0.4 * Math.sin(now * 0.00037) + 0.2 * Math.sin(now * 0.00091 + 1));
+        const g = curve(ph);
+        const u = Math.min(1, (now - offT) / 1600);
+        const k = 1 - u * u * u * (u * (u * 6 - 15) + 10);
+        emit({ x: Math.min(W, Math.max(0, g.x + off.x * k)), y: Math.min(H, Math.max(0, g.y + off.y * k)) }, now);
+      } else if (!ghostWanted) {
+        ghostOn = false;
+      }
       const life = reduced ? Math.min(c.maxAge, 140) : Math.max(30, c.maxAge);
       const ease = c.easingFunction ?? ((x: number) => x);
       const radius = Math.max(cell * 0.6, c.trailSize * Math.max(W, H) * 0.5);
@@ -385,7 +453,7 @@ export function PixelTrail({
       gctx.globalAlpha = 1;
       sctx.globalAlpha = 1;
 
-      if (any || stamps.length) raf = requestAnimationFrame(frame);
+      if ((any || stamps.length || ghostWanted) && !raf) raf = requestAnimationFrame(frame);
     };
 
     const target: HTMLElement | Window = cfg.current.scope === "window" ? window : root;
@@ -397,7 +465,10 @@ export function PixelTrail({
     ro.observe(root);
     const io = new IntersectionObserver(([e]) => {
       visible = e.isIntersecting;
-      if (!visible) last = null;
+      if (!visible) {
+        last = null;
+        ghostOn = false;
+      } else kick();
     });
     io.observe(root);
 
@@ -425,7 +496,7 @@ export function PixelTrail({
       target.removeEventListener("pointerleave", onLeave as EventListener);
     };
     // o laço lê as props por `cfg`; só refaz a montagem quando muda o que não cabe lá
-  }, [imageSrc, scope, dpr, gridSize, gooStrength]);
+  }, [imageSrc, scope, dpr, gridSize, gooStrength, demo]);
 
   const gooId = `pt-goo-${uid}`;
   const shadow = glow > 0 ? `drop-shadow(0 ${(3 + glow * 4).toFixed(1)}px ${(6 + glow * 14).toFixed(1)}px color-mix(in srgb, currentColor ${Math.round(glow * 85)}%, transparent))` : "";
